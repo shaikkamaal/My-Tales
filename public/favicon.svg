@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0d0b12" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#c99b49" stroke-opacity="0.45" stroke-width="1.5" />
+  <path
+    d="M17 44V20L32 34L47 20V44"
+    stroke="url(#ember)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 14C34.5 17.5 36.5 20.2 35.5 23.2C34.8 25.1 33.4 26 32 26C30.6 26 29.2 25.1 28.5 23.2C27.5 20.2 29.5 17.5 32 14Z"
+    fill="url(#ember)"
+  />
+  <defs>
+    <linearGradient id="ember" x1="17" y1="14" x2="47" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff8a3d" />
+      <stop offset="0.55" stop-color="#d8a852" />
+      <stop offset="1" stop-color="#9e6d2c" />
+    </linearGradient>
+  </defs>
+</svg>

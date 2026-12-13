@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Reusable Theme Watermark & Decorative Background System (Version 1.4+)
+   - Always pointer-events: none so editor selection, typing, and scrolling
+     are never obstructed.
+   - Positioned around corners & edges rather than behind main text blocks.
+   - Responsive scaling for workspace, manuscript paper, and Theme Gallery cards.
+   ========================================================================== */
+
+.theme-atmo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.theme-atmo--workspace {
+  position: fixed;
+  z-index: 0;
+}
+
+/* Base corner filigree */
+.atmo-corner {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  color: var(--accent-gold);
+  opacity: 0.24;
+}
+
+.atmo-corner--tl {
+  top: 10px;
+  left: 10px;
+}
+
+.atmo-corner--tr {
+  top: 10px;
+  right: 10px;
+  transform: scaleX(-1);
+}
+
+.atmo-corner--bl {
+  bottom: 10px;
+  left: 10px;
+  transform: scaleY(-1);
+}
+
+.atmo-corner--br {
+  bottom: 10px;
+  right: 10px;
+  transform: scale(-1);
+}
+
+/* Theme-specific watermark tints & opacities */
+.theme-atmo--medieval-chronicles {
+  color: #b8843b;
+}
+
+.theme-atmo--love-memories {
+  color: #cf7d90;
+}
+
+.theme-atmo--dark-fantasy {
+  color: #a9b9d6;
+}
+
+.theme-atmo--vintage-cinema {
+  color: #cfa05e;
+}
+
+.theme-atmo--classic-writer {
+  color: #7c8491;
+}
+
+/* Watermark Placement Helpers */
+.atmo-mark {
+  position: absolute;
+  color: inherit;
+}
+
+.atmo-mark--tr {
+  top: 22px;
+  right: 26px;
+  width: 118px;
+  height: auto;
+  opacity: 0.13;
+}
+
+.atmo-mark--br-wide {
+  bottom: 14px;
+  right: 22px;
+  width: 220px;
+  height: auto;
+  opacity: 0.11;
+}
+
+/* Love & Memories Florals & Butterflies */
+.atmo-mark--bl-floral {
+  bottom: 8px;
+  left: 10px;
+  width: 170px;
+  height: auto;
+  opacity: 0.16;
+}
+
+.atmo-mark--tr-floral {
+  top: 8px;
+  right: 10px;
+  width: 155px;
+  height: auto;
+  opacity: 0.14;
+  transform: scale(-1);
+}
+
+.atmo-mark--tl-butterfly {
+  top: 28px;
+  left: 26px;
+  width: 78px;
+  height: auto;
+  opacity: 0.2;
+  transform: rotate(-12deg);
+}
+
+.atmo-mark--br-butterfly {
+  bottom: 24px;
+  right: 28px;
+  width: 96px;
+  height: auto;
+  opacity: 0.18;
+  transform: rotate(10deg);
+}
+
+/* Subtle gentle butterfly hover motion (only on Love & Memories, respects reduced-motion) */
+@keyframes gentleButterflyFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(10deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(6deg);
+  }
+}
+
+.theme-atmo--love-memories .atmo-mark--br-butterfly {
+  animation: gentleButterflyFloat 7s ease-in-out infinite;
+}
+
+/* Vintage Cinema Film-Strip Sprocket Perforations */
+.atmo-filmstrip {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 14px;
+  opacity: 0.2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 8px,
+    currentColor 8px,
+    currentColor 17px,
+    transparent 17px,
+    transparent 26px
+  );
+}
+
+.atmo-filmstrip--left {
+  left: 8px;
+  border-right: 1px solid currentColor;
+}
+
+.atmo-filmstrip--right {
+  right: 8px;
+  border-left: 1px solid currentColor;
+}
+
+/* ==========================================================================
+   Surface-Specific Adjustments
+   ========================================================================== */
+
+/* Workspace Global Background Layer */
+.theme-atmo--workspace .atmo-corner {
+  width: 64px;
+  height: 64px;
+  opacity: 0.14;
+}
+
+.theme-atmo--workspace .atmo-mark--tr {
+  top: calc(var(--topbar-height) + 18px);
+  right: 28px;
+  width: 150px;
+  opacity: 0.085;
+}
+
+.theme-atmo--workspace .atmo-mark--br-wide {
+  bottom: 18px;
+  right: 28px;
+  width: 280px;
+  opacity: 0.08;
+}
+
+.theme-atmo--workspace .atmo-mark--bl-floral {
+  left: calc(var(--rail-width) + 12px);
+  bottom: 12px;
+  width: 210px;
+  opacity: 0.1;
+}
+
+.theme-atmo--workspace .atmo-mark--tl-butterfly {
+  top: calc(var(--topbar-height) + 22px);
+  left: calc(var(--rail-width) + 22px);
+  width: 82px;
+  opacity: 0.12;
+}
+
+.theme-atmo--workspace .atmo-filmstrip--left {
+  left: calc(var(--rail-width) + 6px);
+  opacity: 0.1;
+}
+
+.theme-atmo--workspace .atmo-filmstrip--right {
+  right: 6px;
+  opacity: 0.1;
+}
+
+/* Writing Studio Paper Surface — Crisp, unmistakable yet never obscuring prose */
+.theme-atmo--paper .atmo-corner {
+  width: 44px;
+  height: 44px;
+  opacity: 0.34;
+}
+
+.theme-atmo--paper.theme-atmo--medieval-chronicles .atmo-mark--tr {
+  opacity: 0.13;
+  width: 92px;
+  top: 16px;
+  right: 20px;
+}
+
+.theme-atmo--paper.theme-atmo--medieval-chronicles .atmo-mark--br-wide {
+  opacity: 0.11;
+  width: 195px;
+  bottom: 12px;
+  right: 18px;
+}
+
+.theme-atmo--paper.theme-atmo--love-memories .atmo-mark--bl-floral {
+  opacity: 0.2;
+  width: 145px;
+}
+
+.theme-atmo--paper.theme-atmo--love-memories .atmo-mark--tr-floral {
+  opacity: 0.18;
+  width: 132px;
+}
+
+.theme-atmo--paper.theme-atmo--love-memories .atmo-mark--tl-butterfly {
+  opacity: 0.24;
+  width: 66px;
+  top: 16px;
+  left: 18px;
+}
+
+.theme-atmo--paper.theme-atmo--love-memories .atmo-mark--br-butterfly {
+  opacity: 0.24;
+  width: 78px;
+  bottom: 16px;
+  right: 20px;
+}
+
+.theme-atmo--paper.theme-atmo--classic-writer .atmo-mark--tr {
+  opacity: 0.08;
+  width: 86px;
+}
+
+.theme-atmo--paper.theme-atmo--classic-writer .atmo-mark--br-wide {
+  opacity: 0.075;
+  width: 150px;
+}
+
+/* Miniature Theme Gallery Preview Cards — Bold enough to recognize instantly */
+.theme-atmo--preview .atmo-corner {
+  width: 28px;
+  height: 28px;
+  opacity: 0.44;
+}
+
+.theme-atmo--preview .atmo-mark--tr {
+  top: 8px;
+  right: 10px;
+  width: 58px;
+  opacity: 0.26;
+}
+
+.theme-atmo--preview .atmo-mark--br-wide {
+  bottom: 4px;
+  right: 8px;
+  width: 118px;
+  opacity: 0.24;
+}
+
+.theme-atmo--preview .atmo-mark--bl-floral {
+  bottom: 2px;
+  left: 4px;
+  width: 96px;
+  opacity: 0.28;
+}
+
+.theme-atmo--preview .atmo-mark--tr-floral {
+  top: 2px;
+  right: 4px;
+  width: 82px;
+  opacity: 0.24;
+}
+
+.theme-atmo--preview .atmo-mark--tl-butterfly {
+  top: 10px;
+  left: 12px;
+  width: 44px;
+  opacity: 0.34;
+}
+
+.theme-atmo--preview .atmo-mark--br-butterfly {
+  bottom: 8px;
+  right: 12px;
+  width: 54px;
+  opacity: 0.34;
+}
+
+.theme-atmo--preview .atmo-filmstrip {
+  width: 9px;
+  opacity: 0.32;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .theme-atmo--workspace .atmo-mark--bl-floral {
+    left: 8px;
+  }
+
+  .theme-atmo--workspace .atmo-mark--tl-butterfly {
+    left: 14px;
+  }
+
+  .theme-atmo--workspace .atmo-filmstrip--left {
+    left: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .theme-atmo--paper .atmo-mark--br-wide {
+    width: 135px;
+    opacity: 0.08;
+  }
+
+  .theme-atmo--paper .atmo-mark--tr {
+    width: 68px;
+    opacity: 0.09;
+  }
+
+  .theme-atmo--paper .atmo-filmstrip {
+    width: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-atmo--love-memories .atmo-mark--br-butterfly {
+    animation: none !important;
+  }
+}

@@ -8,7 +8,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext';
 import { useSettings } from '../context/SettingsContext';
 import { ALL_THEMES, type StoryThemeId } from '../config/themes';
-import { exportManuscriptToDocx, exportManuscriptToPdf } from '../utils/exportDocuments';
 import { ExportMenu } from '../components/shared/ExportMenu';
 import { ThemeAtmosphere } from '../components/themes/ThemeAtmosphere';
 import {
@@ -114,8 +113,8 @@ export function WritingStudioPage() {
     [flushPendingSave]
   );
 
-  const editor = useEditor({
-    extensions: [
+  const editorExtensions = useMemo(
+    () => [
       StarterKit.configure({
         heading: { levels: [1, 2, 3] },
       }),
@@ -124,6 +123,11 @@ export function WritingStudioPage() {
         placeholder: 'Begin writing your story, scene, or reflection…',
       }),
     ],
+    []
+  );
+
+  const editor = useEditor({
+    extensions: editorExtensions,
     content: '<p></p>',
     editorProps: {
       attributes: {
@@ -178,13 +182,13 @@ export function WritingStudioPage() {
 
   // Sync editor content whenever the selected document changes
   useEffect(() => {
-    if (!editor) return;
+    if (!editor || editor.isDestroyed) return;
     if (!activeEntry) {
       loadedEntryIdRef.current = null;
       setTitleDraft('');
       setExcerptDraft('');
       setPlainTextDraft('');
-      editor.commands.setContent('<p></p>', { emitUpdate: false });
+      editor.chain().setContent('<p></p>', { emitUpdate: false }).run();
       return;
     }
 
@@ -203,7 +207,7 @@ export function WritingStudioPage() {
     );
 
     const html = activeEntry.richContent ?? plainTextToHtml(activeEntry.content);
-    editor.commands.setContent(html, { emitUpdate: false });
+    editor.chain().setContent(html, { emitUpdate: false }).run();
     void markEntryOpened(activeEntry.id);
   }, [activeEntry, editor, markEntryOpened]);
 
@@ -230,7 +234,9 @@ export function WritingStudioPage() {
     setMobileDocsOpen(false);
     navigate(`/studio/${encodeURIComponent(created.id)}`);
     window.setTimeout(() => {
-      editor?.commands.focus('start');
+      if (editor && !editor.isDestroyed) {
+        editor.chain().focus('start').run();
+      }
     }, 60);
   };
 
@@ -410,24 +416,42 @@ export function WritingStudioPage() {
                 </button>
 
                 <ExportMenu
-                  onExportPdf={() =>
+                  pdfLabel="Professional PDF"
+                  pdfSubLabel="Clean literary .pdf"
+                  designedPdfLabel="Designed Themed PDF"
+                  designedPdfSubLabel="Story theme edition .pdf"
+                  onExportPdf={async () => {
+                    const { exportManuscriptToPdf } = await import('../utils/exportDocuments');
                     exportManuscriptToPdf({
                       title: titleDraft || activeEntry.title,
                       excerpt: excerptDraft,
                       plainText: plainTextDraft,
                       richHtml: editor?.getHTML(),
-                      themeId: activeEntry.themeId,
-                    })
-                  }
-                  onExportDocx={() =>
-                    exportManuscriptToDocx({
+                      themeId: activeEntry.themeId ?? preferences.globalTheme,
+                    });
+                  }}
+                  onExportDesignedPdf={async () => {
+                    const { exportManuscriptToDesignedPdf } = await import(
+                      '../utils/exportDocuments'
+                    );
+                    exportManuscriptToDesignedPdf({
                       title: titleDraft || activeEntry.title,
                       excerpt: excerptDraft,
                       plainText: plainTextDraft,
                       richHtml: editor?.getHTML(),
-                      themeId: activeEntry.themeId,
-                    })
-                  }
+                      themeId: activeEntry.themeId ?? preferences.globalTheme,
+                    });
+                  }}
+                  onExportDocx={async () => {
+                    const { exportManuscriptToDocx } = await import('../utils/exportDocuments');
+                    await exportManuscriptToDocx({
+                      title: titleDraft || activeEntry.title,
+                      excerpt: excerptDraft,
+                      plainText: plainTextDraft,
+                      richHtml: editor?.getHTML(),
+                      themeId: activeEntry.themeId ?? preferences.globalTheme,
+                    });
+                  }}
                 />
 
                 <div className="studio-save-status" role="status" aria-live="polite">

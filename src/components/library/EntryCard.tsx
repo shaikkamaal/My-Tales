@@ -21,14 +21,16 @@ function formatRelativeDate(iso: string): string {
 }
 
 export function EntryCard({ entry, onOpen, onTogglePin, onSelectTag }: EntryCardProps) {
-  const meta = CATEGORY_META_MAP[entry.category];
-  const words = countWords(entry.content);
+  const safeCategory = entry.category in CATEGORY_META_MAP ? entry.category : 'idea';
+  const meta = CATEGORY_META_MAP[safeCategory];
+  const tags = Array.isArray(entry.tags) ? entry.tags : [];
+  const words = countWords(entry.content ?? '');
 
   return (
     <article className={`entry-card ${entry.pinned ? 'entry-card--pinned' : ''}`}>
       <div className="entry-card__top">
         <span className="entry-card__category">
-          <CategoryIcon category={entry.category} size={14} />
+          <CategoryIcon category={safeCategory} size={14} />
           <span>{meta.shortLabel}</span>
         </span>
 
@@ -61,9 +63,9 @@ export function EntryCard({ entry, onOpen, onTogglePin, onSelectTag }: EntryCard
         )}
       </button>
 
-      {entry.tags.length > 0 && (
+      {tags.length > 0 && (
         <div className="entry-card__tags" aria-label="Entry tags">
-          {entry.tags.map((tag) => (
+          {tags.map((tag) => (
             <button
               key={tag}
               type="button"

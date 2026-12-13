@@ -769,6 +769,13 @@
   color: var(--text-muted);
 }
 
+.sp-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1080px) {
   .sp-layout {

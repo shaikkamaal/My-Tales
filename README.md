@@ -8,7 +8,7 @@ A personal, local-first creative writing sanctuary for stories, storylines, quot
 
 [![CI](https://github.com/shaikkamaal/My-Tales/actions/workflows/ci.yml/badge.svg)](https://github.com/shaikkamaal/My-Tales/actions/workflows/ci.yml)
 [![Deploy to GitHub Pages](https://github.com/shaikkamaal/My-Tales/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/shaikkamaal/My-Tales/actions/workflows/deploy-pages.yml)
-[![Version](https://img.shields.io/badge/version-1.5.0-d6a955?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.8.0-d6a955?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-996d38?style=flat-square)](LICENSE)
 
 [**Open Live App on GitHub Pages**](https://shaikkamaal.github.io/My-Tales/) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
@@ -46,10 +46,11 @@ My Tales is a Progressive Web App (PWA) hosted on HTTPS via GitHub Pages. Once o
 | :--- | :--- | :--- |
 | **Sanctuary Dashboard** | v1.0 | Fire-Dragon `MY TALES` opening reveal (skippable & reduced-motion aware), literary greeting, interactive **Featured Inspiration** card (original reflections & prompts), live **Recently Opened Works**, and quick space access. |
 | **Creative Library** | v1.1 | Organized vault for **Stories**, **Storylines & Loglines**, **Quotes & Dialogues**, **Ideas**, and **Personal Journal**, with **Quick Capture**, custom tags, pinning, instant search, and sorting. |
-| **Writing Studio** | v1.2 | Distraction-free rich-text manuscript editor powered by TipTap (headings, formatting, blockquotes, lists, scene dividers), 650ms local autosave, live word/character/paragraph/read-time stats, Focus Mode, **per-story themes**, and **PDF / Word (`.docx`) export**. |
-| **Screenplay Studio** | v1.3 | Separate structured cinema screenplay engine supporting **Scene Heading**, **Action**, **Character**, **Parenthetical**, **Dialogue**, **Transition**, and **Shot** blocks, smart `Enter` transitions, `Tab` / `Ctrl+1–7` switching, character autocomplete, scene reordering, and **industry-standard Courier PDF / Word (`.docx`) export**. |
-| **Theme Gallery** | v1.4 | Five full visual experiences with custom SVG watermarks (`pointer-events: none`), textures, typography, **Clean Writing Mode**, and skippable transitions: **Medieval Chronicles**, **Love & Memories**, **Dark Fantasy**, **Vintage Cinema**, and **Classic Writer** (plus **Dark Cinematic** default). |
+| **Writing Studio** | v1.2 / v1.7 | Distraction-free rich-text manuscript editor powered by TipTap, 650ms local autosave, live stats, Focus Mode, **per-story themes**, and **Professional PDF, Designed Themed PDF & Word (`.docx`) export**. |
+| **Screenplay Studio** | v1.3 / v1.7 | Separate structured cinema screenplay engine supporting all 7 elements, smart `Enter` transitions, character autocomplete, scene reordering, and **Industry Screenplay PDF (with Title Page), Designed Cinema PDF & Word (`.docx`) export**. |
+| **Theme Gallery** | v1.4 | Five full visual experiences with custom SVG watermarks (`pointer-events: none`), textures, typography, **Clean Writing Mode**, and skippable transitions: **Medieval Chronicles**, **Love & Memories**, **Dark Fantasy**, **Vintage Cinema**, and **Classic Writer**. |
 | **Creative Connections** | v1.5 | Build **Character Profiles**, craft **Fictional Worlds**, import screenplay casts automatically, and weave cross-links between characters, worlds, library works, and screenplays. |
+| **Offline, Backups & Scanner** | v1.6 / v1.7 | Full portable JSON backup export & validated Merge/Replace restore (with pre-replace recovery snapshots), mobile PWA installability, and **Scan Written Pages & Scripts** using your own local Gemini Vision API key in Settings. |
 
 ---
 
@@ -135,9 +136,10 @@ npm run build
 | **v1.2** | Normal Writing Studio (TipTap Rich-Text Editor, Autosave, Word Count) | Completed |
 | **v1.3** | Professional Screenplay Studio (Structured Elements, Transitions, Scenes) | Completed |
 | **v1.4** | Theme Gallery (5 Visual Worlds, Watermarks, Transitions, PDF & Word Export) | Completed |
-| **v1.5** | Creative Connections (Characters, Fictional Worlds, Cross-Work Linking) + Mobile PWA | Current |
-| **v1.6** | Full Offline Backup, JSON Export/Import & Data Recovery | Planned |
-| **v1.7** | Designed Themed PDF Export, Performance & Accessibility Polish | Planned |
+| **v1.5** | Creative Connections (Characters, Fictional Worlds, Cross-Work Linking) + Mobile PWA | Completed |
+| **v1.6** | Full Offline Backup, JSON Export/Import & Data Recovery | Completed |
+| **v1.7** | Designed Themed PDF Export, Performance Code Splitting & Page Scanner (BYOK) | Completed |
+| **v1.8** | Production Polish & Live GitHub Pages Release | Completed |
 
 ---
 

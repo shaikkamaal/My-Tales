@@ -20,6 +20,7 @@ export function openMyTalesDb(): Promise<IDBDatabase> {
 
   dbPromise = new Promise((resolve, reject) => {
     if (typeof window === 'undefined' || !('indexedDB' in window)) {
+      dbPromise = null;
       reject(new Error('IndexedDB is not available in this browser environment.'));
       return;
     }
@@ -59,7 +60,26 @@ export function openMyTalesDb(): Promise<IDBDatabase> {
       }
     };
 
-    request.onsuccess = () => resolve(request.result);
+    request.onblocked = () => {
+      dbPromise = null;
+      reject(
+        new Error(
+          'Database upgrade is waiting on another open My Tales tab. Close other tabs or reload.'
+        )
+      );
+    };
+
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => {
+        db.close();
+        dbPromise = null;
+      };
+      db.onclose = () => {
+        dbPromise = null;
+      };
+      resolve(db);
+    };
 
     request.onerror = () => {
       dbPromise = null;

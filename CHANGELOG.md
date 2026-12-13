@@ -4,6 +4,48 @@ All notable changes to **My Tales** are documented in this file following its it
 
 ---
 
+## [1.8.0] — 2026-12-13
+
+### Changed — Production Polish & Deployment
+- Removed internal development version badges and roadmap tables from the Sanctuary landing page, navigation bar, and workspace headers for a clean, finished consumer experience.
+- Added a refined Sanctuary footer with quick workspace links and local-first privacy attribution.
+- Updated Service Worker cache to `my-tales-pwa-v1.8` and deployed the complete v1.6–v1.8 release to GitHub Pages.
+
+---
+
+## [1.7.0] — 2026-12-13
+
+### Added — Export, Page Scanner (BYOK) & Final Polish
+- **Scan Written Pages & Scripts (`src/components/scanner/PageScannerModal.tsx` & `src/utils/pageScanner.ts`):**
+  - Take a photo on mobile or upload an image of handwritten notes, quotes, storylines, journal pages, or printed/written scripts.
+  - Uses your own local Google Gemini API key configured in **Settings → Page & Script Scanner (API Key)** (`localStorage`-only, never committed or included in JSON backups).
+  - Transcribes and lets you review/edit before saving directly into **Creative Library / Writing Studio** or structured **Screenplay Studio** blocks.
+- **Professional & Designed PDF Exports (`src/utils/exportDocuments.ts`):**
+  - **Writing Studio:** Added **Designed Themed PDF** (`-designed.pdf`) alongside **Professional PDF** and **Export as Word (.docx)** — rendering full-page theme paper tints, double decorative borders, corner flourishes, ceremonial theme edition headers, and high-contrast literary typography.
+  - **Screenplay Studio:** Upgraded **Industry Screenplay PDF** with a dedicated Title Page and added **Designed Cinema PDF** (`-cinema.pdf`) with vintage sepia framing and amber scene headings.
+- **Performance & Bundle Splitting:**
+  - Switched `jspdf` and `docx` to on-demand dynamic imports so export libraries never bloat initial page load.
+  - Added `React.lazy()` + `Suspense` route splitting and Vite `manualChunks` (`vendor-react`, `vendor-editor`).
+- **Reliability & Accessibility Polish:**
+  - Added global `ErrorBoundary` recovery UI (`src/components/shared/ErrorBoundary.tsx`).
+  - Added **Keyboard Shortcuts** reference card in Settings and updated Service Worker cache to `my-tales-pwa-v1.7`.
+
+---
+
+## [1.6.0] — 2026-12-13
+
+### Added — Offline & Data Protection
+- **Full JSON Backup & Restore (`src/utils/backup.ts` & `/settings`):**
+  - Export the complete My Tales archive (`entries`, `screenplays`, `worlds`, `characters`, `connections`, plus UI preferences) as a portable `my-tales-backup-YYYY-MM-DD.json` file.
+  - Upload & validate backup JSON files with a live pre-restore record count preview.
+  - Supports **Merge** (safe upsert preserving existing local works) and **Replace** (automatically saves a pre-restore recovery snapshot before replacing IndexedDB stores).
+  - Live context refresh (`refreshFromDb`) updates Library, Writing Studio, Screenplay Studio, and Creative Connections immediately without a manual reload.
+- **Offline & Mobile App (PWA) Diagnostics (`src/hooks/useOfflineAndInstall.ts`):**
+  - Real-time online/offline status pill in the TopBar (`Offline · Local Save`) and Settings.
+  - Captures `beforeinstallprompt` for one-tap **Install App** when supported, detects standalone mode, reports estimated IndexedDB storage usage, and updates the Service Worker cache to `my-tales-pwa-v1.6`.
+
+---
+
 ## [1.5.0] — 2026-12-13
 
 ### Added — Creative Connections & Mobile PWA

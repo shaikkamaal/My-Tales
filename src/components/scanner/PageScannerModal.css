@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Page & Script Scanner Modal (Gemini Vision BYOK)
+   ========================================================================== */
+
+.scanner-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  background:
+    radial-gradient(ellipse 65% 45% at 100% 0%, rgba(214, 169, 85, 0.1), transparent 60%),
+    var(--bg-canvas-elevated);
+  box-shadow: var(--shadow-elevated);
+  animation: fadeInUp 220ms var(--ease-cinematic) both;
+}
+
+.scanner-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.scanner-modal__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+
+.scanner-modal__title {
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.scanner-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 24px 24px;
+}
+
+.scanner-key-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(226, 109, 45, 0.45);
+  background: rgba(226, 109, 45, 0.12);
+}
+
+.scanner-key-banner__text {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 220px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.scanner-key-banner__text strong {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.scanner-key-banner__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent-ember-bright);
+}
+
+.scanner-key-banner__cta {
+  flex-shrink: 0;
+}
+
+.scanner-dropzone {
+  padding: 28px 20px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-default);
+  background: rgba(8, 7, 11, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.scanner-dropzone__text {
+  max-width: 48ch;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.scanner-dropzone__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.scanner-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(8, 7, 11, 0.65);
+}
+
+.scanner-preview-img {
+  max-height: 240px;
+  width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: #050408;
+}
+
+.scanner-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.scanner-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.scanner-result__heading {
+  font-size: 1.35rem;
+}
+
+.scanner-result__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.scanner-blocks-preview {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(8, 7, 11, 0.68);
+}
+
+.scanner-block-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--text-xs);
+}
+
+.scanner-block-badge {
+  flex-shrink: 0;
+  min-width: 72px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.scanner-block-text {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .scanner-modal__header,
+  .scanner-modal__body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

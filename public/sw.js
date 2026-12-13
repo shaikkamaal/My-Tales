@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-tales-pwa-v1.5';
+const CACHE_NAME = 'my-tales-pwa-v1.8';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

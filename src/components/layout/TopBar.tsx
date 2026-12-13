@@ -1,15 +1,18 @@
-import { Flame, Menu, Plus } from 'lucide-react';
+import { Camera, Flame, Menu, Plus, Smartphone, WifiOff } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLibrary } from '../../context/LibraryContext';
+import { useScanner } from '../../context/ScannerContext';
+import { useOfflineAndInstall } from '../../hooks/useOfflineAndInstall';
 
 interface TopBarProps {
   currentTitle: string;
-  currentVersionBadge: string;
   onOpenMenu: () => void;
 }
 
-export function TopBar({ currentTitle, currentVersionBadge, onOpenMenu }: TopBarProps) {
+export function TopBar({ currentTitle, onOpenMenu }: TopBarProps) {
   const { openQuickCapture } = useLibrary();
+  const { openScanner } = useScanner();
+  const { isOnline, canInstall, isInstalled, promptInstall } = useOfflineAndInstall();
 
   return (
     <header className="topbar">
@@ -30,18 +33,52 @@ export function TopBar({ currentTitle, currentVersionBadge, onOpenMenu }: TopBar
 
         <div className="topbar__context">
           <span className="topbar__context-label">{currentTitle}</span>
-          <span className="topbar__context-badge">{currentVersionBadge}</span>
         </div>
       </div>
 
       <div className="topbar__right">
+        {!isOnline && (
+          <span
+            className="topbar__offline-pill"
+            role="status"
+            title="Offline — edits continue saving to IndexedDB"
+          >
+            <WifiOff size={13} aria-hidden="true" />
+            <span className="topbar__btn-label">Offline · Local Save</span>
+          </span>
+        )}
+
+        {canInstall && !isInstalled && (
+          <button
+            type="button"
+            className="topbar__install-btn"
+            onClick={() => void promptInstall()}
+            title="Install My Tales on your home screen or desktop"
+          >
+            <Smartphone size={14} aria-hidden="true" />
+            <span className="topbar__btn-label">Install App</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          className="topbar__scan-btn"
+          onClick={() => openScanner('story')}
+          aria-label="Scan Page"
+          title="Scan handwritten page or script"
+        >
+          <Camera size={14} aria-hidden="true" />
+          <span className="topbar__btn-label">Scan Page</span>
+        </button>
+
         <button
           type="button"
           className="topbar__capture-btn"
           onClick={() => openQuickCapture('idea')}
+          aria-label="Quick Capture"
         >
           <Plus size={15} aria-hidden="true" />
-          <span>Quick Capture</span>
+          <span className="topbar__btn-label">Quick Capture</span>
         </button>
       </div>
     </header>

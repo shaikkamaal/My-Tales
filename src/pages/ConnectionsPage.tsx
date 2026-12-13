@@ -360,7 +360,7 @@ export function ConnectionsPage() {
         <div>
           <p className="conn-header__eyebrow">
             <Network size={13} aria-hidden="true" />
-            <span>Creative Connections — Version 1.5</span>
+            <span>Creative Connections</span>
           </p>
           <h1 className="conn-header__title">Weave Your Fictional Universe</h1>
           <p className="conn-header__subtitle">

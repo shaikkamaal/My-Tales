@@ -66,6 +66,7 @@ interface ConnectionsContextValue {
   createConnection: (input: ConnectionInput) => Promise<ConnectionLink>;
   removeConnection: (id: string) => Promise<void>;
   getConnectionsForEntity: (kind: ConnectionEntityKind, id: string) => ConnectionLink[];
+  refreshFromDb: () => Promise<void>;
 }
 
 const ConnectionsContext = createContext<ConnectionsContextValue | null>(null);
@@ -83,6 +84,24 @@ export function ConnectionsProvider({ children }: { children: ReactNode }) {
   const [connections, setConnections] = useState<ConnectionLink[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const refreshFromDb = useCallback(async () => {
+    try {
+      const [w, c, l] = await Promise.all([
+        getAllWorlds(),
+        getAllCharacters(),
+        getAllConnections(),
+      ]);
+      setWorlds(w);
+      setCharacters(c);
+      setConnections(l);
+      setError(null);
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error ? err.message : 'Unable to reload Creative Connections database.'
+      );
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -283,6 +302,7 @@ export function ConnectionsProvider({ children }: { children: ReactNode }) {
       createConnection,
       removeConnection,
       getConnectionsForEntity,
+      refreshFromDb,
     }),
     [
       worlds,
@@ -299,6 +319,7 @@ export function ConnectionsProvider({ children }: { children: ReactNode }) {
       createConnection,
       removeConnection,
       getConnectionsForEntity,
+      refreshFromDb,
     ]
   );
 

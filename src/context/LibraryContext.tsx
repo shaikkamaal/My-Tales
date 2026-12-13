@@ -34,6 +34,7 @@ interface LibraryContextValue {
   removeEntry: (id: string) => Promise<void>;
   togglePinEntry: (id: string) => Promise<void>;
   markEntryOpened: (id: string) => Promise<void>;
+  refreshFromDb: () => Promise<void>;
 }
 
 const LibraryContext = createContext<LibraryContextValue | null>(null);
@@ -52,6 +53,18 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   const [quickCaptureOpen, setQuickCaptureOpen] = useState(false);
   const [quickCaptureDefaultCategory, setQuickCaptureDefaultCategory] =
     useState<LibraryCategory>('idea');
+
+  const refreshFromDb = useCallback(async () => {
+    try {
+      const loaded = await getAllLibraryEntries();
+      setEntries(loaded);
+      setError(null);
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error ? err.message : 'Unable to reload Creative Library from IndexedDB.'
+      );
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -212,6 +225,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       removeEntry,
       togglePinEntry,
       markEntryOpened,
+      refreshFromDb,
     }),
     [
       entries,
@@ -228,6 +242,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       removeEntry,
       togglePinEntry,
       markEntryOpened,
+      refreshFromDb,
     ]
   );
 

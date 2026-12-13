@@ -129,7 +129,7 @@ export function AppShell({ children }: AppShellProps) {
           </NavLink>
 
           <div className="sanctuary-rail__meta">
-            <span className="sanctuary-rail__version">Version 1.5</span>
+            <span className="sanctuary-rail__version">Sanctuary</span>
             <span className="sanctuary-rail__dot" aria-hidden="true" />
             <span>{activeThemeName}</span>
           </div>
@@ -140,7 +140,6 @@ export function AppShell({ children }: AppShellProps) {
       <div className="app-shell__body">
         <TopBar
           currentTitle={activeSpace.title}
-          currentVersionBadge={activeSpace.versionLabel}
           onOpenMenu={() => setMobileMenuOpen(true)}
         />
 

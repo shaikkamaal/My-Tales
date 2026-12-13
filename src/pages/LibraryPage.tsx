@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Plus, Search, Sparkles, Tag, X } from 'lucide-react';
+import { Camera, Plus, Search, Sparkles, Tag, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext';
+import { useScanner } from '../context/ScannerContext';
 import {
   CATEGORY_META_MAP,
   LIBRARY_CATEGORIES,
@@ -27,7 +28,9 @@ export function LibraryPage() {
     removeEntry,
     togglePinEntry,
     markEntryOpened,
+    refreshFromDb,
   } = useLibrary();
+  const { openScanner } = useScanner();
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
@@ -64,7 +67,8 @@ export function LibraryPage() {
       journal: 0,
     };
     for (const entry of entries) {
-      counts[entry.category] += 1;
+      const cat = entry.category in counts ? entry.category : 'idea';
+      counts[cat] += 1;
     }
     return counts;
   }, [entries]);
@@ -73,30 +77,32 @@ export function LibraryPage() {
     const q = searchQuery.trim().toLowerCase();
 
     const matches = entries.filter((entry) => {
-      if (activeCategory !== 'all' && entry.category !== activeCategory) return false;
-      if (selectedTag && !entry.tags.includes(selectedTag)) return false;
+      const entryCat = entry.category in CATEGORY_META_MAP ? entry.category : 'idea';
+      const entryTags = Array.isArray(entry.tags) ? entry.tags : [];
+      if (activeCategory !== 'all' && entryCat !== activeCategory) return false;
+      if (selectedTag && !entryTags.includes(selectedTag)) return false;
       if (!q) return true;
 
       return (
-        entry.title.toLowerCase().includes(q) ||
-        entry.excerpt.toLowerCase().includes(q) ||
-        entry.content.toLowerCase().includes(q) ||
-        entry.tags.some((t) => t.toLowerCase().includes(q))
+        (entry.title ?? '').toLowerCase().includes(q) ||
+        (entry.excerpt ?? '').toLowerCase().includes(q) ||
+        (entry.content ?? '').toLowerCase().includes(q) ||
+        entryTags.some((t) => t.toLowerCase().includes(q))
       );
     });
 
     return matches.sort((a, b) => {
-      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+      if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
       switch (sortBy) {
         case 'opened':
-          return b.lastOpenedAt.localeCompare(a.lastOpenedAt);
+          return (b.lastOpenedAt || '').localeCompare(a.lastOpenedAt || '');
         case 'created':
-          return b.createdAt.localeCompare(a.createdAt);
+          return (b.createdAt || '').localeCompare(a.createdAt || '');
         case 'title':
-          return a.title.localeCompare(b.title);
+          return (a.title || '').localeCompare(b.title || '');
         case 'updated':
         default:
-          return b.updatedAt.localeCompare(a.updatedAt);
+          return (b.updatedAt || '').localeCompare(a.updatedAt || '');
       }
     });
   }, [entries, activeCategory, selectedTag, searchQuery, sortBy]);
@@ -121,7 +127,7 @@ export function LibraryPage() {
         <div>
           <p className="library-header__eyebrow">
             <Sparkles size={13} aria-hidden="true" />
-            <span>Creative Library — Version 1.1</span>
+            <span>Creative Library</span>
           </p>
           <h1 className="library-header__title">
             {activeCategoryMeta ? activeCategoryMeta.label : 'Your Creative Vault'}
@@ -133,14 +139,25 @@ export function LibraryPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="btn-primary library-header__cta"
-          onClick={() => openQuickCapture(activeCategory === 'all' ? 'story' : activeCategory)}
-        >
-          <Plus size={16} aria-hidden="true" />
-          <span>New Entry</span>
-        </button>
+        <div className="library-header__actions">
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => openScanner(activeCategory === 'all' ? 'story' : activeCategory)}
+          >
+            <Camera size={15} aria-hidden="true" />
+            <span>Scan Page</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn-primary library-header__cta"
+            onClick={() => openQuickCapture(activeCategory === 'all' ? 'story' : activeCategory)}
+          >
+            <Plus size={16} aria-hidden="true" />
+            <span>New Entry</span>
+          </button>
+        </div>
       </header>
 
       {/* Category Shelf Tabs */}
@@ -244,7 +261,14 @@ export function LibraryPage() {
       {/* Error State */}
       {error && (
         <div className="library-alert" role="alert">
-          {error}
+          <span>{error}</span>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => void refreshFromDb()}
+          >
+            Retry
+          </button>
         </div>
       )}
 

@@ -44,6 +44,13 @@
   flex-shrink: 0;
 }
 
+.library-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 /* Category Tabs */
 .library-tabs {
   display: flex;
@@ -224,6 +231,11 @@
 }
 
 .library-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 14px 18px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(226, 109, 45, 0.45);

@@ -21,7 +21,7 @@ export function ThemeGalleryPage() {
         <div>
           <p className="themes-header__eyebrow">
             <Palette size={13} aria-hidden="true" />
-            <span>Theme Gallery — Version 1.4</span>
+            <span>Theme Gallery</span>
           </p>
           <h1 className="themes-header__title">Dress Every Tale in Its Own World</h1>
           <p className="themes-header__subtitle">

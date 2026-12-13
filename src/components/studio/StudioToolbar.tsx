@@ -34,7 +34,7 @@ export function StudioToolbar({
   onToggleFocusMode,
   onToggleInfo,
 }: StudioToolbarProps) {
-  if (!editor) return null;
+  if (!editor || editor.isDestroyed) return null;
 
   return (
     <div className="studio-toolbar" role="toolbar" aria-label="Text formatting controls">

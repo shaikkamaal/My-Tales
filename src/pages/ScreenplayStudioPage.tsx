@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Clapperboard, CloudOff, Loader2, PanelLeft, Plus } from 'lucide-react';
+import { Camera, Check, Clapperboard, CloudOff, Loader2, PanelLeft, Plus } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useScreenplays } from '../context/ScreenplayContext';
+import { useScanner } from '../context/ScannerContext';
 import {
   SCREENPLAY_ELEMENT_MAP,
   countScreenplayWords,
@@ -16,7 +17,6 @@ import { SceneNavigator } from '../components/screenplay/SceneNavigator';
 import { ScreenplayToolbar } from '../components/screenplay/ScreenplayToolbar';
 import { ScreenplayEditor } from '../components/screenplay/ScreenplayEditor';
 import { ExportMenu } from '../components/shared/ExportMenu';
-import { exportScreenplayToDocx, exportScreenplayToPdf } from '../utils/exportDocuments';
 import './ScreenplayStudio.css';
 
 type SaveStatus = 'saved' | 'dirty' | 'saving' | 'error';
@@ -42,6 +42,7 @@ export function ScreenplayStudioPage() {
     removeScreenplay,
     markScreenplayOpened,
   } = useScreenplays();
+  const { openScanner } = useScanner();
 
   const [focusMode, setFocusMode] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -346,14 +347,24 @@ export function ScreenplayStudioPage() {
               Parentheticals, Dialogue, Transitions, and Shots — complete with automatic transitions,
               character suggestions, and scene navigation.
             </p>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => void handleCreateScript()}
-            >
-              <Plus size={16} aria-hidden="true" />
-              <span>Start New Screenplay</span>
-            </button>
+            <div className="sp-empty__actions">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => void handleCreateScript()}
+              >
+                <Plus size={16} aria-hidden="true" />
+                <span>Start New Screenplay</span>
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => openScanner('screenplay')}
+              >
+                <Camera size={15} aria-hidden="true" />
+                <span>Scan Script Page</span>
+              </button>
+            </div>
           </div>
         ) : (
           <>
@@ -370,27 +381,54 @@ export function ScreenplayStudioPage() {
                     <span>Scenes</span>
                   </button>
                 )}
-                <span className="sp-header__badge">Structured Screenplay · v1.3</span>
+                <span className="sp-header__badge">Structured Screenplay</span>
               </div>
 
               <div className="sp-header__right">
+                <button
+                  type="button"
+                  className="sp-action-btn"
+                  onClick={() => openScanner('screenplay')}
+                  title="Scan handwritten or printed script page"
+                >
+                  <Camera size={14} aria-hidden="true" />
+                  <span>Scan Script</span>
+                </button>
+
                 <ExportMenu
-                  onExportPdf={() =>
+                  pdfLabel="Industry Screenplay PDF"
+                  pdfSubLabel="Title page + Courier 12pt .pdf"
+                  designedPdfLabel="Designed Cinema PDF"
+                  designedPdfSubLabel="Vintage sepia edition .pdf"
+                  onExportPdf={async () => {
+                    const { exportScreenplayToPdf } = await import('../utils/exportDocuments');
                     exportScreenplayToPdf({
                       title: titleDraft || activeScript.title,
                       author: authorDraft,
                       logline: loglineDraft,
                       blocks: blocksDraft,
-                    })
-                  }
-                  onExportDocx={() =>
-                    exportScreenplayToDocx({
+                    });
+                  }}
+                  onExportDesignedPdf={async () => {
+                    const { exportScreenplayToDesignedPdf } = await import(
+                      '../utils/exportDocuments'
+                    );
+                    exportScreenplayToDesignedPdf({
                       title: titleDraft || activeScript.title,
                       author: authorDraft,
                       logline: loglineDraft,
                       blocks: blocksDraft,
-                    })
-                  }
+                    });
+                  }}
+                  onExportDocx={async () => {
+                    const { exportScreenplayToDocx } = await import('../utils/exportDocuments');
+                    await exportScreenplayToDocx({
+                      title: titleDraft || activeScript.title,
+                      author: authorDraft,
+                      logline: loglineDraft,
+                      blocks: blocksDraft,
+                    });
+                  }}
                 />
 
                 <div className="sp-save-status" role="status" aria-live="polite">

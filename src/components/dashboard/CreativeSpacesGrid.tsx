@@ -10,6 +10,14 @@ export function CreativeSpacesGrid() {
   const { recentEntries, openQuickCapture } = useLibrary();
   const creativeSpaces = APP_SPACES.filter((space) => space.id !== 'dashboard');
 
+  const spaceBadgeMap: Record<string, string> = {
+    library: 'Vault',
+    'writing-studio': 'Manuscripts',
+    'screenplay-studio': 'Cinema',
+    'theme-gallery': 'Atmosphere',
+    connections: 'World-Building',
+  };
+
   return (
     <section className="spaces-section animate-enter animate-delay-2" aria-labelledby="spaces-heading">
       <div className="section-header">
@@ -34,7 +42,7 @@ export function CreativeSpacesGrid() {
             <div>
               <div className="recent-alcove__title-row">
                 <h3 className="recent-alcove__title">Recently Opened Works</h3>
-                <span className="version-chip">Creative Library · v1.1</span>
+                <span className="version-chip">Personal Archive</span>
               </div>
               <p className="recent-alcove__text">
                 {recentEntries.length > 0
@@ -105,9 +113,7 @@ export function CreativeSpacesGrid() {
                   space.status === 'active' ? 'version-chip--active' : ''
                 }`}
               >
-                {space.status === 'active'
-                  ? `Active · ${space.versionLabel.replace('Version ', 'v')}`
-                  : space.versionLabel}
+                {spaceBadgeMap[space.id] ?? 'Creative Space'}
               </span>
             </div>
 
@@ -115,7 +121,7 @@ export function CreativeSpacesGrid() {
             <p className="space-card__tagline">{space.tagline}</p>
 
             <span className="space-card__cta">
-              <span>{space.status === 'active' ? 'Open space' : 'Preview space'}</span>
+              <span>{space.status === 'active' ? 'Enter space' : 'Preview space'}</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </span>
           </Link>

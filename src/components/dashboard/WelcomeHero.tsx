@@ -38,9 +38,9 @@ export function WelcomeHero() {
         <div className="welcome-hero__status">
           <span className="welcome-hero__status-dot" aria-hidden="true" />
           <span>
-            Version 1.5 — Creative Connections Active ({entries.length}{' '}
+            Personal Writing Sanctuary · {entries.length}{' '}
             {entries.length === 1 ? 'work' : 'works'} · {screenplays.length}{' '}
-            {screenplays.length === 1 ? 'script' : 'scripts'})
+            {screenplays.length === 1 ? 'script' : 'scripts'}
           </span>
         </div>
 

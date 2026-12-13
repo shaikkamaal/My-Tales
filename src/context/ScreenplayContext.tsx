@@ -29,6 +29,7 @@ interface ScreenplayContextValue {
   ) => Promise<ScreenplayDocument | null>;
   removeScreenplay: (id: string) => Promise<void>;
   markScreenplayOpened: (id: string) => Promise<void>;
+  refreshFromDb: () => Promise<void>;
 }
 
 const ScreenplayContext = createContext<ScreenplayContextValue | null>(null);
@@ -44,6 +45,16 @@ export function ScreenplayProvider({ children }: { children: ReactNode }) {
   const [screenplays, setScreenplays] = useState<ScreenplayDocument[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const refreshFromDb = useCallback(async () => {
+    try {
+      const loaded = await getAllScreenplays();
+      setScreenplays(loaded);
+      setError(null);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Unable to reload screenplays.');
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -144,6 +155,7 @@ export function ScreenplayProvider({ children }: { children: ReactNode }) {
       updateScreenplay,
       removeScreenplay,
       markScreenplayOpened,
+      refreshFromDb,
     }),
     [
       screenplays,
@@ -153,6 +165,7 @@ export function ScreenplayProvider({ children }: { children: ReactNode }) {
       updateScreenplay,
       removeScreenplay,
       markScreenplayOpened,
+      refreshFromDb,
     ]
   );
 

@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Theme-Specific Opening / Transition Experiences (Version 1.4)
+   Lightweight (~1.15s), skippable, and respectful of reduced motion.
+   ========================================================================== */
+
+@keyframes themeVeilLifecycle {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes parchmentUnfurl {
+  0% {
+    transform: scaleY(0.84) scaleX(0.96);
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -18vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(42px, 85vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+.theme-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: themeVeilLifecycle 1150ms var(--ease-cinematic) forwards;
+}
+
+.theme-veil--dark-cinematic {
+  background: radial-gradient(circle at 50% 50%, rgba(226, 109, 45, 0.16), rgba(7, 6, 10, 0.94));
+}
+
+.theme-veil--medieval-chronicles {
+  background: radial-gradient(circle at 50% 50%, rgba(168, 118, 48, 0.24), rgba(22, 16, 11, 0.95));
+}
+
+.theme-veil--love-memories {
+  background: radial-gradient(circle at 50% 50%, rgba(228, 154, 168, 0.22), rgba(27, 18, 22, 0.94));
+}
+
+.theme-veil--dark-fantasy {
+  background: radial-gradient(circle at 50% 50%, rgba(169, 183, 208, 0.18), rgba(7, 9, 15, 0.96));
+}
+
+.theme-veil--vintage-cinema {
+  background: radial-gradient(circle at 50% 50%, rgba(212, 154, 82, 0.2), rgba(16, 12, 9, 0.96));
+}
+
+.theme-veil--classic-writer {
+  background: radial-gradient(circle at 50% 50%, rgba(201, 195, 184, 0.16), rgba(15, 16, 19, 0.95));
+}
+
+.theme-veil__card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 34px 44px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--accent-gold-border);
+  background: rgba(12, 10, 16, 0.72);
+  backdrop-filter: blur(12px);
+  animation: parchmentUnfurl 520ms var(--ease-cinematic) both;
+}
+
+.theme-veil--medieval-chronicles .theme-veil__card {
+  border: 2px double rgba(217, 167, 83, 0.55);
+}
+
+.theme-veil__emblem {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-gold-border);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+}
+
+.theme-veil__name {
+  font-family: var(--font-brand);
+  font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.theme-veil__label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+}
+
+/* Drifting petals for Love & Memories */
+.theme-veil__petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 18px;
+  border-radius: 60% 40% 60% 40%;
+  background: linear-gradient(135deg, #f6c4ce, #c77082);
+  animation: petalDrift 1100ms ease-in-out forwards;
+}
+
+.petal--1 { left: 16%; animation-delay: 0ms; }
+.petal--2 { left: 34%; animation-delay: 80ms; }
+.petal--3 { left: 52%; animation-delay: 40ms; }
+.petal--4 { left: 70%; animation-delay: 120ms; }
+.petal--5 { left: 84%; animation-delay: 60ms; }
+
+/* Subtle cinema frame lines for Vintage Cinema */
+.theme-veil__film-frame {
+  position: absolute;
+  inset: 28px;
+  border: 1px solid rgba(214, 156, 84, 0.25);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}

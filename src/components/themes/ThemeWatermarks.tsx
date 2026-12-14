@@ -661,3 +661,476 @@ export function ClassicOpenBookSvg(props: IconSvgProps) {
     </svg>
   );
 }
+
+
+/* ==========================================================================
+   BRAND-NEW UNIQUE COMPLEMENTARY WATERMARKS (No Mirrored Repeats!)
+   ========================================================================== */
+
+/* Dark Cinematic — Hanging Writer's Lantern & Unfurled Wax-Sealed Scroll */
+export function DarkCinematicLanternSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 120 156" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M60 8V28" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="60" cy="34" r="6" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M36 52C42 42 50 38 60 38C70 38 78 42 84 52H36Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.1"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M38 52L32 114H88L82 52"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M48 52L46 114M72 52L74 114" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.6" />
+      {/* Inner Ember Flame */}
+      <path
+        d="M60 68C54 78 52 86 56 94C58 98 62 98 64 94C68 86 66 78 60 68Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        fill="currentColor"
+        fillOpacity="0.22"
+      />
+      <path
+        d="M26 114H94L86 126H34L26 114Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.08"
+        strokeLinejoin="round"
+      />
+      <path d="M52 126L60 142L68 126" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" />
+      {/* Soft Light Rays */}
+      <path
+        d="M16 82H24M96 82H104M20 64L27 68M100 64L93 68"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeOpacity="0.55"
+      />
+    </svg>
+  );
+}
+
+export function DarkCinematicScrollSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 210 130" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Left Rolled Scroll Edge */}
+      <path
+        d="M30 24C20 24 14 32 14 42V96C14 106 22 112 32 112C42 112 48 106 48 96V42"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        fill="currentColor"
+        fillOpacity="0.08"
+      />
+      {/* Main Unfurled Parchment Body */}
+      <path
+        d="M30 24H168C178 24 186 32 186 42V88C186 98 178 104 168 104H48"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+      />
+      {/* Right Curled Roll */}
+      <path
+        d="M168 24C159 24 154 31 154 40C154 48 160 54 168 54H186"
+        stroke="currentColor"
+        strokeWidth="1.35"
+      />
+      {/* Manuscript Lines */}
+      <path
+        d="M64 46H138M64 60H144M64 74H126M64 88H106"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeOpacity="0.68"
+      />
+      {/* Wax Seal & Ribbons */}
+      <circle cx="144" cy="92" r="11" stroke="currentColor" strokeWidth="1.5" fill="currentColor" fillOpacity="0.16" />
+      <circle cx="144" cy="92" r="5" stroke="currentColor" strokeWidth="1.1" />
+      <path d="M139 102L134 120L143 114L149 122L148 103" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/* Medieval Chronicles — Ceremonial Greatsword & Royal Compass Decree */
+export function MedievalSwordBannerSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 130 156" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Pommel & Grip */}
+      <circle cx="65" cy="18" r="6" stroke="currentColor" strokeWidth="1.6" fill="currentColor" fillOpacity="0.12" />
+      <path d="M65 24V44" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      {/* Ornate Crossguard */}
+      <path
+        d="M34 44C44 48 54 48 65 48C76 48 86 48 96 44L88 52H42L34 44Z"
+        stroke="currentColor"
+        strokeWidth="1.55"
+        fill="currentColor"
+        fillOpacity="0.12"
+        strokeLinejoin="round"
+      />
+      {/* Blade */}
+      <path
+        d="M58 52L60 124L65 144L70 124L72 52"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.08"
+        strokeLinejoin="round"
+      />
+      <path d="M65 54V128" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.65" />
+      {/* Draped Heraldic Banner */}
+      <path
+        d="M42 52V104L56 94L58 52M88 52V104L74 94L72 52"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeOpacity="0.72"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function MedievalWaxScrollSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 210 140" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Antique Compass Rose */}
+      <circle cx="62" cy="70" r="44" stroke="currentColor" strokeWidth="1.35" strokeOpacity="0.7" />
+      <circle cx="62" cy="70" r="35" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" strokeOpacity="0.65" />
+      <path
+        d="M62 20L70 62L112 70L70 78L62 120L54 78L12 70L54 62L62 20Z"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        fill="currentColor"
+        fillOpacity="0.12"
+        strokeLinejoin="round"
+      />
+      <circle cx="62" cy="70" r="5" fill="currentColor" />
+      {/* Royal Goblet & Scroll Ribbon Accent */}
+      <path
+        d="M132 34H184L176 68C174 78 166 84 158 84C150 84 142 78 140 68L132 34Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.1"
+        strokeLinejoin="round"
+      />
+      <path d="M158 84V112M140 112H176" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      <path d="M142 46H174" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.65" />
+    </svg>
+  );
+}
+
+/* Love & Memories — Wax-Sealed Love Letter & Delicate Crescent Flower Wreath */
+export function LoveSealedLetterSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Envelope Body */}
+      <rect
+        x="18"
+        y="34"
+        width="116"
+        height="76"
+        rx="6"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        fill="currentColor"
+        fillOpacity="0.09"
+      />
+      {/* Envelope Flap */}
+      <path
+        d="M20 38L76 78L132 38"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M22 106L58 76M130 106L94 76"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeOpacity="0.6"
+      />
+      {/* Heart Wax Seal */}
+      <path
+        d="M76 86C76 86 64 78 64 70C64 65 68 62 72 64C74 65 75.5 67 76 68.5C76.5 67 78 65 80 64C84 62 88 65 88 70C88 78 76 86 76 86Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        fill="currentColor"
+        fillOpacity="0.24"
+      />
+      {/* Tucked Lavender Sprig */}
+      <path d="M114 34C122 22 132 14 144 10" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+      <ellipse cx="127" cy="21" rx="4" ry="2.2" transform="rotate(-35 127 21)" fill="currentColor" fillOpacity="0.55" />
+      <ellipse cx="136" cy="14" rx="4" ry="2.2" transform="rotate(-35 136 14)" fill="currentColor" fillOpacity="0.55" />
+      <ellipse cx="134" cy="24" rx="3.8" ry="2" transform="rotate(20 134 24)" fill="currentColor" fillOpacity="0.45" />
+    </svg>
+  );
+}
+
+export function LoveBlossomWreathSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 165 155" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Crescent Vine Arc */}
+      <path
+        d="M36 28C16 62 24 106 58 128C92 148 134 134 148 98"
+        stroke="currentColor"
+        strokeWidth="1.55"
+        strokeLinecap="round"
+      />
+      <path
+        d="M44 36C28 66 35 102 64 120C92 136 124 125 136 96"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeOpacity="0.55"
+        strokeLinecap="round"
+      />
+      {/* Five-Petal Wildflower Blossoms */}
+      <g transform="translate(38 82)">
+        <circle cx="0" cy="-9" r="5" stroke="currentColor" strokeWidth="1.25" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="8.5" cy="-3" r="5" stroke="currentColor" strokeWidth="1.25" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="5" cy="7" r="5" stroke="currentColor" strokeWidth="1.25" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="-5" cy="7" r="5" stroke="currentColor" strokeWidth="1.25" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="-8.5" cy="-3" r="5" stroke="currentColor" strokeWidth="1.25" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="0" cy="0" r="3" fill="currentColor" />
+      </g>
+      <g transform="translate(96 130)">
+        <circle cx="0" cy="-7" r="4" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="6.5" cy="-2" r="4" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="4" cy="5.5" r="4" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="-4" cy="5.5" r="4" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="-6.5" cy="-2" r="4" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.14" />
+        <circle cx="0" cy="0" r="2.4" fill="currentColor" />
+      </g>
+      {/* Delicate Leaves */}
+      <path d="M56 116C48 106 54 96 66 98C68 108 64 114 56 116Z" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.12" />
+      <path d="M126 112C122 100 130 92 140 96C140 106 134 112 126 112Z" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.12" />
+    </svg>
+  );
+}
+
+/* Dark Fantasy — Midnight Raven on Branch & Obsidian Arcane Spire */
+export function DarkFantasyRavenSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 164 148" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Perched Raven Silhouette */}
+      <path
+        d="M52 46C62 34 78 32 88 42L104 40L92 50C98 62 96 80 86 96L54 118L44 114L62 92C50 84 44 64 52 46Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        fill="currentColor"
+        fillOpacity="0.14"
+        strokeLinejoin="round"
+      />
+      {/* Wing Feather Strokes */}
+      <path d="M58 64C68 70 76 80 82 90M64 58C74 64 82 74 86 84" stroke="currentColor" strokeWidth="1.15" strokeOpacity="0.65" strokeLinecap="round" />
+      <circle cx="80" cy="44" r="1.8" fill="currentColor" />
+      {/* Gnarled Branch */}
+      <path
+        d="M14 114C44 104 82 102 146 112M106 107L124 94M40 107L26 96"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+      />
+      {/* Night Stars */}
+      <path d="M126 26L128 32L134 34L128 36L126 42L124 36L118 34L124 32L126 26Z" fill="currentColor" />
+      <circle cx="34" cy="34" r="2" fill="currentColor" />
+      <circle cx="142" cy="54" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function DarkFantasyCrystalTowerSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 210 154" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Floating Arcane Crystal */}
+      <path
+        d="M105 14L118 36L105 56L92 36L105 14Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.18"
+        strokeLinejoin="round"
+      />
+      <path d="M105 14V56M92 36H118" stroke="currentColor" strokeWidth="1" strokeOpacity="0.65" />
+      {/* Gothic Obsidian Spire */}
+      <path
+        d="M78 144L88 68L105 58L122 68L132 144"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        fill="currentColor"
+        fillOpacity="0.1"
+        strokeLinejoin="round"
+      />
+      {/* Flanking Crags */}
+      <path
+        d="M26 144L54 96L74 116L82 106M184 144L156 96L136 116L128 106"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Gothic Lancet Windows */}
+      <path
+        d="M105 78C101 82 101 92 101 102H109C109 92 109 82 105 78Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+      />
+      <path d="M16 144H194" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/* Vintage Cinema — Director's Clapperboard & Admit-One Cinema Ticket */
+export function VintageClapperboardSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 160 144" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Hinged Top Clapper Stick (angled open) */}
+      <g transform="rotate(-14 26 52)">
+        <rect
+          x="24"
+          y="30"
+          width="112"
+          height="18"
+          rx="3"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          fill="currentColor"
+          fillOpacity="0.12"
+        />
+        <path
+          d="M42 30L34 48M64 30L56 48M86 30L78 48M108 30L100 48M128 30L120 48"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+      </g>
+      {/* Slate Board */}
+      <rect
+        x="24"
+        y="54"
+        width="112"
+        height="72"
+        rx="5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        fill="currentColor"
+        fillOpacity="0.08"
+      />
+      <path d="M24 74H136M24 98H136M78 74V126" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.65" />
+      <circle cx="32" cy="64" r="2.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function VintageCinemaTicketSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 206 122" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Notched Vintage Ticket Outline */}
+      <path
+        d="M22 24H184V46C176 46 172 52 172 61C172 70 176 76 184 76V98H22V76C30 76 34 70 34 61C34 52 30 46 22 46V24Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        fill="currentColor"
+        fillOpacity="0.09"
+        strokeLinejoin="round"
+      />
+      {/* Inner Double Frame */}
+      <rect
+        x="38"
+        y="34"
+        width="130"
+        height="54"
+        rx="3"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeOpacity="0.7"
+      />
+      {/* Perforation Line */}
+      <path d="M138 34V88" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 4" />
+      {/* Star Emblem & Classic Ticket Lines */}
+      <path
+        d="M68 48L71 55L79 56L73 61L75 69L68 65L61 69L63 61L57 56L65 55L68 48Z"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
+      <path d="M90 54H126M90 66H120" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M148 52V70M156 52V70" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeOpacity="0.7" />
+    </svg>
+  );
+}
+
+/* Classic Writer — Glass Inkwell with Quill & Vintage Desk Typewriter */
+export function ClassicInkwellSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 144 152" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Feather Quill Resting in Bottle */}
+      <path
+        d="M84 70C96 48 112 28 128 16C124 38 112 58 92 72"
+        stroke="currentColor"
+        strokeWidth="1.55"
+        fill="currentColor"
+        fillOpacity="0.1"
+        strokeLinejoin="round"
+      />
+      <path d="M74 84L126 18" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" />
+      {/* Faceted Glass Ink Bottle */}
+      <rect x="52" y="70" width="36" height="12" rx="3" stroke="currentColor" strokeWidth="1.65" />
+      <path
+        d="M46 82H94L104 102V130C104 134 100 138 96 138H44C40 138 36 134 36 130V102L46 82Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        fill="currentColor"
+        fillOpacity="0.09"
+        strokeLinejoin="round"
+      />
+      {/* Ink Level Wave */}
+      <path
+        d="M38 114C52 110 66 118 80 114C90 111 98 112 102 114"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeOpacity="0.7"
+      />
+    </svg>
+  );
+}
+
+export function ClassicTypewriterSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 206 138" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Emerging Manuscript Sheet */}
+      <path
+        d="M66 18H140V58H66V18Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="currentColor"
+        fillOpacity="0.08"
+      />
+      <path d="M78 30H128M78 40H122M78 50H112" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeOpacity="0.7" />
+      {/* Platen Roller & Knobs */}
+      <rect x="44" y="54" width="118" height="14" rx="5" stroke="currentColor" strokeWidth="1.65" />
+      <path d="M32 61H44M162 61H174" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      {/* Typewriter Chassis */}
+      <path
+        d="M42 68H164L180 112C182 118 178 124 172 124H34C28 124 24 118 26 112L42 68Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        fill="currentColor"
+        fillOpacity="0.1"
+        strokeLinejoin="round"
+      />
+      {/* Key Rows */}
+      <circle cx="62" cy="92" r="4" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="80" cy="92" r="4" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="98" cy="92" r="4" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="116" cy="92" r="4" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="134" cy="92" r="4" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="152" cy="92" r="4" stroke="currentColor" strokeWidth="1.25" />
+      <rect x="74" y="106" width="58" height="7" rx="3" stroke="currentColor" strokeWidth="1.35" />
+    </svg>
+  );
+}

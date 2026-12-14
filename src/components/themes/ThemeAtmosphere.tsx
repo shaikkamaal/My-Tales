@@ -1,17 +1,29 @@
 import type { StoryThemeId } from '../../config/themes';
 import {
   ClassicFountainPenSvg,
+  ClassicInkwellSvg,
   ClassicOpenBookSvg,
+  ClassicTypewriterSvg,
   DarkCinematicDragonSvg,
+  DarkCinematicLanternSvg,
   DarkCinematicQuillFlameSvg,
+  DarkCinematicScrollSvg,
+  DarkFantasyCrystalTowerSvg,
   DarkFantasyDragonSvg,
   DarkFantasyMoonRuneSvg,
+  DarkFantasyRavenSvg,
+  LoveBlossomWreathSvg,
   LoveButterflySvg,
   LoveFloralBranchSvg,
+  LoveSealedLetterSvg,
   MedievalCastleSvg,
   MedievalCornerSvg,
   MedievalCrestSvg,
+  MedievalSwordBannerSvg,
+  MedievalWaxScrollSvg,
   VintageCameraSvg,
+  VintageCinemaTicketSvg,
+  VintageClapperboardSvg,
   VintageFilmReelSvg,
 } from './ThemeWatermarks';
 import './ThemeAtmosphere.css';
@@ -26,9 +38,8 @@ interface ThemeAtmosphereProps {
 
 /**
  * Reusable, pointer-events-none decorative watermark & border ornament layer.
- * - Adapts automatically to the active theme so background illustrations shift
- *   with every theme and softly glow through frosted glass cards.
- * - Always pointer-events: none so writing, selection, and navigation are never obstructed.
+ * - Every corner displays its own unique custom SVG illustration (zero mirrored repeats).
+ * - Automatically changes artwork whenever the writer switches themes.
  */
 export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtmosphereProps) {
   if (disabled) return null;
@@ -46,9 +57,8 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
           <DarkCinematicDragonSvg className="atmo-mark atmo-mark--br-wide" />
           {isWorkspace && (
             <>
-              <DarkCinematicQuillFlameSvg className="atmo-mark atmo-mark--tl-soft" />
-              <ClassicOpenBookSvg className="atmo-mark atmo-mark--bl-wide" />
-              <DarkCinematicDragonSvg className="atmo-mark atmo-mark--mid-left" />
+              <DarkCinematicLanternSvg className="atmo-mark atmo-mark--tl-soft" />
+              <DarkCinematicScrollSvg className="atmo-mark atmo-mark--bl-wide" />
             </>
           )}
         </>
@@ -64,8 +74,8 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
           <MedievalCastleSvg className="atmo-mark atmo-mark--br-wide" />
           {isWorkspace && (
             <>
-              <MedievalCrestSvg className="atmo-mark atmo-mark--tl-soft" />
-              <MedievalCastleSvg className="atmo-mark atmo-mark--bl-wide" />
+              <MedievalSwordBannerSvg className="atmo-mark atmo-mark--tl-soft" />
+              <MedievalWaxScrollSvg className="atmo-mark atmo-mark--bl-wide" />
             </>
           )}
         </>
@@ -74,10 +84,9 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
       {themeId === 'love-memories' && (
         <>
           <LoveFloralBranchSvg className="atmo-mark atmo-mark--bl-floral" />
-          <LoveFloralBranchSvg className="atmo-mark atmo-mark--tr-floral" />
-          <LoveButterflySvg className="atmo-mark atmo-mark--tl-butterfly" />
+          <LoveBlossomWreathSvg className="atmo-mark atmo-mark--tr-floral" />
+          <LoveSealedLetterSvg className="atmo-mark atmo-mark--tl-butterfly" />
           <LoveButterflySvg className="atmo-mark atmo-mark--br-butterfly" />
-          {isWorkspace && <LoveButterflySvg className="atmo-mark atmo-mark--mid-right" />}
         </>
       )}
 
@@ -89,8 +98,8 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
           <DarkFantasyDragonSvg className="atmo-mark atmo-mark--br-wide" />
           {isWorkspace && (
             <>
-              <DarkFantasyMoonRuneSvg className="atmo-mark atmo-mark--tl-soft" />
-              <DarkFantasyDragonSvg className="atmo-mark atmo-mark--bl-wide" />
+              <DarkFantasyRavenSvg className="atmo-mark atmo-mark--tl-soft" />
+              <DarkFantasyCrystalTowerSvg className="atmo-mark atmo-mark--bl-wide" />
             </>
           )}
         </>
@@ -104,8 +113,8 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
           <VintageCameraSvg className="atmo-mark atmo-mark--br-wide" />
           {isWorkspace && (
             <>
-              <VintageFilmReelSvg className="atmo-mark atmo-mark--tl-soft" />
-              <VintageCameraSvg className="atmo-mark atmo-mark--bl-wide" />
+              <VintageClapperboardSvg className="atmo-mark atmo-mark--tl-soft" />
+              <VintageCinemaTicketSvg className="atmo-mark atmo-mark--bl-wide" />
             </>
           )}
         </>
@@ -117,8 +126,8 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
           <ClassicOpenBookSvg className="atmo-mark atmo-mark--br-wide" />
           {isWorkspace && (
             <>
-              <ClassicFountainPenSvg className="atmo-mark atmo-mark--tl-soft" />
-              <ClassicOpenBookSvg className="atmo-mark atmo-mark--bl-wide" />
+              <ClassicInkwellSvg className="atmo-mark atmo-mark--tl-soft" />
+              <ClassicTypewriterSvg className="atmo-mark atmo-mark--bl-wide" />
             </>
           )}
         </>

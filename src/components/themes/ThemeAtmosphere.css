@@ -127,16 +127,15 @@
   width: 162px;
   height: auto;
   opacity: 0.2;
-  transform: scale(-1);
 }
 
 .atmo-mark--tl-butterfly {
   top: 26px;
   left: 24px;
-  width: 82px;
+  width: 112px;
   height: auto;
-  opacity: 0.26;
-  transform: rotate(-12deg);
+  opacity: 0.24;
+  transform: rotate(-6deg);
 }
 
 .atmo-mark--br-butterfly {
@@ -219,17 +218,15 @@
 .theme-atmo--workspace .atmo-mark--tl-soft {
   top: calc(var(--topbar-height) + 28px);
   left: calc(var(--rail-collapsed-width) + 26px);
-  width: 138px;
-  opacity: 0.12;
-  transform: scaleX(-1);
+  width: 146px;
+  opacity: 0.14;
 }
 
 .theme-atmo--workspace .atmo-mark--bl-wide {
   bottom: 20px;
   left: calc(var(--rail-collapsed-width) + 24px);
-  width: 268px;
-  opacity: 0.13;
-  transform: scaleX(-1);
+  width: 248px;
+  opacity: 0.15;
 }
 
 .theme-atmo--workspace .atmo-mark--mid-left {
@@ -282,8 +279,8 @@
 .theme-atmo--workspace .atmo-mark--tl-butterfly {
   top: calc(var(--topbar-height) + 22px);
   left: calc(var(--rail-collapsed-width) + 22px);
-  width: 86px;
-  opacity: 0.18;
+  width: 136px;
+  opacity: 0.17;
 }
 
 .theme-atmo--workspace .atmo-filmstrip--left {

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Feather, Quote, Sparkles } from 'lucide-react';
+import { Bookmark, ChevronLeft, ChevronRight, Feather, Quote } from 'lucide-react';
 import {
   getDailyInspirationIndex,
   INSPIRATION_ITEMS,
@@ -66,7 +66,7 @@ export function InspirationCard() {
               </h2>
               {isTodaysPick && (
                 <span className="inspiration-card__daily-badge">
-                  <Sparkles size={11} aria-hidden="true" />
+                  <Bookmark size={11} aria-hidden="true" />
                   <span>Today&apos;s Pick</span>
                 </span>
               )}

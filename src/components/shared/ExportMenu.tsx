@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Download, FileText, FileType2, Sparkles } from 'lucide-react';
+import { ChevronDown, Download, FileText, FileType2, Palette } from 'lucide-react';
 import './ExportMenu.css';
 
 interface ExportMenuProps {
@@ -100,7 +100,7 @@ export function ExportMenu({
               disabled={busy !== null}
               onClick={() => void handleExport('designed')}
             >
-              <Sparkles size={15} className="export-menu__item-icon" aria-hidden="true" />
+              <Palette size={15} className="export-menu__item-icon" aria-hidden="true" />
               <span className="export-menu__item-text">
                 <strong>{designedPdfLabel}</strong>
                 <span>{designedPdfSubLabel}</span>

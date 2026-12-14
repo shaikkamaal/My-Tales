@@ -12,7 +12,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Smartphone,
-  Sparkles,
+  SlidersHorizontal,
   Trash2,
   Upload,
   Wifi,
@@ -333,7 +333,7 @@ export function SettingsPage() {
       <section className="settings-card" aria-labelledby="a11y-heading">
         <div className="settings-card__header">
           <span className="settings-card__icon" aria-hidden="true">
-            <Sparkles size={18} />
+            <SlidersHorizontal size={18} />
           </span>
           <div>
             <h2 id="a11y-heading" className="settings-card__title">

@@ -5,6 +5,7 @@ export type SpaceIconKey =
   | 'screenplay'
   | 'themes'
   | 'connections'
+  | 'learn'
   | 'settings';
 
 export type SpaceStatus = 'active' | 'planned';
@@ -55,7 +56,7 @@ export const APP_SPACES: SpaceDefinition[] = [
     versionLabel: 'Version 1.1',
     tagline: 'Stories, loglines, quotes, ideas & personal journal',
     description:
-      'A curated vault where every form of expression has its own shelf — from a single half-remembered line of dialogue to a full short story or private memory.',
+      'A personal archive where every form of writing has its own shelf — from a single line of dialogue to a full short story or private memory.',
     highlights: [
       'Dedicated spaces for Stories, Storylines & Loglines, Quotes, Ideas, and Personal Journal',
       'Quick capture for fleeting sparks before they vanish',
@@ -73,7 +74,7 @@ export const APP_SPACES: SpaceDefinition[] = [
     versionLabel: 'Version 1.2',
     tagline: 'Distraction-free rich-text manuscript editor',
     description:
-      'An intimate, candlelit writing room designed for long-form immersion — with thoughtful typography, quiet autosave, and effortless manuscript organization.',
+      'A calm, candlelit writing room for long-form stories — with clean typography, automatic local saving, and simple manuscript organization.',
     highlights: [
       'Rich-text formatting crafted for literary prose',
       'Continuous local autosave with live save-status clarity',
@@ -91,7 +92,7 @@ export const APP_SPACES: SpaceDefinition[] = [
     versionLabel: 'Version 1.3',
     tagline: 'Structured cinema-grade screenplay engine',
     description:
-      'A genuine structured screenplay editor — not plain text with manual spaces. Write sluglines, action, characters, parentheticals, dialogue, and transitions with studio precision.',
+      'A genuine structured screenplay editor — not plain text with manual spaces. Write sluglines, action, characters, parentheticals, dialogue, and transitions in industry-standard layout.',
     highlights: [
       'Smart automatic transitions (Scene Heading → Action → Character → Dialogue)',
       'Proper screenplay indentation, alignment, and character name suggestions',
@@ -134,6 +135,24 @@ export const APP_SPACES: SpaceDefinition[] = [
       'Build shared fictional worlds with clear narrative relationships',
     ],
     accentHue: 'slate',
+  },
+  {
+    id: 'learn',
+    title: 'Learn My Tales',
+    shortTitle: 'Learn',
+    path: '/learn',
+    icon: 'learn',
+    status: 'active',
+    versionLabel: 'Version 2.4',
+    tagline: 'Story craft, screenplay formatting, walkthrough & backup guide',
+    description:
+      'Beginner-friendly tutorials for storytelling and screenplays, visual formatting examples, a guided tour of My Tales, and a clear JSON backup guide.',
+    highlights: [
+      'Story-writing craft guides with clear visual examples',
+      'Formatted screenplay tutorials and reference notes gallery',
+      'Complete My Tales walkthrough and offline JSON backup safety guide',
+    ],
+    accentHue: 'gold',
   },
 ];
 

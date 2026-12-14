@@ -1,4 +1,5 @@
-import { Flame, Sparkles } from 'lucide-react';
+import { Feather, Flame, GraduationCap } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useSettings } from '../../context/SettingsContext';
 import { useLibrary } from '../../context/LibraryContext';
 import { useScreenplays } from '../../context/ScreenplayContext';
@@ -20,7 +21,7 @@ export function WelcomeHero() {
   return (
     <section className="welcome-hero animate-enter" aria-labelledby="welcome-heading">
       <div className="welcome-hero__eyebrow">
-        <Sparkles size={14} aria-hidden="true" />
+        <Feather size={14} aria-hidden="true" />
         <span>{greeting}</span>
       </div>
 
@@ -44,14 +45,21 @@ export function WelcomeHero() {
           </span>
         </div>
 
-        <button
-          type="button"
-          className="welcome-hero__replay"
-          onClick={triggerIntroReplay}
-        >
-          <Flame size={15} aria-hidden="true" />
-          <span>Replay Brand Reveal</span>
-        </button>
+        <div className="welcome-hero__actions">
+          <Link to="/learn" className="welcome-hero__learn">
+            <GraduationCap size={15} aria-hidden="true" />
+            <span>Learn My Tales</span>
+          </Link>
+
+          <button
+            type="button"
+            className="welcome-hero__replay"
+            onClick={triggerIntroReplay}
+          >
+            <Flame size={15} aria-hidden="true" />
+            <span>Replay Brand Reveal</span>
+          </button>
+        </div>
       </div>
     </section>
   );

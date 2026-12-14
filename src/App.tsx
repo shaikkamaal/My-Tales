@@ -66,6 +66,9 @@ const ThemeGalleryPage = lazyWithRetry(() =>
 const ConnectionsPage = lazyWithRetry(() =>
   import('./pages/ConnectionsPage').then((m) => ({ default: m.ConnectionsPage }))
 );
+const LearnPage = lazyWithRetry(() =>
+  import('./pages/LearnPage').then((m) => ({ default: m.LearnPage }))
+);
 const SpacePreviewPage = lazyWithRetry(() =>
   import('./pages/SpacePreviewPage').then((m) => ({ default: m.SpacePreviewPage }))
 );
@@ -95,6 +98,7 @@ function RoutedContent() {
           <Route path="/screenplay/:scriptId" element={<ScreenplayStudioPage />} />
           <Route path="/themes" element={<ThemeGalleryPage />} />
           <Route path="/connections" element={<ConnectionsPage />} />
+          <Route path="/learn" element={<LearnPage />} />
 
           {/* Modular routes for any remaining planned spaces */}
           {plannedSpaces.map((space) => (

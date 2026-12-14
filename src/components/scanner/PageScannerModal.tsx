@@ -60,7 +60,7 @@ interface ScreenplayDraft {
 export function PageScannerModal() {
   const { scannerOpen, defaultTarget, closeScanner } = useScanner();
   const { createEntry } = useLibrary();
-  const { createScreenplay, updateScreenplay } = useScreenplays();
+  const { createScreenplay } = useScreenplays();
   const { preferences, setGlobalTheme } = useSettings();
   const navigate = useNavigate();
 
@@ -363,13 +363,14 @@ export function PageScannerModal() {
           ? cleanedBlocks
           : [{ id: createBlockId(), type: 'scene_heading' as ScreenplayElementType, text: 'INT. LOCATION - DAY' }];
 
-      const created = await createScreenplay(scriptDraft.title.trim() || 'Imported Screenplay');
-      await updateScreenplay(created.id, {
-        title: scriptDraft.title.trim() || 'Imported Screenplay',
-        author: scriptDraft.author.trim(),
-        logline: scriptDraft.logline.trim(),
-        blocks: finalBlocks,
-      });
+      const created = await createScreenplay(
+        scriptDraft.title.trim() || 'Imported Screenplay',
+        {
+          author: scriptDraft.author.trim(),
+          logline: scriptDraft.logline.trim(),
+          blocks: finalBlocks,
+        }
+      );
 
       if (selectedTheme !== preferences.globalTheme) {
         setGlobalTheme(selectedTheme);

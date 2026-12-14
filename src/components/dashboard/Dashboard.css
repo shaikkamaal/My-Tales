@@ -8,7 +8,7 @@
   gap: 36px;
 }
 
-/* Welcome Hero */
+/* Welcome Hero — Translucent Frosted Glass */
 .welcome-hero {
   position: relative;
   overflow: hidden;
@@ -18,7 +18,9 @@
   background:
     radial-gradient(ellipse 70% 80% at 92% 10%, rgba(226, 109, 45, 0.14), transparent 60%),
     radial-gradient(ellipse 60% 70% at 8% 100%, rgba(214, 169, 85, 0.09), transparent 58%),
-    linear-gradient(155deg, rgba(24, 20, 32, 0.9), rgba(13, 11, 18, 0.94));
+    var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-card);
 }
 
@@ -465,10 +467,13 @@
   gap: 6px;
   padding: 14px 16px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: rgba(11, 10, 16, 0.72);
+  border: 1px solid var(--glass-border);
+  background: rgba(11, 10, 16, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition:
     border-color var(--duration-fast) var(--ease-cinematic),
+    background-color var(--duration-fast) var(--ease-cinematic),
     transform var(--duration-fast) var(--ease-cinematic);
 }
 
@@ -568,8 +573,11 @@
   gap: 16px;
   padding: 20px 24px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  background: rgba(14, 12, 19, 0.56);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
 }
 
 .sanctuary-footer__brand {

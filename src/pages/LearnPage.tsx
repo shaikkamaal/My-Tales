@@ -5,17 +5,12 @@ import {
   Clapperboard,
   Compass,
   GraduationCap,
-  Image as ImageIcon,
   Search,
   ShieldCheck,
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import {
-  LEARN_TRACKS,
-  SCREENPLAY_REFERENCE_NOTES,
-  type LearnTrackId,
-} from '../config/learnContent';
+import { LEARN_TRACKS, type LearnTrackId } from '../config/learnContent';
 import './LearnPage.css';
 
 function TrackIcon({ id, size = 16 }: { id: LearnTrackId; size?: number }) {
@@ -247,56 +242,6 @@ export function LearnPage() {
               </article>
             ))}
           </div>
-        )}
-
-        {/* Modular Screenplay Reference Pictures & Notes Gallery */}
-        {activeTrack.id === 'screenplay-craft' && (
-          <section
-            className="learn-references"
-            aria-labelledby="screenplay-references-heading"
-          >
-            <div className="learn-references__header">
-              <div className="learn-references__icon" aria-hidden="true">
-                <ImageIcon size={18} />
-              </div>
-              <div>
-                <h3 id="screenplay-references-heading" className="learn-references__title">
-                  Screenplay Reference Pictures &amp; Personal Notes
-                </h3>
-                <p className="learn-references__desc">
-                  This visual reference gallery is ready for your annotated screenplay reference
-                  pictures and study notes. Images added to <code>public/learn/references/</code>{' '}
-                  and linked in <code>learnContent.ts</code> appear here automatically.
-                </p>
-              </div>
-            </div>
-
-            <div className="learn-references__grid">
-              {SCREENPLAY_REFERENCE_NOTES.map((ref) => (
-                <figure key={ref.id} className="learn-ref-card">
-                  {ref.imagePath ? (
-                    <img
-                      src={ref.imagePath}
-                      alt={ref.title}
-                      className="learn-ref-card__img"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="learn-ref-card__placeholder" aria-hidden="true">
-                      <ImageIcon size={24} strokeWidth={1.5} />
-                      <span>{ref.tag}</span>
-                    </div>
-                  )}
-                  <figcaption className="learn-ref-card__body">
-                    <span className="learn-ref-card__tag">{ref.tag}</span>
-                    <h4 className="learn-ref-card__title">{ref.title}</h4>
-                    <p className="learn-ref-card__caption">{ref.caption}</p>
-                    <p className="learn-ref-card__notes">{ref.notes}</p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
         )}
       </section>
     </div>

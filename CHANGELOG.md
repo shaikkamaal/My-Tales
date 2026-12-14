@@ -4,6 +4,40 @@ All notable changes to **My Tales** are documented in this file following its it
 
 ---
 
+## [2.0.0] — 2026-12-14 (Milestones v2.1 – v2.5)
+
+### v2.5 — Final Testing, Documentation & Release Readiness
+- Verified clean dependency installation (`npm ci`), strict TypeScript typecheck (`npm run typecheck`), and production builds for both localhost and GitHub Pages (`GITHUB_PAGES=true npm run build`).
+- Verified Version 1.8.0 JSON backup compatibility (`schemaVersion: 1` / IndexedDB `my-tales-db` v3) alongside Merge/Replace restore and pre-replace recovery snapshots.
+- Updated exported backup `appVersion` metadata to `2.0.0`, refreshed `README.md` and `CHANGELOG.md`, and finalized the isolated `my-tales-v2-cache-2.0` Service Worker namespace (never deleting production v1 caches).
+
+### v2.4 — Learn My Tales & Tasteful Unslop Polish
+- Added the dashboard-accessible **Learn My Tales** learning centre (`/learn`) with 4 interactive tracks and live lesson filtering:
+  - **Story Writing (7 lessons):** Characters, Plot, Conflict, Dialogue, Emotions, Scenes, Climax & Ending.
+  - **Screenplay Writing (8 lessons):** Scene Headings, `INT.`/`EXT.`, `DAY`/`NIGHT`, Action Lines, Character Cues, Dialogue, Parentheticals, Transitions — illustrated with live Courier Prime screenplay specimen sheets plus a modular **Screenplay Reference Pictures & Personal Notes** gallery (`public/learn/references/` + `src/config/learnContent.ts`).
+  - **My Tales Walkthrough (8 guides):** Complete tour of every studio, Theme Gallery, Connections, Settings, Local PDF Import, and Offline PWA support.
+  - **Backup & Safety Guide (6 guides):** JSON explanation, Export, Import, Merge vs. Replace comparison, moving work between devices, and everyday data protection habits.
+- Applied tasteful unslop polish by replacing generic `Sparkles` icons on non-AI editorial controls with authentic literary/craft icons (`Feather`, `Bookmark`, `PenLine`, `Palette`, `BookMarked`, `Eye`, `Compass`, `SlidersHorizontal`) and tightening UI descriptions.
+
+### v2.3 — Local PDF Import Studio
+- Removed the mandatory Google Gemini API-key requirement for ordinary document importing.
+- Added **Local PDF.js Extraction** (`pdfjs-dist`, lazy-loaded) supporting multi-page text PDFs, paragraph reconstruction, and exported My Tales PDFs — 100% locally in the browser with zero external document uploads.
+- Added optional **Browser-Local OCR** (`tesseract.js`, lazy-loaded) for scanned/image-only PDFs and uploaded or photographed pages.
+- Built the complete Import Studio workflow: **Select PDF/Image → Extract Locally → Preview → Choose Story/Library or Screenplay → Correct Formatting (including inline screenplay element-type dropdowns & block editing) → Apply Selected Theme → Save Locally**.
+- Preserved optional BYOK Gemini Vision support in Settings for users who personally want cloud handwriting transcription.
+
+### v2.2 — Creative Theme Enhancement & Landing Page Simplification
+- Removed the duplicate 5-card navigation grid below **Recently Opened Works** on the landing page so all primary space navigation flows cleanly through the main Sanctuary sidebar/drawer.
+- Upgraded custom inline SVG watermark artwork across all 5 themed worlds (**Medieval Chronicles**, **Love & Memories**, **Dark Fantasy**, **Vintage Cinema**, **Classic Writer**) with richer, slightly darker contrast while preserving **Dark Cinematic**'s minimal identity and keeping writing readability unobstructed (`pointer-events: none`).
+- Extended `ThemeAtmosphere` and theme-aware paper surfaces directly into **Screenplay Studio** (respecting Clean Writing Mode) while preserving Writing Studio's existing per-story theme implementation.
+
+### v2.1 — Professional User Experience & Production Safeguards
+- Removed redundant footer navigation links and duplicate `Quick Capture` button from `WelcomeHero`; unified **Recently Opened Works** to surface both recent library entries and recent screenplays.
+- Expanded **Daily Inspiration** to 14 original writer reflections and 10 writing prompts with deterministic calendar-date seeding (`Today's Pick`) and `Back to today's pick` navigation.
+- Added a `main`-only branch guard (`if: github.ref == 'refs/heads/main'`) to `.github/workflows/deploy-pages.yml` and isolated v2 Service Worker caching (`my-tales-v2-cache-*`).
+
+---
+
 ## [1.8.0] — 2026-12-13
 
 ### Changed — Production Polish & Deployment

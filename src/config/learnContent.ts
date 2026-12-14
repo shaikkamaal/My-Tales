@@ -489,6 +489,26 @@ export const LEARN_TRACKS: LearnTrack[] = [
         actionLink: { label: 'Open Settings', to: '/settings' },
       },
       {
+        id: 'wt-optional-api-key',
+        title: 'Optional API Key for Handwritten Notes',
+        subtitle: 'How to generate a personal Gemini key if you want cloud handwriting OCR',
+        summary:
+          'Ordinary PDF importing and local OCR (Tesseract.js) work 100% locally with no API key. If you want higher accuracy when turning photos of handwritten notebook pages into stories or screenplays, you can optionally add your own free Google Gemini API key in Settings.',
+        keyPoints: [
+          'Completely optional — never required for writing, PDFs, local OCR, exports, or backups.',
+          'Your key is stored strictly on your own device and is never uploaded to GitHub or included in JSON backups.',
+          'You can test, change, or clear your key anytime in Settings.',
+        ],
+        steps: [
+          'Visit Google AI Studio (aistudio.google.com/apikey) and sign in with your Google account.',
+          'Click "Create API key", choose a project (or create a new one), and copy the key starting with AIzaSy…',
+          'Open My Tales → Settings → Optional Handwriting Vision API (Not Required).',
+          'Paste your key, click "Save API Key", and click "Test Connection" to confirm it is ready.',
+          'Open Import PDF, upload or photograph a handwritten page, and click "Optional Gemini Vision" to transcribe it into a story or screenplay.',
+        ],
+        actionLink: { label: 'Open Settings to Add Optional Key', to: '/settings' },
+      },
+      {
         id: 'wt-offline',
         title: 'Offline-First & Mobile PWA',
         subtitle: 'Write anywhere without internet or accounts',

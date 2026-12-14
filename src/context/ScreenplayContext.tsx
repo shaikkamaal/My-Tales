@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -22,7 +23,10 @@ interface ScreenplayContextValue {
   screenplays: ScreenplayDocument[];
   loading: boolean;
   error: string | null;
-  createScreenplay: (title?: string) => Promise<ScreenplayDocument>;
+  createScreenplay: (
+    title?: string,
+    initial?: Partial<Pick<ScreenplayDocument, 'author' | 'logline' | 'blocks'>>
+  ) => Promise<ScreenplayDocument>;
   updateScreenplay: (
     id: string,
     patch: Partial<Pick<ScreenplayDocument, 'title' | 'author' | 'logline' | 'blocks'>>
@@ -43,25 +47,37 @@ function generateScriptId(): string {
 
 export function ScreenplayProvider({ children }: { children: ReactNode }) {
   const [screenplays, setScreenplays] = useState<ScreenplayDocument[]>([]);
+  const screenplaysRef = useRef<ScreenplayDocument[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const setScreenplaysSynced = useCallback(
+    (updater: ScreenplayDocument[] | ((prev: ScreenplayDocument[]) => ScreenplayDocument[])) => {
+      setScreenplays((prev) => {
+        const next = typeof updater === 'function' ? updater(prev) : updater;
+        screenplaysRef.current = next;
+        return next;
+      });
+    },
+    []
+  );
 
   const refreshFromDb = useCallback(async () => {
     try {
       const loaded = await getAllScreenplays();
-      setScreenplays(loaded);
+      setScreenplaysSynced(loaded);
       setError(null);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Unable to reload screenplays.');
     }
-  }, []);
+  }, [setScreenplaysSynced]);
 
   useEffect(() => {
     let active = true;
     getAllScreenplays()
       .then((loaded) => {
         if (!active) return;
-        setScreenplays(loaded);
+        setScreenplaysSynced(loaded);
         setError(null);
       })
       .catch((err: unknown) => {
@@ -75,32 +91,40 @@ export function ScreenplayProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [setScreenplaysSynced]);
 
-  const createScreenplay = useCallback(async (title = 'Untitled Screenplay') => {
-    const now = new Date().toISOString();
-    const doc: ScreenplayDocument = {
-      id: generateScriptId(),
-      title: title.trim() || 'Untitled Screenplay',
-      author: '',
-      logline: '',
-      blocks: createDefaultBlocks(),
-      createdAt: now,
-      updatedAt: now,
-      lastOpenedAt: now,
-    };
-    await putScreenplay(doc);
-    setScreenplays((prev) => [doc, ...prev]);
-    setError(null);
-    return doc;
-  }, []);
+  const createScreenplay = useCallback(
+    async (
+      title = 'Untitled Screenplay',
+      initial?: Partial<Pick<ScreenplayDocument, 'author' | 'logline' | 'blocks'>>
+    ) => {
+      const now = new Date().toISOString();
+      const initialBlocks =
+        initial?.blocks && initial.blocks.length > 0 ? initial.blocks : createDefaultBlocks();
+      const doc: ScreenplayDocument = {
+        id: generateScriptId(),
+        title: title.trim() || 'Untitled Screenplay',
+        author: (initial?.author ?? '').trim(),
+        logline: (initial?.logline ?? '').trim(),
+        blocks: initialBlocks,
+        createdAt: now,
+        updatedAt: now,
+        lastOpenedAt: now,
+      };
+      await putScreenplay(doc);
+      setScreenplaysSynced((prev) => [doc, ...prev]);
+      setError(null);
+      return doc;
+    },
+    [setScreenplaysSynced]
+  );
 
   const updateScreenplay = useCallback(
     async (
       id: string,
       patch: Partial<{ title: string; author: string; logline: string; blocks: ScreenplayBlock[] }>
     ) => {
-      const existing = screenplays.find((s) => s.id === id);
+      const existing = screenplaysRef.current.find((s) => s.id === id);
       if (!existing) return null;
 
       const now = new Date().toISOString();
@@ -115,7 +139,7 @@ export function ScreenplayProvider({ children }: { children: ReactNode }) {
       };
 
       await putScreenplay(updated);
-      setScreenplays((prev) =>
+      setScreenplaysSynced((prev) =>
         prev
           .map((item) => (item.id === id ? updated : item))
           .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
@@ -123,27 +147,30 @@ export function ScreenplayProvider({ children }: { children: ReactNode }) {
       setError(null);
       return updated;
     },
-    [screenplays]
+    [setScreenplaysSynced]
   );
 
-  const removeScreenplay = useCallback(async (id: string) => {
-    await deleteScreenplay(id);
-    setScreenplays((prev) => prev.filter((item) => item.id !== id));
-    setError(null);
-  }, []);
+  const removeScreenplay = useCallback(
+    async (id: string) => {
+      await deleteScreenplay(id);
+      setScreenplaysSynced((prev) => prev.filter((item) => item.id !== id));
+      setError(null);
+    },
+    [setScreenplaysSynced]
+  );
 
   const markScreenplayOpened = useCallback(
     async (id: string) => {
-      const existing = screenplays.find((s) => s.id === id);
+      const existing = screenplaysRef.current.find((s) => s.id === id);
       if (!existing) return;
       const updated: ScreenplayDocument = {
         ...existing,
         lastOpenedAt: new Date().toISOString(),
       };
       await putScreenplay(updated);
-      setScreenplays((prev) => prev.map((item) => (item.id === id ? updated : item)));
+      setScreenplaysSynced((prev) => prev.map((item) => (item.id === id ? updated : item)));
     },
-    [screenplays]
+    [setScreenplaysSynced]
   );
 
   const value = useMemo<ScreenplayContextValue>(

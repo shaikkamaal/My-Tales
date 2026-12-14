@@ -53,6 +53,10 @@
 }
 
 /* Theme-specific watermark tints (richer & slightly darker for crisp legibility) */
+.theme-atmo--dark-cinematic {
+  color: #d6a955;
+}
+
 .theme-atmo--medieval-chronicles {
   color: #8f5e21;
 }
@@ -234,6 +238,24 @@
 .theme-atmo--workspace .atmo-filmstrip--right {
   right: 6px;
   opacity: 0.16;
+}
+
+.theme-atmo--workspace.theme-atmo--dark-cinematic .atmo-mark--tr {
+  opacity: 0.11;
+}
+
+.theme-atmo--workspace.theme-atmo--dark-cinematic .atmo-mark--br-wide {
+  opacity: 0.12;
+}
+
+.theme-atmo--paper.theme-atmo--dark-cinematic .atmo-mark--tr {
+  opacity: 0.13;
+  width: 96px;
+}
+
+.theme-atmo--paper.theme-atmo--dark-cinematic .atmo-mark--br-wide {
+  opacity: 0.13;
+  width: 190px;
 }
 
 /* Writing & Screenplay Paper Surface — Noticeable yet never obstructing text */

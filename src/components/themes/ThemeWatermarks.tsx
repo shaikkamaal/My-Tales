@@ -3,6 +3,87 @@ import type { SVGProps } from 'react';
 type IconSvgProps = SVGProps<SVGSVGElement>;
 
 /* ==========================================================================
+   0. DARK CINEMATIC — Minimal Ember Flame-Quill & Subtle Dragon Silhouette
+   ========================================================================== */
+
+export function DarkCinematicQuillFlameSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Delicate Astrolabe Ring */}
+      <circle cx="70" cy="70" r="52" stroke="currentColor" strokeWidth="1" strokeOpacity="0.45" />
+      <circle
+        cx="70"
+        cy="70"
+        r="42"
+        stroke="currentColor"
+        strokeWidth="0.9"
+        strokeDasharray="3 5"
+        strokeOpacity="0.55"
+      />
+      {/* Stylized Feather Quill / Ember Flame */}
+      <path
+        d="M88 26C62 40 46 66 44 102C68 94 92 72 96 42C97 35 94 29 88 26Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        fill="currentColor"
+        fillOpacity="0.08"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M36 112C48 92 66 64 88 26"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M64 68L54 64M74 54L64 50M58 82L70 84"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+        strokeOpacity="0.65"
+      />
+    </svg>
+  );
+}
+
+export function DarkCinematicDragonSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Minimalist Sweeping Dragon Crest */}
+      <path
+        d="M24 126C52 98 86 90 116 96C140 101 158 116 184 108C204 102 218 84 224 66"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <path
+        d="M112 92C98 56 66 28 32 24C56 44 58 60 50 76C68 68 82 74 92 90"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        fill="currentColor"
+        fillOpacity="0.09"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M126 92C136 54 166 28 202 24C182 44 182 60 190 76C170 68 154 74 142 92"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        fill="currentColor"
+        fillOpacity="0.07"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M210 72L226 60L232 66L218 76M222 62L216 50"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/* ==========================================================================
    1. MEDIEVAL CHRONICLES — Castle Silhouette, Royal Crest & Illuminated Corner
    ========================================================================== */
 

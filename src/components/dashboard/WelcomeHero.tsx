@@ -1,4 +1,5 @@
-import { Flame, Plus, Sparkles } from 'lucide-react';
+import { Feather, Flame, GraduationCap } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useSettings } from '../../context/SettingsContext';
 import { useLibrary } from '../../context/LibraryContext';
 import { useScreenplays } from '../../context/ScreenplayContext';
@@ -13,14 +14,14 @@ function getLiteraryGreeting(): string {
 
 export function WelcomeHero() {
   const { triggerIntroReplay } = useSettings();
-  const { entries, openQuickCapture } = useLibrary();
+  const { entries } = useLibrary();
   const { screenplays } = useScreenplays();
   const greeting = getLiteraryGreeting();
 
   return (
     <section className="welcome-hero animate-enter" aria-labelledby="welcome-heading">
       <div className="welcome-hero__eyebrow">
-        <Sparkles size={14} aria-hidden="true" />
+        <Feather size={14} aria-hidden="true" />
         <span>{greeting}</span>
       </div>
 
@@ -45,14 +46,10 @@ export function WelcomeHero() {
         </div>
 
         <div className="welcome-hero__actions">
-          <button
-            type="button"
-            className="welcome-hero__capture"
-            onClick={() => openQuickCapture('idea')}
-          >
-            <Plus size={15} aria-hidden="true" />
-            <span>Quick Capture</span>
-          </button>
+          <Link to="/learn" className="welcome-hero__learn">
+            <GraduationCap size={15} aria-hidden="true" />
+            <span>Learn My Tales</span>
+          </Link>
 
           <button
             type="button"

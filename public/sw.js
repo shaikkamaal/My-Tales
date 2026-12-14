@@ -1,4 +1,5 @@
-const CACHE_NAME = 'my-tales-pwa-v1.8';
+const CACHE_PREFIX = 'my-tales-v2-cache-';
+const CACHE_NAME = `${CACHE_PREFIX}2.0`;
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -22,7 +23,11 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
       .then(() => self.clients.claim())
   );

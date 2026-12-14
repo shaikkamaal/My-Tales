@@ -3,36 +3,143 @@ import type { SVGProps } from 'react';
 type IconSvgProps = SVGProps<SVGSVGElement>;
 
 /* ==========================================================================
+   0. DARK CINEMATIC — Minimal Ember Flame-Quill & Subtle Dragon Silhouette
+   ========================================================================== */
+
+export function DarkCinematicQuillFlameSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Delicate Astrolabe Ring */}
+      <circle cx="70" cy="70" r="52" stroke="currentColor" strokeWidth="1" strokeOpacity="0.45" />
+      <circle
+        cx="70"
+        cy="70"
+        r="42"
+        stroke="currentColor"
+        strokeWidth="0.9"
+        strokeDasharray="3 5"
+        strokeOpacity="0.55"
+      />
+      {/* Stylized Feather Quill / Ember Flame */}
+      <path
+        d="M88 26C62 40 46 66 44 102C68 94 92 72 96 42C97 35 94 29 88 26Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        fill="currentColor"
+        fillOpacity="0.08"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M36 112C48 92 66 64 88 26"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M64 68L54 64M74 54L64 50M58 82L70 84"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+        strokeOpacity="0.65"
+      />
+    </svg>
+  );
+}
+
+export function DarkCinematicDragonSvg(props: IconSvgProps) {
+  return (
+    <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Minimalist Sweeping Dragon Crest */}
+      <path
+        d="M24 126C52 98 86 90 116 96C140 101 158 116 184 108C204 102 218 84 224 66"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <path
+        d="M112 92C98 56 66 28 32 24C56 44 58 60 50 76C68 68 82 74 92 90"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        fill="currentColor"
+        fillOpacity="0.09"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M126 92C136 54 166 28 202 24C182 44 182 60 190 76C170 68 154 74 142 92"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        fill="currentColor"
+        fillOpacity="0.07"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M210 72L226 60L232 66L218 76M222 62L216 50"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/* ==========================================================================
    1. MEDIEVAL CHRONICLES — Castle Silhouette, Royal Crest & Illuminated Corner
    ========================================================================== */
 
 export function MedievalCastleSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg viewBox="0 0 280 160" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Rolling Citadel Hill */}
       <path
-        d="M14 142H246M28 142V86H42V72H36V62H44V68H50V62H58V72H52V86H74V54H84V36L96 18L108 36V54H118V76H142V50H150V30L164 12L178 30V50H186V86H208V72H202V62H210V68H216V62H224V72H218V86H232V142"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M112 142V112C112 101 120 94 130 94C140 94 148 101 148 112V142"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M96 18V8M96 8L109 12L96 16M164 12V3M164 3L176 7L164 11"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M92 64V74M100 64V74M160 60V70M168 60V70M45 104V114M215 104V114"
+        d="M8 150C68 142 212 142 272 150"
         stroke="currentColor"
         strokeWidth="1.4"
         strokeLinecap="round"
+        strokeOpacity="0.65"
+      />
+      {/* Main Castle Silhouette */}
+      <path
+        d="M20 146V90H34V74H28V64H36V70H42V64H50V74H44V90H68V56H78V38L92 18L106 38V56H118V76H126V48L140 24L154 48V76H162V56H174V38L188 18L202 38V56H212V90H236V74H230V64H238V70H244V64H252V74H246V90H260V146H20Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="currentColor"
+        fillOpacity="0.09"
+      />
+      {/* Central Keep Arched Gate & Portcullis */}
+      <path
+        d="M122 146V114C122 103 130 96 140 96C150 96 158 103 158 114V146"
+        stroke="currentColor"
+        strokeWidth="1.65"
+      />
+      <path
+        d="M132 100V146M140 96V146M148 100V146M123 116H157M123 130H157"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeOpacity="0.65"
+      />
+      {/* Royal Pennant Banners */}
+      <path
+        d="M92 18V7M92 7L107 11L92 15M140 24V10M140 10L156 14L140 18M188 18V7M188 7L203 11L188 15"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Arched Arrow Slits & Battlement Details */}
+      <path
+        d="M88 66V78M96 66V78M136 58V70M144 58V70M184 66V78M192 66V78M38 108V120M242 108V120"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M68 90H212"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeOpacity="0.55"
       />
     </svg>
   );
@@ -40,111 +147,153 @@ export function MedievalCastleSvg(props: IconSvgProps) {
 
 export function MedievalCrestSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {/* Crown */}
+    <svg viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Five-Point Royal Crown */}
       <path
-        d="M36 34L42 18L53 28L60 14L67 28L78 18L84 34H36Z"
+        d="M38 36L44 18L56 29L66 13L76 29L88 18L94 36H38Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         strokeLinejoin="round"
+        fill="currentColor"
+        fillOpacity="0.1"
       />
-      {/* Shield */}
+      <circle cx="44" cy="15" r="2" fill="currentColor" />
+      <circle cx="66" cy="10" r="2.3" fill="currentColor" />
+      <circle cx="88" cy="15" r="2" fill="currentColor" />
+      {/* Double-Rimmed Heraldic Shield */}
       <path
-        d="M34 42H86V68C86 86 73 99 60 106C47 99 34 86 34 68V42Z"
+        d="M36 44H96V72C96 92 81 107 66 116C51 107 36 92 36 72V44Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         strokeLinejoin="round"
+        fill="currentColor"
+        fillOpacity="0.08"
       />
-      {/* Inner Heraldic Cross & Fleur */}
       <path
-        d="M60 48V98M42 66H78"
+        d="M42 50H90V71C90 87 78 100 66 108C54 100 42 87 42 71V50Z"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeOpacity="0.65"
+      />
+      {/* Inner Heraldic Cross & Medallion */}
+      <path
+        d="M66 52V104M46 72H86"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+      />
+      <circle cx="66" cy="72" r="7" stroke="currentColor" strokeWidth="1.45" />
+      <circle cx="66" cy="72" r="2.2" fill="currentColor" />
+      {/* Flanking Laurel Flourishes */}
+      <path
+        d="M28 58C20 72 22 92 36 104M104 58C112 72 110 92 96 104"
         stroke="currentColor"
         strokeWidth="1.3"
         strokeLinecap="round"
+        strokeOpacity="0.7"
       />
-      <circle cx="60" cy="66" r="6" stroke="currentColor" strokeWidth="1.3" />
     </svg>
   );
 }
 
 export function MedievalCornerSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
       <path
-        d="M4 60V12C4 7.5 7.5 4 12 4H60"
+        d="M4 64V13C4 8 8 4 13 4H64"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.8"
         strokeLinecap="round"
       />
       <path
-        d="M11 48V16C11 13.2 13.2 11 16 11H48"
+        d="M11 54V17C11 13.7 13.7 11 17 11H54"
         stroke="currentColor"
-        strokeWidth="1"
-        strokeOpacity="0.7"
+        strokeWidth="1.15"
+        strokeOpacity="0.75"
       />
       <path
-        d="M4 22C12 22 22 12 22 4"
+        d="M4 26C14 26 26 14 26 4"
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.35"
       />
-      <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+      <path
+        d="M15 11L19 15L15 19L11 15L15 11Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
 
 /* ==========================================================================
-   2. LOVE & MEMORIES — Botanical Rose Branch, Detailed Butterfly & Heart Flourish
+   2. LOVE & MEMORIES — Botanical Rose Branch, Detailed Butterfly & Petals
    ========================================================================== */
 
 export function LoveButterflySvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg viewBox="0 0 150 118" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
       {/* Left Upper Wing */}
       <path
-        d="M70 52C58 24 22 10 12 28C4 42 18 62 46 60C55 59 64 56 70 52Z"
+        d="M75 54C62 22 22 8 12 28C4 43 18 66 48 63C58 62 68 58 75 54Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         fill="currentColor"
-        fillOpacity="0.12"
+        fillOpacity="0.16"
       />
       {/* Right Upper Wing */}
       <path
-        d="M70 52C82 24 118 10 128 28C136 42 122 62 94 60C85 59 76 56 70 52Z"
+        d="M75 54C88 22 128 8 138 28C146 43 132 66 102 63C92 62 82 58 75 54Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         fill="currentColor"
-        fillOpacity="0.12"
+        fillOpacity="0.16"
       />
       {/* Left Lower Wing */}
       <path
-        d="M68 58C48 60 22 70 28 86C34 100 56 94 66 74"
+        d="M73 61C51 63 22 74 29 92C36 107 59 100 71 78"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.65"
         fill="currentColor"
-        fillOpacity="0.09"
+        fillOpacity="0.13"
       />
       {/* Right Lower Wing */}
       <path
-        d="M72 58C92 60 118 70 112 86C106 100 84 94 74 74"
+        d="M77 61C99 63 128 74 121 92C114 107 91 100 79 78"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.65"
         fill="currentColor"
-        fillOpacity="0.09"
+        fillOpacity="0.13"
       />
-      {/* Wing Details */}
-      <circle cx="38" cy="39" r="5" stroke="currentColor" strokeWidth="1.1" />
-      <circle cx="102" cy="39" r="5" stroke="currentColor" strokeWidth="1.1" />
+      {/* Delicate Wing Veining */}
       <path
-        d="M70 36V82"
+        d="M70 51C54 41 36 32 22 30M68 55C50 51 34 50 22 52M80 51C96 41 114 32 128 30M82 55C100 51 116 50 128 52"
         stroke="currentColor"
-        strokeWidth="2.2"
+        strokeWidth="1"
+        strokeOpacity="0.65"
         strokeLinecap="round"
       />
-      {/* Antennae */}
       <path
-        d="M69 36C65 24 58 18 53 16M71 36C75 24 82 18 87 16"
+        d="M68 65C54 73 43 82 36 90M82 65C96 73 107 82 114 90"
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1"
+        strokeOpacity="0.6"
+        strokeLinecap="round"
+      />
+      {/* Wing Pearl Spots */}
+      <circle cx="40" cy="40" r="5.5" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="110" cy="40" r="5.5" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="48" cy="82" r="3.2" stroke="currentColor" strokeWidth="1.1" />
+      <circle cx="102" cy="82" r="3.2" stroke="currentColor" strokeWidth="1.1" />
+      {/* Body & Curled Antennae */}
+      <path
+        d="M75 36V88"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M74 37C69 24 61 17 55 15C53 14.5 52 16.5 54 18M76 37C81 24 89 17 95 15C97 14.5 98 16.5 96 18"
+        stroke="currentColor"
+        strokeWidth="1.35"
         strokeLinecap="round"
       />
     </svg>
@@ -153,100 +302,177 @@ export function LoveButterflySvg(props: IconSvgProps) {
 
 export function LoveFloralBranchSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {/* Main Stem */}
+    <svg viewBox="0 0 196 164" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Sweeping Botanical Stem */}
       <path
-        d="M16 136C48 110 86 82 146 32"
+        d="M16 148C54 120 96 88 158 34"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.7"
         strokeLinecap="round"
       />
-      {/* Leaves */}
+      {/* Secondary Twig */}
       <path
-        d="M54 108C40 94 42 74 62 72C66 86 64 98 54 108Z"
+        d="M68 106C62 88 58 76 56 64"
         stroke="currentColor"
         strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.1"
+        strokeLinecap="round"
       />
+      {/* Botanical Leaves with Center Veins */}
       <path
-        d="M84 84C98 96 118 94 122 76C108 70 94 74 84 84Z"
+        d="M54 118C38 102 40 80 62 78C67 93 65 107 54 118Z"
         stroke="currentColor"
-        strokeWidth="1.3"
+        strokeWidth="1.45"
         fill="currentColor"
-        fillOpacity="0.1"
+        fillOpacity="0.14"
       />
+      <path d="M54 114L57 86" stroke="currentColor" strokeWidth="0.95" strokeOpacity="0.6" />
+
       <path
-        d="M106 64C94 50 98 34 114 34C116 46 114 56 106 64Z"
+        d="M90 92C106 105 128 102 132 82C116 76 101 80 90 92Z"
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.45"
         fill="currentColor"
-        fillOpacity="0.08"
+        fillOpacity="0.14"
       />
-      {/* Primary Rose Blossom */}
-      <g transform="translate(142 30)">
-        <circle cx="0" cy="0" r="14" stroke="currentColor" strokeWidth="1.4" fill="currentColor" fillOpacity="0.12" />
-        <path
-          d="M-6 -2C-6 -8 4 -10 8 -4C11 2 4 9 -3 7C-9 5 -8 -4 -1 -5C4 -5 5 1 1 3"
+      <path d="M94 90L124 85" stroke="currentColor" strokeWidth="0.95" strokeOpacity="0.6" />
+
+      <path
+        d="M116 68C103 52 108 34 126 34C128 47 125 59 116 68Z"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        fill="currentColor"
+        fillOpacity="0.12"
+      />
+
+      {/* Primary Layered Rose Blossom */}
+      <g transform="translate(154 34)">
+        <circle
+          cx="0"
+          cy="0"
+          r="17"
           stroke="currentColor"
-          strokeWidth="1.2"
+          strokeWidth="1.55"
+          fill="currentColor"
+          fillOpacity="0.15"
+        />
+        <path
+          d="M-11 -4C-10 -12 4 -14 11 -6C15 2 7 12 -4 10C-13 8 -12 -5 -2 -7C5 -8 7 1 2 4C-2 6 -5 2 -2 -1"
+          stroke="currentColor"
+          strokeWidth="1.35"
           strokeLinecap="round"
         />
       </g>
-      {/* Secondary Bud */}
-      <g transform="translate(52 60)">
-        <circle cx="0" cy="0" r="8" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.1" />
-        <path d="M-3 0C-2 -4 4 -4 4 1C4 4 -1 5 -3 2" stroke="currentColor" strokeWidth="1.1" />
+
+      {/* Secondary Rose Bud */}
+      <g transform="translate(55 58)">
+        <circle
+          cx="0"
+          cy="0"
+          r="9.5"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          fill="currentColor"
+          fillOpacity="0.14"
+        />
+        <path d="M-4 0C-3 -5 5 -5 5 1C5 5 -1 6 -4 2" stroke="currentColor" strokeWidth="1.2" />
       </g>
+
+      {/* Drifting Detached Petals */}
+      <path
+        d="M168 82C175 76 184 78 182 86C179 92 170 90 168 82Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        fill="currentColor"
+        fillOpacity="0.14"
+      />
+      <path
+        d="M98 134C104 128 112 130 110 137C108 142 100 140 98 134Z"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        fill="currentColor"
+        fillOpacity="0.12"
+      />
     </svg>
   );
 }
 
 /* ==========================================================================
-   3. DARK FANTASY — Dragon Silhouette, Crescent Moon & Arcane Rune Circle
+   3. DARK FANTASY — Refined Dragon Line Art, Crescent Moon & Arcane Sigil
    ========================================================================== */
 
 export function DarkFantasyDragonSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {/* Sweeping Dragon Wings & Sinuous Body */}
+    <svg viewBox="0 0 236 160" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Sinuous Dragon Spine & Body */}
       <path
-        d="M20 124C44 96 74 86 102 92C122 96 138 112 162 108C184 104 198 86 206 68"
+        d="M22 132C48 102 80 91 110 98C131 103 148 120 174 115C198 110 212 91 221 72"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="2.05"
         strokeLinecap="round"
       />
-      {/* Upper Wing */}
+      {/* Subtle Belly Contour */}
       <path
-        d="M96 88C84 52 54 24 22 18C44 38 46 54 38 72C56 64 68 70 76 86"
+        d="M54 112C78 102 102 104 124 112C146 120 168 123 190 112"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeOpacity="0.65"
+        strokeLinecap="round"
+      />
+      {/* Upper Wing with Membrane Ribs */}
+      <path
+        d="M104 94C91 55 58 25 22 18C46 40 48 58 40 77C59 68 73 75 82 92"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        fill="currentColor"
+        fillOpacity="0.14"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M93 88L46 38M85 89L47 58M78 91L56 72"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeOpacity="0.65"
+        strokeLinecap="round"
+      />
+      {/* Rear Wing with Membrane Ribs */}
+      <path
+        d="M118 94C127 51 159 23 198 18C176 40 176 59 185 78C164 70 146 76 133 94"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        fill="currentColor"
+        fillOpacity="0.11"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M126 89L176 38M132 90L176 59M138 92L166 74"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeOpacity="0.6"
+        strokeLinecap="round"
+      />
+      {/* Horned Dragon Head & Jaw */}
+      <path
+        d="M206 78L223 65L230 72L216 83M219 67L212 53M224 66L226 51M213 78L220 84"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Dorsal Ridge Accents */}
+      <path
+        d="M78 96L82 90L87 95M144 109L149 103L154 109M176 112L182 106L187 110"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Barbed Tail Spike */}
+      <path
+        d="M22 132L10 141L19 146L26 135"
         stroke="currentColor"
         strokeWidth="1.5"
         fill="currentColor"
-        fillOpacity="0.1"
-        strokeLinejoin="round"
-      />
-      {/* Rear Wing */}
-      <path
-        d="M110 88C118 48 148 22 184 18C164 38 164 56 172 74C152 66 136 72 124 88"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        fill="currentColor"
-        fillOpacity="0.08"
-        strokeLinejoin="round"
-      />
-      {/* Dragon Head & Horns */}
-      <path
-        d="M192 74L208 62L214 68L202 78M204 64L198 52M208 63L210 50"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Tail Spike */}
-      <path
-        d="M20 124L10 132L18 136L24 126"
-        stroke="currentColor"
-        strokeWidth="1.3"
+        fillOpacity="0.16"
         strokeLinejoin="round"
       />
     </svg>
@@ -255,27 +481,29 @@ export function DarkFantasyDragonSvg(props: IconSvgProps) {
 
 export function DarkFantasyMoonRuneSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {/* Arcane Outer Circle */}
-      <circle cx="65" cy="65" r="52" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" />
-      <circle cx="65" cy="65" r="44" stroke="currentColor" strokeWidth="1" strokeOpacity="0.6" />
+    <svg viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Concentric Arcane Circles */}
+      <circle cx="68" cy="68" r="56" stroke="currentColor" strokeWidth="1.35" strokeDasharray="5 4" />
+      <circle cx="68" cy="68" r="47" stroke="currentColor" strokeWidth="1.15" strokeOpacity="0.7" />
       {/* Crescent Moon */}
       <path
-        d="M72 34C54 36 42 50 44 68C46 84 60 96 76 94C64 90 56 78 56 64C56 50 62 40 72 34Z"
+        d="M75 35C56 37 43 52 45 71C47 88 62 101 79 99C66 95 58 82 58 67C58 52 65 41 75 35Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
         fill="currentColor"
-        fillOpacity="0.14"
+        fillOpacity="0.18"
       />
-      {/* Stars & Rune Diamond */}
+      {/* Astral Star */}
       <path
-        d="M84 44L86 50L92 52L86 54L84 60L82 54L76 52L82 50L84 44Z"
+        d="M88 45L90.5 52.5L98 55L90.5 57.5L88 65L85.5 57.5L78 55L85.5 52.5L88 45Z"
         fill="currentColor"
       />
+      <circle cx="96" cy="74" r="2.2" fill="currentColor" />
+      {/* Cardinal Rune Markers */}
       <path
-        d="M65 13V21M65 109V117M13 65H21M109 65H117"
+        d="M68 12V22M68 114V124M12 68H22M114 68H124"
         stroke="currentColor"
-        strokeWidth="1.3"
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
     </svg>
@@ -283,25 +511,29 @@ export function DarkFantasyMoonRuneSvg(props: IconSvgProps) {
 }
 
 /* ==========================================================================
-   4. VINTAGE CINEMA — Film Reel & Vintage Camera Silhouette
+   4. VINTAGE CINEMA — Film Reel & Classic 35mm Cinema Camera
    ========================================================================== */
 
 export function VintageFilmReelSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <circle cx="70" cy="70" r="54" stroke="currentColor" strokeWidth="2" />
-      <circle cx="70" cy="70" r="46" stroke="currentColor" strokeWidth="1" strokeOpacity="0.65" />
-      <circle cx="70" cy="70" r="11" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="70" cy="36" r="11" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="70" cy="104" r="11" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="36" cy="70" r="11" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="104" cy="70" r="11" stroke="currentColor" strokeWidth="1.4" />
-      {/* Trailing Film Tail */}
+    <svg viewBox="0 0 148 148" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <circle cx="72" cy="72" r="56" stroke="currentColor" strokeWidth="2.1" />
+      <circle cx="72" cy="72" r="48" stroke="currentColor" strokeWidth="1.15" strokeOpacity="0.7" />
+      <circle cx="72" cy="72" r="12" stroke="currentColor" strokeWidth="1.9" fill="currentColor" fillOpacity="0.12" />
+      <circle cx="72" cy="72" r="4" fill="currentColor" />
+      {/* Five Reel Cutouts */}
+      <circle cx="72" cy="37" r="11" stroke="currentColor" strokeWidth="1.55" />
+      <circle cx="105" cy="61" r="11" stroke="currentColor" strokeWidth="1.55" />
+      <circle cx="92" cy="100" r="11" stroke="currentColor" strokeWidth="1.55" />
+      <circle cx="52" cy="100" r="11" stroke="currentColor" strokeWidth="1.55" />
+      <circle cx="39" cy="61" r="11" stroke="currentColor" strokeWidth="1.55" />
+      {/* Trailing Film Leader with Sprocket Marks */}
+      <path d="M72 128H140M84 136H140" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       <path
-        d="M70 124H132"
+        d="M94 128V136M108 128V136M122 128V136M136 128V136"
         stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
+        strokeWidth="1.2"
+        strokeOpacity="0.75"
       />
     </svg>
   );
@@ -309,71 +541,122 @@ export function VintageFilmReelSvg(props: IconSvgProps) {
 
 export function VintageCameraSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {/* Dual Reels */}
-      <circle cx="58" cy="34" r="18" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="58" cy="34" r="5" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="102" cy="34" r="18" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="102" cy="34" r="5" stroke="currentColor" strokeWidth="1.2" />
+    <svg viewBox="0 0 194 132" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Dual 35mm Film Magazines */}
+      <circle cx="62" cy="36" r="20" stroke="currentColor" strokeWidth="1.8" fill="currentColor" fillOpacity="0.09" />
+      <circle cx="62" cy="36" r="6" stroke="currentColor" strokeWidth="1.35" />
+      <circle cx="110" cy="36" r="20" stroke="currentColor" strokeWidth="1.8" fill="currentColor" fillOpacity="0.09" />
+      <circle cx="110" cy="36" r="6" stroke="currentColor" strokeWidth="1.35" />
       {/* Camera Body */}
-      <rect x="38" y="54" width="84" height="44" rx="6" stroke="currentColor" strokeWidth="1.6" />
-      {/* Lens Cone */}
-      <path
-        d="M122 64L154 52V100L122 88V64Z"
+      <rect
+        x="40"
+        y="58"
+        width="92"
+        height="48"
+        rx="7"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.8"
+        fill="currentColor"
+        fillOpacity="0.08"
+      />
+      {/* Matte Box Lens Hood */}
+      <path
+        d="M132 69L168 55V109L132 95V69Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        fill="currentColor"
+        fillOpacity="0.1"
         strokeLinejoin="round"
       />
-      {/* Viewfinder detail */}
-      <rect x="52" y="66" width="22" height="14" rx="2" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M158 59V105" stroke="currentColor" strokeWidth="1.15" strokeOpacity="0.65" />
+      {/* Viewfinder & Side Crank */}
+      <rect x="54" y="70" width="26" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.35" />
+      <circle cx="102" cy="82" r="7" stroke="currentColor" strokeWidth="1.35" />
+      <path d="M102 82L116 96" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Base Mount */}
+      <path d="M62 106L52 122M108 106L118 122M85 106V122" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
 
 /* ==========================================================================
-   5. CLASSIC WRITER — Fountain Pen Nib & Open Literary Book
+   5. CLASSIC WRITER — Fountain Pen Nib, Ink Flourish & Open Manuscript Book
    ========================================================================== */
 
 export function ClassicFountainPenSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <g transform="rotate(-38 70 70)">
+    <svg viewBox="0 0 148 148" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <g transform="rotate(-38 74 74)">
         {/* Nib Tip */}
         <path
-          d="M70 18L88 64L80 90H60L52 64L70 18Z"
+          d="M74 16L93 65L84 93H64L55 65L74 16Z"
           stroke="currentColor"
-          strokeWidth="1.6"
+          strokeWidth="1.75"
           strokeLinejoin="round"
           fill="currentColor"
-          fillOpacity="0.08"
+          fillOpacity="0.11"
         />
-        {/* Slit & Breather Hole */}
-        <path d="M70 18V56" stroke="currentColor" strokeWidth="1.3" />
-        <circle cx="70" cy="60" r="4" stroke="currentColor" strokeWidth="1.3" />
+        {/* Engraved Slit & Breather Hole */}
+        <path d="M74 16V58" stroke="currentColor" strokeWidth="1.4" />
+        <circle cx="74" cy="62" r="4.3" stroke="currentColor" strokeWidth="1.4" />
+        {/* Engraved Nib Wings */}
+        <path
+          d="M62 72C66 78 70 81 74 81C78 81 82 78 86 72"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          strokeOpacity="0.65"
+        />
         {/* Pen Collar & Barrel */}
-        <rect x="57" y="90" width="26" height="9" rx="2" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M60 99V124M80 99V124" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        <rect x="60" y="93" width="28" height="10" rx="2.5" stroke="currentColor" strokeWidth="1.65" />
+        <path d="M63 103V130M85 103V130" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" />
       </g>
+      {/* Subtle Ink Flourish Line */}
+      <path
+        d="M24 120C48 114 78 124 118 116"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeOpacity="0.6"
+      />
     </svg>
   );
 }
 
 export function ClassicOpenBookSvg(props: IconSvgProps) {
   return (
-    <svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg viewBox="0 0 192 120" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      {/* Open Manuscript Pages */}
       <path
-        d="M90 28C74 18 46 16 20 24V90C46 82 74 84 90 94C106 84 134 82 160 90V24C134 16 106 18 90 28Z"
+        d="M96 28C79 17 48 15 20 24V92C48 83 79 85 96 96C113 85 144 83 172 92V24C144 15 113 17 96 28Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.75"
+        fill="currentColor"
+        fillOpacity="0.08"
         strokeLinejoin="round"
       />
-      <path d="M90 28V94" stroke="currentColor" strokeWidth="1.4" />
+      {/* Layered Page Edges */}
       <path
-        d="M34 40H74M34 52H74M34 64H66M106 40H146M106 52H146M106 64H138"
+        d="M20 96C48 88 79 90 96 101C113 90 144 88 172 96"
         stroke="currentColor"
-        strokeWidth="1.1"
+        strokeWidth="1.25"
+        strokeOpacity="0.65"
         strokeLinecap="round"
-        strokeOpacity="0.7"
+      />
+      {/* Center Spine & Bookmark Ribbon */}
+      <path d="M96 28V96" stroke="currentColor" strokeWidth="1.55" />
+      <path
+        d="M93 96V114L96 110L99 114V96"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      {/* Manuscript Text Lines */}
+      <path
+        d="M34 40H78M34 52H78M34 64H72M34 76H62M114 40H158M114 52H158M114 64H152M114 76H142"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeOpacity="0.72"
       />
     </svg>
   );

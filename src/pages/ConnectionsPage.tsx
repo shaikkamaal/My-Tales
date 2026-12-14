@@ -8,7 +8,7 @@ import {
   Network,
   Plus,
   Search,
-  Sparkles,
+  Compass,
   Trash2,
   UserRound,
   X,
@@ -708,7 +708,7 @@ export function ConnectionsPage() {
                       className="btn-secondary"
                       onClick={() => void handleImportScreenplayCharacters()}
                     >
-                      <Sparkles size={14} aria-hidden="true" />
+                      <Compass size={14} aria-hidden="true" />
                       <span>Import from Screenplays</span>
                     </button>
                   )}

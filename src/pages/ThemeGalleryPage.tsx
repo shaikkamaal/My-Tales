@@ -1,4 +1,4 @@
-import { Check, Feather, Palette, Sparkles } from 'lucide-react';
+import { Check, Eye, Feather, Palette } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ALL_THEMES, THEME_MAP, type StoryThemeId } from '../config/themes';
 import { useSettings } from '../context/SettingsContext';
@@ -98,7 +98,7 @@ export function ThemeGalleryPage() {
                     onClick={() => triggerThemeTransition(theme.id)}
                     title={`Preview ${theme.name} transition`}
                   >
-                    <Sparkles size={14} aria-hidden="true" />
+                    <Eye size={14} aria-hidden="true" />
                     <span>Preview</span>
                   </button>
                 </div>

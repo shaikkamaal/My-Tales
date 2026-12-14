@@ -2,6 +2,8 @@ import type { StoryThemeId } from '../../config/themes';
 import {
   ClassicFountainPenSvg,
   ClassicOpenBookSvg,
+  DarkCinematicDragonSvg,
+  DarkCinematicQuillFlameSvg,
   DarkFantasyDragonSvg,
   DarkFantasyMoonRuneSvg,
   LoveButterflySvg,
@@ -24,23 +26,37 @@ interface ThemeAtmosphereProps {
 
 /**
  * Reusable, pointer-events-none decorative watermark & border ornament layer.
- * Gives every My Tales theme its own unmistakable visual world without ever
- * interfering with text readability, cursor placement, or editor interactions.
+ * - Adapts automatically to the active theme so background pictures shift as you switch themes.
+ * - Keeps workspace backgrounds restrained (at most 2 quiet creative illustrations)
+ *   so writing and navigation stay clean, calm, and unobstructed.
  */
 export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtmosphereProps) {
-  if (disabled || themeId === 'dark-cinematic') return null;
+  if (disabled) return null;
+
+  const isWorkspace = surface === 'workspace';
 
   return (
     <div
       className={`theme-atmo theme-atmo--${themeId} theme-atmo--${surface}`}
       aria-hidden="true"
     >
+      {themeId === 'dark-cinematic' && (
+        <>
+          <DarkCinematicQuillFlameSvg className="atmo-mark atmo-mark--tr" />
+          <DarkCinematicDragonSvg className="atmo-mark atmo-mark--br-wide" />
+        </>
+      )}
+
       {themeId === 'medieval-chronicles' && (
         <>
-          <MedievalCornerSvg className="atmo-corner atmo-corner--tl" />
-          <MedievalCornerSvg className="atmo-corner atmo-corner--tr" />
-          <MedievalCornerSvg className="atmo-corner atmo-corner--bl" />
-          <MedievalCornerSvg className="atmo-corner atmo-corner--br" />
+          {!isWorkspace && (
+            <>
+              <MedievalCornerSvg className="atmo-corner atmo-corner--tl" />
+              <MedievalCornerSvg className="atmo-corner atmo-corner--tr" />
+              <MedievalCornerSvg className="atmo-corner atmo-corner--bl" />
+              <MedievalCornerSvg className="atmo-corner atmo-corner--br" />
+            </>
+          )}
           <MedievalCrestSvg className="atmo-mark atmo-mark--tr" />
           <MedievalCastleSvg className="atmo-mark atmo-mark--br-wide" />
         </>
@@ -49,16 +65,20 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
       {themeId === 'love-memories' && (
         <>
           <LoveFloralBranchSvg className="atmo-mark atmo-mark--bl-floral" />
-          <LoveFloralBranchSvg className="atmo-mark atmo-mark--tr-floral" />
-          <LoveButterflySvg className="atmo-mark atmo-mark--tl-butterfly" />
+          {!isWorkspace && <LoveFloralBranchSvg className="atmo-mark atmo-mark--tr-floral" />}
+          {!isWorkspace && <LoveButterflySvg className="atmo-mark atmo-mark--tl-butterfly" />}
           <LoveButterflySvg className="atmo-mark atmo-mark--br-butterfly" />
         </>
       )}
 
       {themeId === 'dark-fantasy' && (
         <>
-          <MedievalCornerSvg className="atmo-corner atmo-corner--tl" />
-          <MedievalCornerSvg className="atmo-corner atmo-corner--tr" />
+          {!isWorkspace && (
+            <>
+              <MedievalCornerSvg className="atmo-corner atmo-corner--tl" />
+              <MedievalCornerSvg className="atmo-corner atmo-corner--tr" />
+            </>
+          )}
           <DarkFantasyMoonRuneSvg className="atmo-mark atmo-mark--tr" />
           <DarkFantasyDragonSvg className="atmo-mark atmo-mark--br-wide" />
         </>
@@ -66,8 +86,12 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
 
       {themeId === 'vintage-cinema' && (
         <>
-          <span className="atmo-filmstrip atmo-filmstrip--left" />
-          <span className="atmo-filmstrip atmo-filmstrip--right" />
+          {!isWorkspace && (
+            <>
+              <span className="atmo-filmstrip atmo-filmstrip--left" />
+              <span className="atmo-filmstrip atmo-filmstrip--right" />
+            </>
+          )}
           <VintageFilmReelSvg className="atmo-mark atmo-mark--tr" />
           <VintageCameraSvg className="atmo-mark atmo-mark--br-wide" />
         </>

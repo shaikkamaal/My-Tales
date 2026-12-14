@@ -5,6 +5,7 @@ export type SpaceIconKey =
   | 'screenplay'
   | 'themes'
   | 'connections'
+  | 'learn'
   | 'settings';
 
 export type SpaceStatus = 'active' | 'planned';
@@ -24,9 +25,7 @@ export interface SpaceDefinition {
 }
 
 /**
- * Single source of truth for My Tales navigation, routes, and roadmap spaces.
- * Future versions (v1.1–v1.8) activate each space by updating its status and
- * mounting its dedicated workspace component in App.tsx.
+ * Single source of truth for My Tales navigation, routes, and creative spaces.
  */
 export const APP_SPACES: SpaceDefinition[] = [
   {
@@ -36,14 +35,14 @@ export const APP_SPACES: SpaceDefinition[] = [
     path: '/',
     icon: 'sanctuary',
     status: 'active',
-    versionLabel: 'Version 1.0',
+    versionLabel: 'Sanctuary',
     tagline: 'Your creative home and daily spark',
     description:
       'A calm, atmospheric threshold into your personal writing universe — built to welcome every fleeting thought and grand narrative.',
     highlights: [
       'Daily original literary reflections and story prompts',
       'Direct doorway to every space in your creative universe',
-      'Recent works shelf ready for your library in Version 1.1',
+      'Quick resume shelf for your most recent stories and screenplays',
     ],
     accentHue: 'gold',
   },
@@ -57,7 +56,7 @@ export const APP_SPACES: SpaceDefinition[] = [
     versionLabel: 'Version 1.1',
     tagline: 'Stories, loglines, quotes, ideas & personal journal',
     description:
-      'A curated vault where every form of expression has its own shelf — from a single half-remembered line of dialogue to a full short story or private memory.',
+      'A personal archive where every form of writing has its own shelf — from a single line of dialogue to a full short story or private memory.',
     highlights: [
       'Dedicated spaces for Stories, Storylines & Loglines, Quotes, Ideas, and Personal Journal',
       'Quick capture for fleeting sparks before they vanish',
@@ -75,7 +74,7 @@ export const APP_SPACES: SpaceDefinition[] = [
     versionLabel: 'Version 1.2',
     tagline: 'Distraction-free rich-text manuscript editor',
     description:
-      'An intimate, candlelit writing room designed for long-form immersion — with thoughtful typography, quiet autosave, and effortless manuscript organization.',
+      'A calm, candlelit writing room for long-form stories — with clean typography, automatic local saving, and simple manuscript organization.',
     highlights: [
       'Rich-text formatting crafted for literary prose',
       'Continuous local autosave with live save-status clarity',
@@ -93,7 +92,7 @@ export const APP_SPACES: SpaceDefinition[] = [
     versionLabel: 'Version 1.3',
     tagline: 'Structured cinema-grade screenplay engine',
     description:
-      'A genuine structured screenplay editor — not plain text with manual spaces. Write sluglines, action, characters, parentheticals, dialogue, and transitions with studio precision.',
+      'A genuine structured screenplay editor — not plain text with manual spaces. Write sluglines, action, characters, parentheticals, dialogue, and transitions in industry-standard layout.',
     highlights: [
       'Smart automatic transitions (Scene Heading → Action → Character → Dialogue)',
       'Proper screenplay indentation, alignment, and character name suggestions',
@@ -113,9 +112,9 @@ export const APP_SPACES: SpaceDefinition[] = [
     description:
       'Dress each story in the atmosphere it deserves — without ever altering a single word of your manuscript.',
     highlights: [
-      'Five initial themes: Medieval Chronicles, Love & Memories, Dark Fantasy, Vintage Cinema, Classic Writer',
+      'Five bespoke themes: Medieval Chronicles, Love & Memories, Dark Fantasy, Vintage Cinema, Classic Writer',
       'Per-story theme assignment with theme-specific opening transitions',
-      'Instant switching built directly on Version 1.0 design tokens',
+      'Instant switching that never alters your manuscript text',
     ],
     accentHue: 'amethyst',
   },
@@ -136,6 +135,24 @@ export const APP_SPACES: SpaceDefinition[] = [
       'Build shared fictional worlds with clear narrative relationships',
     ],
     accentHue: 'slate',
+  },
+  {
+    id: 'learn',
+    title: 'Learn My Tales',
+    shortTitle: 'Learn',
+    path: '/learn',
+    icon: 'learn',
+    status: 'active',
+    versionLabel: 'Version 2.4',
+    tagline: 'Story craft, screenplay formatting, walkthrough & backup guide',
+    description:
+      'Beginner-friendly tutorials for storytelling and screenplays, visual formatting examples, a guided tour of My Tales, and a clear JSON backup guide.',
+    highlights: [
+      'Story-writing craft guides with clear visual examples',
+      'Formatted screenplay tutorials and reference notes gallery',
+      'Complete My Tales walkthrough and offline JSON backup safety guide',
+    ],
+    accentHue: 'gold',
   },
 ];
 

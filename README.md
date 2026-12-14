@@ -8,7 +8,7 @@ A personal, local-first creative writing sanctuary for stories, storylines, quot
 
 [![CI](https://github.com/shaikkamaal/My-Tales/actions/workflows/ci.yml/badge.svg)](https://github.com/shaikkamaal/My-Tales/actions/workflows/ci.yml)
 [![Deploy to GitHub Pages](https://github.com/shaikkamaal/My-Tales/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/shaikkamaal/My-Tales/actions/workflows/deploy-pages.yml)
-[![Version](https://img.shields.io/badge/version-1.8.0-d6a955?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0-d6a955?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-996d38?style=flat-square)](LICENSE)
 
 [**Open Live App on GitHub Pages**](https://shaikkamaal.github.io/My-Tales/) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
@@ -44,13 +44,15 @@ My Tales is a Progressive Web App (PWA) hosted on HTTPS via GitHub Pages. Once o
 
 | Space | Version | Description |
 | :--- | :--- | :--- |
-| **Sanctuary Dashboard** | v1.0 | Fire-Dragon `MY TALES` opening reveal (skippable & reduced-motion aware), literary greeting, interactive **Featured Inspiration** card (original reflections & prompts), live **Recently Opened Works**, and quick space access. |
-| **Creative Library** | v1.1 | Organized vault for **Stories**, **Storylines & Loglines**, **Quotes & Dialogues**, **Ideas**, and **Personal Journal**, with **Quick Capture**, custom tags, pinning, instant search, and sorting. |
-| **Writing Studio** | v1.2 / v1.7 | Distraction-free rich-text manuscript editor powered by TipTap, 650ms local autosave, live stats, Focus Mode, **per-story themes**, and **Professional PDF, Designed Themed PDF & Word (`.docx`) export**. |
-| **Screenplay Studio** | v1.3 / v1.7 | Separate structured cinema screenplay engine supporting all 7 elements, smart `Enter` transitions, character autocomplete, scene reordering, and **Industry Screenplay PDF (with Title Page), Designed Cinema PDF & Word (`.docx`) export**. |
-| **Theme Gallery** | v1.4 | Five full visual experiences with custom SVG watermarks (`pointer-events: none`), textures, typography, **Clean Writing Mode**, and skippable transitions: **Medieval Chronicles**, **Love & Memories**, **Dark Fantasy**, **Vintage Cinema**, and **Classic Writer**. |
+| **Sanctuary Dashboard** | v2.1 / v2.2 | Fire-Dragon `MY TALES` opening reveal (skippable & reduced-motion aware), literary greeting, **Daily Inspiration** (14 original reflections & 10 prompts with daily seeding), unified **Recently Opened Works** (stories + scripts), and direct **Learn My Tales** access. |
+| **Creative Library** | v1.1 / v2.3 | Personal archive for **Stories**, **Storylines & Loglines**, **Quotes & Dialogues**, **Ideas**, and **Personal Journal**, with **Quick Capture**, **Local PDF Import**, custom tags, pinning, instant search, and sorting. |
+| **Writing Studio** | v1.2 / v2.2 | Distraction-free rich-text manuscript editor powered by TipTap, 650ms local autosave, live stats, Focus Mode, **per-story themes**, and **Professional PDF, Designed Themed PDF & Word (`.docx`) export**. |
+| **Screenplay Studio** | v1.3 / v2.2 | Separate structured cinema screenplay engine supporting all 7 elements, smart `Enter` transitions, character autocomplete, scene reordering, **ThemeAtmosphere watermarks**, and **Industry Screenplay PDF (with Title Page), Designed Cinema PDF & Word (`.docx`) export**. |
+| **Theme Gallery** | v1.4 / v2.2 | Six distinct literary atmospheres (**Dark Cinematic**, **Medieval Chronicles**, **Love & Memories**, **Dark Fantasy**, **Vintage Cinema**, **Classic Writer**) with enhanced custom SVG watermarks (`pointer-events: none`), **Clean Writing Mode**, and skippable transitions. |
 | **Creative Connections** | v1.5 | Build **Character Profiles**, craft **Fictional Worlds**, import screenplay casts automatically, and weave cross-links between characters, worlds, library works, and screenplays. |
-| **Offline, Backups & Scanner** | v1.6 / v1.7 | Full portable JSON backup export & validated Merge/Replace restore (with pre-replace recovery snapshots), mobile PWA installability, and **Scan Written Pages & Scripts** using your own local Gemini Vision API key in Settings. |
+| **Local PDF Import Studio** | v2.3 | Extract text from multi-page PDFs 100% locally via **PDF.js** (and optional browser-local **Tesseract.js** OCR for scanned PDFs/photos) — zero mandatory API keys, editable screenplay classification, and theme assignment before saving. |
+| **Learn My Tales** | v2.4 | Dashboard-accessible learning centre with beginner-friendly **Story Writing** & **Screenplay Writing** tutorials (Courier Prime visual examples + modular reference notes gallery), **My Tales Walkthrough**, and **JSON Backup & Safety Guide**. |
+| **Offline & Backups** | v1.6 / v2.5 | Full portable JSON backup export & validated Merge/Replace restore (with pre-replace recovery snapshots and v1.8.0 compatibility), mobile PWA installability, and optional BYOK Gemini Vision in Settings. |
 
 ---
 
@@ -59,7 +61,7 @@ My Tales is a Progressive Web App (PWA) hosted on HTTPS via GitHub Pages. Once o
 - **Frontend:** React 19, TypeScript 5.8, Vite 6, React Router 7
 - **Rich Text Engine:** TipTap (`@tiptap/react`, `@tiptap/starter-kit`, Underline, Placeholder)
 - **Local-First Persistence:** Native browser **IndexedDB** (`my-tales-db` v3 with `entries`, `screenplays`, `worlds`, `characters`, `connections` object stores) + `localStorage` strictly for lightweight UI preferences
-- **Client-Side Document Export:** `jspdf` (PDF) & `docx` (Microsoft Word `.docx`)
+- **Client-Side Document Import & Export:** `pdfjs-dist` (local PDF text extraction), `tesseract.js` (optional browser-local OCR), `jspdf` (PDF export) & `docx` (Microsoft Word `.docx` export) — all lazy-loaded on demand
 - **Iconography & PWA:** `lucide-react`, hand-crafted inline SVG theme watermarks, Web App Manifest, and Service Worker (`public/sw.js`)
 
 ```text

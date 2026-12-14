@@ -1,4 +1,4 @@
-import { Camera, Flame, Menu, Plus, Smartphone, WifiOff } from 'lucide-react';
+import { FileUp, Flame, Menu, Plus, Smartphone, WifiOff } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLibrary } from '../../context/LibraryContext';
 import { useScanner } from '../../context/ScannerContext';
@@ -64,11 +64,11 @@ export function TopBar({ currentTitle, onOpenMenu }: TopBarProps) {
           type="button"
           className="topbar__scan-btn"
           onClick={() => openScanner('story')}
-          aria-label="Scan Page"
-          title="Scan handwritten page or script"
+          aria-label="Import PDF or Page"
+          title="Import PDF or scan page locally (no API key needed)"
         >
-          <Camera size={14} aria-hidden="true" />
-          <span className="topbar__btn-label">Scan Page</span>
+          <FileUp size={14} aria-hidden="true" />
+          <span className="topbar__btn-label">Import PDF</span>
         </button>
 
         <button

@@ -124,7 +124,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 12px;
+  min-height: 42px;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   color: var(--text-secondary);
@@ -417,10 +418,6 @@
     display: none;
   }
 
-  .topbar__sanctuary-note {
-    display: none;
-  }
-
   .app-shell__main {
     padding: 24px 18px 48px;
   }
@@ -434,6 +431,9 @@
   .topbar__scan-btn,
   .topbar__capture-btn,
   .topbar__install-btn {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
     padding: 8px 10px;
   }
 }

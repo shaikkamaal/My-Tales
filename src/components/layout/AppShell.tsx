@@ -104,11 +104,6 @@ export function AppShell({ children }: AppShellProps) {
                     <SpaceIcon name={space.icon} size={18} />
                   </span>
                   <span className="sanctuary-nav__label">{space.shortTitle}</span>
-                  {space.status === 'planned' && (
-                    <span className="sanctuary-nav__pill" title={space.versionLabel}>
-                      {space.versionLabel.replace('Planned for Version ', 'v')}
-                    </span>
-                  )}
                 </NavLink>
               </li>
             ))}

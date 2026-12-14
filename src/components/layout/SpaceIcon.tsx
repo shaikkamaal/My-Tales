@@ -3,6 +3,7 @@ import {
   Clapperboard,
   Compass,
   Feather,
+  GraduationCap,
   Network,
   Palette,
   Settings,
@@ -30,6 +31,8 @@ export function SpaceIcon({ name, size = 18, className }: SpaceIconProps) {
       return <Palette {...props} />;
     case 'connections':
       return <Network {...props} />;
+    case 'learn':
+      return <GraduationCap {...props} />;
     case 'settings':
       return <Settings {...props} />;
   }

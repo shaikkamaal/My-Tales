@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Camera, Plus, Search, Sparkles, Tag, X } from 'lucide-react';
+import { BookMarked, FileUp, Plus, Search, Tag, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext';
 import { useScanner } from '../context/ScannerContext';
@@ -126,7 +126,7 @@ export function LibraryPage() {
       <header className="library-header">
         <div>
           <p className="library-header__eyebrow">
-            <Sparkles size={13} aria-hidden="true" />
+            <BookMarked size={13} aria-hidden="true" />
             <span>Creative Library</span>
           </p>
           <h1 className="library-header__title">
@@ -145,8 +145,8 @@ export function LibraryPage() {
             className="btn-secondary"
             onClick={() => openScanner(activeCategory === 'all' ? 'story' : activeCategory)}
           >
-            <Camera size={15} aria-hidden="true" />
-            <span>Scan Page</span>
+            <FileUp size={15} aria-hidden="true" />
+            <span>Import PDF</span>
           </button>
 
           <button

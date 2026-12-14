@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Sparkles, X } from 'lucide-react';
+import { PenLine, X } from 'lucide-react';
 import { useLibrary } from '../../context/LibraryContext';
 import {
   CATEGORY_META_MAP,
@@ -95,7 +95,7 @@ export function QuickCaptureModal() {
         <header className="library-modal__header">
           <div className="library-modal__title-wrap">
             <span className="library-modal__eyebrow">
-              <Sparkles size={13} aria-hidden="true" />
+              <PenLine size={13} aria-hidden="true" />
               <span>Quick Capture</span>
             </span>
             <h2 id="quick-capture-title" className="library-modal__title">

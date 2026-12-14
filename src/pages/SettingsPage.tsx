@@ -12,7 +12,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Smartphone,
-  Sparkles,
+  SlidersHorizontal,
   Trash2,
   Upload,
   Wifi,
@@ -333,7 +333,7 @@ export function SettingsPage() {
       <section className="settings-card" aria-labelledby="a11y-heading">
         <div className="settings-card__header">
           <span className="settings-card__icon" aria-hidden="true">
-            <Sparkles size={18} />
+            <SlidersHorizontal size={18} />
           </span>
           <div>
             <h2 id="a11y-heading" className="settings-card__title">
@@ -658,7 +658,7 @@ export function SettingsPage() {
         )}
       </section>
 
-      {/* 5. Page Scanner (Gemini Vision API Key) */}
+      {/* 5. Optional Handwriting Vision API (Gemini — Not Required for PDF/OCR Import) */}
       <section className="settings-card" aria-labelledby="scanner-api-heading">
         <div className="settings-card__header">
           <span className="settings-card__icon" aria-hidden="true">
@@ -666,11 +666,12 @@ export function SettingsPage() {
           </span>
           <div>
             <h2 id="scanner-api-heading" className="settings-card__title">
-              Page &amp; Script Scanner (API Key)
+              Optional Handwriting Vision API (Not Required)
             </h2>
             <p className="settings-card__desc">
-              Use your own Google Gemini API key to photograph or upload handwritten pages and
-              scripts directly into My Tales.
+              PDF importing and browser-local OCR (Tesseract.js) work 100% locally with no API key.
+              Optionally add a personal Google Gemini key here only if you want cloud vision for
+              difficult handwritten notebook photos.
             </p>
           </div>
         </div>

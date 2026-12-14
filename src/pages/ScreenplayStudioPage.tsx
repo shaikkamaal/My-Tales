@@ -3,6 +3,7 @@ import { Camera, Check, Clapperboard, CloudOff, Loader2, PanelLeft, Plus } from 
 import { useNavigate, useParams } from 'react-router-dom';
 import { useScreenplays } from '../context/ScreenplayContext';
 import { useScanner } from '../context/ScannerContext';
+import { useSettings } from '../context/SettingsContext';
 import {
   SCREENPLAY_ELEMENT_MAP,
   countScreenplayWords,
@@ -17,6 +18,7 @@ import { SceneNavigator } from '../components/screenplay/SceneNavigator';
 import { ScreenplayToolbar } from '../components/screenplay/ScreenplayToolbar';
 import { ScreenplayEditor } from '../components/screenplay/ScreenplayEditor';
 import { ExportMenu } from '../components/shared/ExportMenu';
+import { ThemeAtmosphere } from '../components/themes/ThemeAtmosphere';
 import './ScreenplayStudio.css';
 
 type SaveStatus = 'saved' | 'dirty' | 'saving' | 'error';
@@ -43,6 +45,7 @@ export function ScreenplayStudioPage() {
     markScreenplayOpened,
   } = useScreenplays();
   const { openScanner } = useScanner();
+  const { preferences } = useSettings();
 
   const [focusMode, setFocusMode] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -466,7 +469,12 @@ export function ScreenplayStudioPage() {
 
             {/* Screenplay Title Header + Structured Sheet */}
             <div className="sp-sheet-scroll">
-              <div className="sp-sheet">
+              <div className="sp-sheet" data-screenplay-theme={preferences.globalTheme}>
+                <ThemeAtmosphere
+                  themeId={preferences.globalTheme}
+                  surface="paper"
+                  disabled={preferences.cleanWritingMode}
+                />
                 <div className="sp-title-block">
                   <input
                     type="text"

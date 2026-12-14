@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Reusable Theme Watermark & Decorative Background System (Version 1.4+)
+   Reusable Theme Watermark & Decorative Background System (Version 2.2)
    - Always pointer-events: none so editor selection, typing, and scrolling
      are never obstructed.
    - Positioned around corners & edges rather than behind main text blocks.
-   - Responsive scaling for workspace, manuscript paper, and Theme Gallery cards.
+   - Deeper, richer watermark contrast for unmistakable creative atmosphere.
    ========================================================================== */
 
 .theme-atmo {
@@ -23,10 +23,10 @@
 /* Base corner filigree */
 .atmo-corner {
   position: absolute;
-  width: 52px;
-  height: 52px;
-  color: var(--accent-gold);
-  opacity: 0.24;
+  width: 54px;
+  height: 54px;
+  color: inherit;
+  opacity: 0.34;
 }
 
 .atmo-corner--tl {
@@ -52,25 +52,38 @@
   transform: scale(-1);
 }
 
-/* Theme-specific watermark tints & opacities */
+/* Theme-specific watermark tints (richer & slightly darker for crisp legibility) */
 .theme-atmo--medieval-chronicles {
-  color: #b8843b;
+  color: #8f5e21;
 }
 
 .theme-atmo--love-memories {
-  color: #cf7d90;
+  color: #b4586d;
 }
 
 .theme-atmo--dark-fantasy {
-  color: #a9b9d6;
+  color: #b8cae6;
 }
 
 .theme-atmo--vintage-cinema {
-  color: #cfa05e;
+  color: #dfa95d;
 }
 
 .theme-atmo--classic-writer {
-  color: #7c8491;
+  color: #546070;
+}
+
+/* Brighter workspace tint on dark canvases where needed */
+.theme-atmo--workspace.theme-atmo--medieval-chronicles {
+  color: #cf9948;
+}
+
+.theme-atmo--workspace.theme-atmo--love-memories {
+  color: #df8ea0;
+}
+
+.theme-atmo--workspace.theme-atmo--classic-writer {
+  color: #9ba5b4;
 }
 
 /* Watermark Placement Helpers */
@@ -82,52 +95,52 @@
 .atmo-mark--tr {
   top: 22px;
   right: 26px;
-  width: 118px;
+  width: 122px;
   height: auto;
-  opacity: 0.13;
+  opacity: 0.19;
 }
 
 .atmo-mark--br-wide {
   bottom: 14px;
   right: 22px;
-  width: 220px;
+  width: 230px;
   height: auto;
-  opacity: 0.11;
+  opacity: 0.17;
 }
 
 /* Love & Memories Florals & Butterflies */
 .atmo-mark--bl-floral {
   bottom: 8px;
   left: 10px;
-  width: 170px;
+  width: 178px;
   height: auto;
-  opacity: 0.16;
+  opacity: 0.22;
 }
 
 .atmo-mark--tr-floral {
   top: 8px;
   right: 10px;
-  width: 155px;
+  width: 162px;
   height: auto;
-  opacity: 0.14;
+  opacity: 0.2;
   transform: scale(-1);
 }
 
 .atmo-mark--tl-butterfly {
-  top: 28px;
-  left: 26px;
-  width: 78px;
+  top: 26px;
+  left: 24px;
+  width: 82px;
   height: auto;
-  opacity: 0.2;
+  opacity: 0.26;
   transform: rotate(-12deg);
 }
 
 .atmo-mark--br-butterfly {
-  bottom: 24px;
-  right: 28px;
-  width: 96px;
+  bottom: 22px;
+  right: 26px;
+  width: 100px;
   height: auto;
-  opacity: 0.18;
+  opacity: 0.24;
   transform: rotate(10deg);
 }
 
@@ -152,7 +165,7 @@
   top: 12px;
   bottom: 12px;
   width: 14px;
-  opacity: 0.2;
+  opacity: 0.27;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
@@ -182,154 +195,174 @@
 .theme-atmo--workspace .atmo-corner {
   width: 64px;
   height: 64px;
-  opacity: 0.14;
+  opacity: 0.2;
 }
 
 .theme-atmo--workspace .atmo-mark--tr {
   top: calc(var(--topbar-height) + 18px);
   right: 28px;
-  width: 150px;
-  opacity: 0.085;
+  width: 156px;
+  opacity: 0.135;
 }
 
 .theme-atmo--workspace .atmo-mark--br-wide {
   bottom: 18px;
   right: 28px;
-  width: 280px;
-  opacity: 0.08;
+  width: 292px;
+  opacity: 0.13;
 }
 
 .theme-atmo--workspace .atmo-mark--bl-floral {
   left: calc(var(--rail-width) + 12px);
   bottom: 12px;
-  width: 210px;
-  opacity: 0.1;
+  width: 220px;
+  opacity: 0.15;
 }
 
 .theme-atmo--workspace .atmo-mark--tl-butterfly {
   top: calc(var(--topbar-height) + 22px);
   left: calc(var(--rail-width) + 22px);
-  width: 82px;
-  opacity: 0.12;
+  width: 86px;
+  opacity: 0.18;
 }
 
 .theme-atmo--workspace .atmo-filmstrip--left {
   left: calc(var(--rail-width) + 6px);
-  opacity: 0.1;
+  opacity: 0.16;
 }
 
 .theme-atmo--workspace .atmo-filmstrip--right {
   right: 6px;
-  opacity: 0.1;
+  opacity: 0.16;
 }
 
-/* Writing Studio Paper Surface — Crisp, unmistakable yet never obscuring prose */
+/* Writing & Screenplay Paper Surface — Noticeable yet never obstructing text */
 .theme-atmo--paper .atmo-corner {
-  width: 44px;
-  height: 44px;
-  opacity: 0.34;
+  width: 46px;
+  height: 46px;
+  opacity: 0.42;
 }
 
 .theme-atmo--paper.theme-atmo--medieval-chronicles .atmo-mark--tr {
-  opacity: 0.13;
-  width: 92px;
+  opacity: 0.2;
+  width: 96px;
   top: 16px;
   right: 20px;
 }
 
 .theme-atmo--paper.theme-atmo--medieval-chronicles .atmo-mark--br-wide {
-  opacity: 0.11;
-  width: 195px;
+  opacity: 0.18;
+  width: 205px;
   bottom: 12px;
   right: 18px;
 }
 
 .theme-atmo--paper.theme-atmo--love-memories .atmo-mark--bl-floral {
-  opacity: 0.2;
-  width: 145px;
+  opacity: 0.27;
+  width: 152px;
 }
 
 .theme-atmo--paper.theme-atmo--love-memories .atmo-mark--tr-floral {
-  opacity: 0.18;
-  width: 132px;
+  opacity: 0.24;
+  width: 138px;
 }
 
 .theme-atmo--paper.theme-atmo--love-memories .atmo-mark--tl-butterfly {
-  opacity: 0.24;
-  width: 66px;
+  opacity: 0.31;
+  width: 70px;
   top: 16px;
   left: 18px;
 }
 
 .theme-atmo--paper.theme-atmo--love-memories .atmo-mark--br-butterfly {
-  opacity: 0.24;
-  width: 78px;
+  opacity: 0.31;
+  width: 82px;
   bottom: 16px;
   right: 20px;
 }
 
+.theme-atmo--paper.theme-atmo--dark-fantasy .atmo-mark--tr {
+  opacity: 0.2;
+  width: 102px;
+}
+
+.theme-atmo--paper.theme-atmo--dark-fantasy .atmo-mark--br-wide {
+  opacity: 0.19;
+  width: 215px;
+}
+
+.theme-atmo--paper.theme-atmo--vintage-cinema .atmo-mark--tr {
+  opacity: 0.2;
+  width: 98px;
+}
+
+.theme-atmo--paper.theme-atmo--vintage-cinema .atmo-mark--br-wide {
+  opacity: 0.18;
+  width: 195px;
+}
+
 .theme-atmo--paper.theme-atmo--classic-writer .atmo-mark--tr {
-  opacity: 0.08;
-  width: 86px;
+  opacity: 0.15;
+  width: 90px;
 }
 
 .theme-atmo--paper.theme-atmo--classic-writer .atmo-mark--br-wide {
-  opacity: 0.075;
-  width: 150px;
+  opacity: 0.14;
+  width: 162px;
 }
 
 /* Miniature Theme Gallery Preview Cards — Bold enough to recognize instantly */
 .theme-atmo--preview .atmo-corner {
   width: 28px;
   height: 28px;
-  opacity: 0.44;
+  opacity: 0.52;
 }
 
 .theme-atmo--preview .atmo-mark--tr {
   top: 8px;
   right: 10px;
-  width: 58px;
-  opacity: 0.26;
+  width: 60px;
+  opacity: 0.34;
 }
 
 .theme-atmo--preview .atmo-mark--br-wide {
   bottom: 4px;
   right: 8px;
-  width: 118px;
-  opacity: 0.24;
+  width: 122px;
+  opacity: 0.31;
 }
 
 .theme-atmo--preview .atmo-mark--bl-floral {
   bottom: 2px;
   left: 4px;
-  width: 96px;
-  opacity: 0.28;
+  width: 100px;
+  opacity: 0.35;
 }
 
 .theme-atmo--preview .atmo-mark--tr-floral {
   top: 2px;
   right: 4px;
-  width: 82px;
-  opacity: 0.24;
+  width: 86px;
+  opacity: 0.31;
 }
 
 .theme-atmo--preview .atmo-mark--tl-butterfly {
   top: 10px;
   left: 12px;
-  width: 44px;
-  opacity: 0.34;
+  width: 46px;
+  opacity: 0.42;
 }
 
 .theme-atmo--preview .atmo-mark--br-butterfly {
   bottom: 8px;
   right: 12px;
-  width: 54px;
-  opacity: 0.34;
+  width: 56px;
+  opacity: 0.42;
 }
 
 .theme-atmo--preview .atmo-filmstrip {
   width: 9px;
-  opacity: 0.32;
+  opacity: 0.38;
 }
 
 /* Responsive adjustments */
@@ -349,13 +382,13 @@
 
 @media (max-width: 640px) {
   .theme-atmo--paper .atmo-mark--br-wide {
-    width: 135px;
-    opacity: 0.08;
+    width: 142px;
+    opacity: 0.13;
   }
 
   .theme-atmo--paper .atmo-mark--tr {
-    width: 68px;
-    opacity: 0.09;
+    width: 72px;
+    opacity: 0.14;
   }
 
   .theme-atmo--paper .atmo-filmstrip {

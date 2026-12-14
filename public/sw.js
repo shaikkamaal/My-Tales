@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'my-tales-v2-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}2.1`;
+const CACHE_NAME = `${CACHE_PREFIX}2.2`;
 const PRECACHE_ASSETS = [
   './',
   './index.html',

@@ -839,7 +839,7 @@ export function SettingsPage() {
         <dl className="settings-dl">
           <div className="settings-dl__item">
             <dt>Application Version</dt>
-            <dd>1.8.0</dd>
+            <dd>2.0.0</dd>
           </div>
           <div className="settings-dl__item">
             <dt>Creative Works Storage</dt>

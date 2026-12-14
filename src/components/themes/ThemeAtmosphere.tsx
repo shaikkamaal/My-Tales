@@ -26,9 +26,9 @@ interface ThemeAtmosphereProps {
 
 /**
  * Reusable, pointer-events-none decorative watermark & border ornament layer.
- * - Adapts automatically to the active theme so background pictures shift as you switch themes.
- * - Keeps workspace backgrounds restrained (at most 2 quiet creative illustrations)
- *   so writing and navigation stay clean, calm, and unobstructed.
+ * - Adapts automatically to the active theme so background illustrations shift
+ *   with every theme and softly glow through frosted glass cards.
+ * - Always pointer-events: none so writing, selection, and navigation are never obstructed.
  */
 export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtmosphereProps) {
   if (disabled) return null;
@@ -44,56 +44,70 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
         <>
           <DarkCinematicQuillFlameSvg className="atmo-mark atmo-mark--tr" />
           <DarkCinematicDragonSvg className="atmo-mark atmo-mark--br-wide" />
+          {isWorkspace && (
+            <>
+              <DarkCinematicQuillFlameSvg className="atmo-mark atmo-mark--tl-soft" />
+              <ClassicOpenBookSvg className="atmo-mark atmo-mark--bl-wide" />
+              <DarkCinematicDragonSvg className="atmo-mark atmo-mark--mid-left" />
+            </>
+          )}
         </>
       )}
 
       {themeId === 'medieval-chronicles' && (
         <>
-          {!isWorkspace && (
-            <>
-              <MedievalCornerSvg className="atmo-corner atmo-corner--tl" />
-              <MedievalCornerSvg className="atmo-corner atmo-corner--tr" />
-              <MedievalCornerSvg className="atmo-corner atmo-corner--bl" />
-              <MedievalCornerSvg className="atmo-corner atmo-corner--br" />
-            </>
-          )}
+          <MedievalCornerSvg className="atmo-corner atmo-corner--tl" />
+          <MedievalCornerSvg className="atmo-corner atmo-corner--tr" />
+          <MedievalCornerSvg className="atmo-corner atmo-corner--bl" />
+          <MedievalCornerSvg className="atmo-corner atmo-corner--br" />
           <MedievalCrestSvg className="atmo-mark atmo-mark--tr" />
           <MedievalCastleSvg className="atmo-mark atmo-mark--br-wide" />
+          {isWorkspace && (
+            <>
+              <MedievalCrestSvg className="atmo-mark atmo-mark--tl-soft" />
+              <MedievalCastleSvg className="atmo-mark atmo-mark--bl-wide" />
+            </>
+          )}
         </>
       )}
 
       {themeId === 'love-memories' && (
         <>
           <LoveFloralBranchSvg className="atmo-mark atmo-mark--bl-floral" />
-          {!isWorkspace && <LoveFloralBranchSvg className="atmo-mark atmo-mark--tr-floral" />}
-          {!isWorkspace && <LoveButterflySvg className="atmo-mark atmo-mark--tl-butterfly" />}
+          <LoveFloralBranchSvg className="atmo-mark atmo-mark--tr-floral" />
+          <LoveButterflySvg className="atmo-mark atmo-mark--tl-butterfly" />
           <LoveButterflySvg className="atmo-mark atmo-mark--br-butterfly" />
+          {isWorkspace && <LoveButterflySvg className="atmo-mark atmo-mark--mid-right" />}
         </>
       )}
 
       {themeId === 'dark-fantasy' && (
         <>
-          {!isWorkspace && (
-            <>
-              <MedievalCornerSvg className="atmo-corner atmo-corner--tl" />
-              <MedievalCornerSvg className="atmo-corner atmo-corner--tr" />
-            </>
-          )}
+          <MedievalCornerSvg className="atmo-corner atmo-corner--tl" />
+          <MedievalCornerSvg className="atmo-corner atmo-corner--tr" />
           <DarkFantasyMoonRuneSvg className="atmo-mark atmo-mark--tr" />
           <DarkFantasyDragonSvg className="atmo-mark atmo-mark--br-wide" />
+          {isWorkspace && (
+            <>
+              <DarkFantasyMoonRuneSvg className="atmo-mark atmo-mark--tl-soft" />
+              <DarkFantasyDragonSvg className="atmo-mark atmo-mark--bl-wide" />
+            </>
+          )}
         </>
       )}
 
       {themeId === 'vintage-cinema' && (
         <>
-          {!isWorkspace && (
-            <>
-              <span className="atmo-filmstrip atmo-filmstrip--left" />
-              <span className="atmo-filmstrip atmo-filmstrip--right" />
-            </>
-          )}
+          <span className="atmo-filmstrip atmo-filmstrip--left" />
+          <span className="atmo-filmstrip atmo-filmstrip--right" />
           <VintageFilmReelSvg className="atmo-mark atmo-mark--tr" />
           <VintageCameraSvg className="atmo-mark atmo-mark--br-wide" />
+          {isWorkspace && (
+            <>
+              <VintageFilmReelSvg className="atmo-mark atmo-mark--tl-soft" />
+              <VintageCameraSvg className="atmo-mark atmo-mark--bl-wide" />
+            </>
+          )}
         </>
       )}
 
@@ -101,6 +115,12 @@ export function ThemeAtmosphere({ themeId, surface, disabled = false }: ThemeAtm
         <>
           <ClassicFountainPenSvg className="atmo-mark atmo-mark--tr" />
           <ClassicOpenBookSvg className="atmo-mark atmo-mark--br-wide" />
+          {isWorkspace && (
+            <>
+              <ClassicFountainPenSvg className="atmo-mark atmo-mark--tl-soft" />
+              <ClassicOpenBookSvg className="atmo-mark atmo-mark--bl-wide" />
+            </>
+          )}
         </>
       )}
     </div>

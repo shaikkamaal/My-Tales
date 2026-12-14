@@ -205,15 +205,71 @@
 .theme-atmo--workspace .atmo-mark--tr {
   top: calc(var(--topbar-height) + 18px);
   right: 28px;
-  width: 156px;
-  opacity: 0.135;
+  width: 164px;
+  opacity: 0.16;
 }
 
 .theme-atmo--workspace .atmo-mark--br-wide {
   bottom: 18px;
   right: 28px;
-  width: 292px;
+  width: 304px;
+  opacity: 0.16;
+}
+
+.theme-atmo--workspace .atmo-mark--tl-soft {
+  top: calc(var(--topbar-height) + 28px);
+  left: calc(var(--rail-collapsed-width) + 26px);
+  width: 138px;
+  opacity: 0.12;
+  transform: scaleX(-1);
+}
+
+.theme-atmo--workspace .atmo-mark--bl-wide {
+  bottom: 20px;
+  left: calc(var(--rail-collapsed-width) + 24px);
+  width: 268px;
   opacity: 0.13;
+  transform: scaleX(-1);
+}
+
+.theme-atmo--workspace .atmo-mark--mid-left {
+  top: 46%;
+  left: calc(var(--rail-collapsed-width) + 12px);
+  width: 210px;
+  opacity: 0.095;
+  transform: translateY(-50%) rotate(-8deg);
+}
+
+.theme-atmo--workspace .atmo-mark--mid-right {
+  top: 44%;
+  right: 22px;
+  width: 96px;
+  opacity: 0.17;
+  transform: translateY(-50%) rotate(-10deg);
+}
+
+.theme-atmo--workspace .atmo-mark--tr-floral {
+  top: calc(var(--topbar-height) + 8px);
+  right: 12px;
+  width: 185px;
+  opacity: 0.16;
+}
+
+.theme-atmo--workspace .atmo-mark--br-butterfly {
+  bottom: 22px;
+  right: 28px;
+  width: 112px;
+  opacity: 0.2;
+}
+
+.theme-atmo--workspace .atmo-corner--tl,
+.theme-atmo--workspace .atmo-corner--bl {
+  left: calc(var(--rail-collapsed-width) + 10px);
+}
+
+.theme-atmo--workspace .atmo-corner--tl,
+.theme-atmo--workspace .atmo-corner--tr {
+  top: calc(var(--topbar-height) + 10px);
 }
 
 .theme-atmo--workspace .atmo-mark--bl-floral {
@@ -241,11 +297,11 @@
 }
 
 .theme-atmo--workspace.theme-atmo--dark-cinematic .atmo-mark--tr {
-  opacity: 0.11;
+  opacity: 0.14;
 }
 
 .theme-atmo--workspace.theme-atmo--dark-cinematic .atmo-mark--br-wide {
-  opacity: 0.12;
+  opacity: 0.15;
 }
 
 .theme-atmo--paper.theme-atmo--dark-cinematic .atmo-mark--tr {
@@ -389,12 +445,17 @@
 
 /* Responsive adjustments */
 @media (max-width: 960px) {
-  .theme-atmo--workspace .atmo-mark--bl-floral {
+  .theme-atmo--workspace .atmo-mark--bl-floral,
+  .theme-atmo--workspace .atmo-mark--bl-wide,
+  .theme-atmo--workspace .atmo-mark--mid-left {
     left: 8px;
   }
 
-  .theme-atmo--workspace .atmo-mark--tl-butterfly {
-    left: 14px;
+  .theme-atmo--workspace .atmo-mark--tl-butterfly,
+  .theme-atmo--workspace .atmo-mark--tl-soft,
+  .theme-atmo--workspace .atmo-corner--tl,
+  .theme-atmo--workspace .atmo-corner--bl {
+    left: 12px;
   }
 
   .theme-atmo--workspace .atmo-filmstrip--left {

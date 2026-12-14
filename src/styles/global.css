@@ -195,3 +195,38 @@ button {
   white-space: nowrap;
   border: 0;
 }
+
+
+/* ==========================================================================
+   Unified Frosted Translucent Glass Surfaces Across Every Space
+   Lets theme background watermarks glow softly through cards & slides
+   while keeping typography crisp and high-contrast.
+   ========================================================================== */
+.welcome-hero,
+.inspiration-card,
+.recent-alcove,
+.sanctuary-footer,
+.library-toolbar,
+.entry-card,
+.library-empty,
+.studio-sidebar,
+.studio-workspace,
+.studio-info-panel,
+.sp-sidebar,
+.sp-workspace,
+.theme-card,
+.themes-hero,
+.conn-hero,
+.conn-panel,
+.conn-card,
+.conn-empty,
+.learn-hero,
+.learn-card,
+.learn-empty,
+.settings-card,
+.preview-card {
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-card);
+}

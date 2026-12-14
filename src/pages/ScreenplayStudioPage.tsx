@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, Check, Clapperboard, CloudOff, Loader2, PanelLeft, Plus } from 'lucide-react';
+import { Check, Clapperboard, CloudOff, FileUp, Loader2, PanelLeft, Plus } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useScreenplays } from '../context/ScreenplayContext';
 import { useScanner } from '../context/ScannerContext';
@@ -364,8 +364,8 @@ export function ScreenplayStudioPage() {
                 className="btn-secondary"
                 onClick={() => openScanner('screenplay')}
               >
-                <Camera size={15} aria-hidden="true" />
-                <span>Scan Script Page</span>
+                <FileUp size={15} aria-hidden="true" />
+                <span>Import PDF / Script</span>
               </button>
             </div>
           </div>
@@ -392,10 +392,10 @@ export function ScreenplayStudioPage() {
                   type="button"
                   className="sp-action-btn"
                   onClick={() => openScanner('screenplay')}
-                  title="Scan handwritten or printed script page"
+                  title="Import PDF or scan script locally (no API key needed)"
                 >
-                  <Camera size={14} aria-hidden="true" />
-                  <span>Scan Script</span>
+                  <FileUp size={14} aria-hidden="true" />
+                  <span>Import PDF</span>
                 </button>
 
                 <ExportMenu

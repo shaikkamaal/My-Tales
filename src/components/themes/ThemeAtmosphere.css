@@ -217,7 +217,7 @@
 }
 
 .theme-atmo--workspace .atmo-mark--bl-floral {
-  left: calc(var(--rail-width) + 12px);
+  left: calc(var(--rail-collapsed-width) + 12px);
   bottom: 12px;
   width: 220px;
   opacity: 0.15;
@@ -225,13 +225,13 @@
 
 .theme-atmo--workspace .atmo-mark--tl-butterfly {
   top: calc(var(--topbar-height) + 22px);
-  left: calc(var(--rail-width) + 22px);
+  left: calc(var(--rail-collapsed-width) + 22px);
   width: 86px;
   opacity: 0.18;
 }
 
 .theme-atmo--workspace .atmo-filmstrip--left {
-  left: calc(var(--rail-width) + 6px);
+  left: calc(var(--rail-collapsed-width) + 6px);
   opacity: 0.16;
 }
 

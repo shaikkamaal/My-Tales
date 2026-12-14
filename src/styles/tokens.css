@@ -67,6 +67,7 @@
 
   /* Layout Metrics */
   --rail-width: 268px;
+  --rail-collapsed-width: 72px;
   --topbar-height: 64px;
   --content-max: 1180px;
 

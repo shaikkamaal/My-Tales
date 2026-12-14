@@ -15,6 +15,7 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [railHovered, setRailHovered] = useState(false);
   const location = useLocation();
   const { preferences } = useSettings();
   const activeThemeName = THEME_MAP[preferences.globalTheme].name;
@@ -62,10 +63,14 @@ export function AppShell({ children }: AppShellProps) {
         />
       )}
 
-      {/* Sanctuary Navigation Rail */}
+      {/* Sanctuary Navigation Rail (Hover-Expandable on Desktop, Drawer on Mobile) */}
       <aside
-        className={`sanctuary-rail ${mobileMenuOpen ? 'sanctuary-rail--open' : ''}`}
+        className={`sanctuary-rail ${railHovered ? 'sanctuary-rail--expanded' : ''} ${
+          mobileMenuOpen ? 'sanctuary-rail--open' : ''
+        }`}
         aria-label="Primary navigation"
+        onMouseEnter={() => setRailHovered(true)}
+        onMouseLeave={() => setRailHovered(false)}
       >
         <div className="sanctuary-rail__header">
           <NavLink to="/" className="brand-lockup" aria-label="My Tales Home">
@@ -96,6 +101,7 @@ export function AppShell({ children }: AppShellProps) {
                 <NavLink
                   to={space.path}
                   end={space.path === '/'}
+                  title={space.title}
                   className={({ isActive }) =>
                     `sanctuary-nav__item ${isActive ? 'sanctuary-nav__item--active' : ''}`
                   }
@@ -113,6 +119,7 @@ export function AppShell({ children }: AppShellProps) {
         <div className="sanctuary-rail__footer">
           <NavLink
             to={SETTINGS_SPACE.path}
+            title={SETTINGS_SPACE.title}
             className={({ isActive }) =>
               `sanctuary-nav__item ${isActive ? 'sanctuary-nav__item--active' : ''}`
             }

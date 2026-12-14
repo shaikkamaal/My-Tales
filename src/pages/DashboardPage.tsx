@@ -1,5 +1,4 @@
 import { Flame } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { WelcomeHero } from '../components/dashboard/WelcomeHero';
 import { InspirationCard } from '../components/dashboard/InspirationCard';
 import { CreativeSpacesGrid } from '../components/dashboard/CreativeSpacesGrid';
@@ -25,13 +24,7 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <nav className="sanctuary-footer__links" aria-label="Quick sanctuary links">
-          <Link to="/library">Creative Library</Link>
-          <Link to="/studio">Writing Studio</Link>
-          <Link to="/screenplay">Screenplay Studio</Link>
-          <Link to="/themes">Themes</Link>
-          <Link to="/settings">Settings</Link>
-        </nav>
+        <p className="sanctuary-footer__privacy">Offline-first · Private local archive</p>
       </footer>
     </div>
   );

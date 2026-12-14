@@ -24,9 +24,7 @@ export interface SpaceDefinition {
 }
 
 /**
- * Single source of truth for My Tales navigation, routes, and roadmap spaces.
- * Future versions (v1.1–v1.8) activate each space by updating its status and
- * mounting its dedicated workspace component in App.tsx.
+ * Single source of truth for My Tales navigation, routes, and creative spaces.
  */
 export const APP_SPACES: SpaceDefinition[] = [
   {
@@ -36,14 +34,14 @@ export const APP_SPACES: SpaceDefinition[] = [
     path: '/',
     icon: 'sanctuary',
     status: 'active',
-    versionLabel: 'Version 1.0',
+    versionLabel: 'Sanctuary',
     tagline: 'Your creative home and daily spark',
     description:
       'A calm, atmospheric threshold into your personal writing universe — built to welcome every fleeting thought and grand narrative.',
     highlights: [
       'Daily original literary reflections and story prompts',
       'Direct doorway to every space in your creative universe',
-      'Recent works shelf ready for your library in Version 1.1',
+      'Quick resume shelf for your most recent stories and screenplays',
     ],
     accentHue: 'gold',
   },
@@ -113,9 +111,9 @@ export const APP_SPACES: SpaceDefinition[] = [
     description:
       'Dress each story in the atmosphere it deserves — without ever altering a single word of your manuscript.',
     highlights: [
-      'Five initial themes: Medieval Chronicles, Love & Memories, Dark Fantasy, Vintage Cinema, Classic Writer',
+      'Five bespoke themes: Medieval Chronicles, Love & Memories, Dark Fantasy, Vintage Cinema, Classic Writer',
       'Per-story theme assignment with theme-specific opening transitions',
-      'Instant switching built directly on Version 1.0 design tokens',
+      'Instant switching that never alters your manuscript text',
     ],
     accentHue: 'amethyst',
   },

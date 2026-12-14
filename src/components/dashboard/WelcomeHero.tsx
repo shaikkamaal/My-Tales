@@ -1,4 +1,4 @@
-import { Flame, Plus, Sparkles } from 'lucide-react';
+import { Flame, Sparkles } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 import { useLibrary } from '../../context/LibraryContext';
 import { useScreenplays } from '../../context/ScreenplayContext';
@@ -13,7 +13,7 @@ function getLiteraryGreeting(): string {
 
 export function WelcomeHero() {
   const { triggerIntroReplay } = useSettings();
-  const { entries, openQuickCapture } = useLibrary();
+  const { entries } = useLibrary();
   const { screenplays } = useScreenplays();
   const greeting = getLiteraryGreeting();
 
@@ -44,25 +44,14 @@ export function WelcomeHero() {
           </span>
         </div>
 
-        <div className="welcome-hero__actions">
-          <button
-            type="button"
-            className="welcome-hero__capture"
-            onClick={() => openQuickCapture('idea')}
-          >
-            <Plus size={15} aria-hidden="true" />
-            <span>Quick Capture</span>
-          </button>
-
-          <button
-            type="button"
-            className="welcome-hero__replay"
-            onClick={triggerIntroReplay}
-          >
-            <Flame size={15} aria-hidden="true" />
-            <span>Replay Brand Reveal</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          className="welcome-hero__replay"
+          onClick={triggerIntroReplay}
+        >
+          <Flame size={15} aria-hidden="true" />
+          <span>Replay Brand Reveal</span>
+        </button>
       </div>
     </section>
   );

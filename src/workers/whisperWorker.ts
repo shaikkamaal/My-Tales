@@ -137,9 +137,19 @@ async function ensureModelLoaded(
         self.postMessage(msg);
       };
 
+      // Keep audio encoder at higher precision (fp32 on WASM, fp16 on WebGPU) for
+      // stronger multilingual phoneme recognition while keeping decoder quantized (q4/q8).
+      const isMultilingual = !modelId.endsWith('.en');
+      const dtypeConfig = isMultilingual
+        ? {
+            encoder_model: device === 'webgpu' ? ('fp16' as const) : ('fp32' as const),
+            decoder_model_merged: 'q4' as const,
+          }
+        : ('q8' as const);
+
       const pipe = (await pipeline('automatic-speech-recognition', modelId, {
         device,
-        dtype: 'q8',
+        dtype: dtypeConfig,
         progress_callback,
       })) as unknown as AutomaticSpeechRecognitionPipeline;
 
@@ -223,6 +233,7 @@ self.addEventListener('message', async (event: MessageEvent<WhisperWorkerRequest
       };
 
       if (!isEnglishOnly) {
+        // Explicitly transcribe in native language/script rather than translating to English
         options.task = 'transcribe';
         if (req.language && req.language !== 'auto') {
           options.language = req.language;

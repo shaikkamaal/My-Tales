@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  DEFAULT_MULTILINGUAL_MODEL,
   DEFAULT_WHISPER_MODEL,
   getWhisperModelMeta,
   WHISPER_LANGUAGES,
@@ -52,6 +53,7 @@ export function WhisperDictationPanel({
 
   const [modelId, setModelId] = useState<WhisperModelId>(DEFAULT_WHISPER_MODEL);
   const [language, setLanguage] = useState<string>('english');
+  const [autoSwitchNotice, setAutoSwitchNotice] = useState<string | null>(null);
 
   const [recordingState, setRecordingState] = useState<RecordingState>('idle');
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -79,11 +81,26 @@ export function WhisperDictationPanel({
 
   const selectedModel = useMemo(() => getWhisperModelMeta(modelId), [modelId]);
 
-  useEffect(() => {
-    if (selectedModel.englishOnly && language !== 'english') {
+  const handleModelChange = (nextModel: WhisperModelId) => {
+    setModelId(nextModel);
+    setAutoSwitchNotice(null);
+    const meta = getWhisperModelMeta(nextModel);
+    if (meta.englishOnly && language !== 'english') {
       setLanguage('english');
+      setAutoSwitchNotice('Switched language to English because Whisper Tiny (English) is English-only.');
     }
-  }, [selectedModel.englishOnly, language]);
+  };
+
+  const handleLanguageChange = (nextLang: string) => {
+    setLanguage(nextLang);
+    setAutoSwitchNotice(null);
+    if (nextLang !== 'english' && selectedModel.englishOnly) {
+      setModelId(DEFAULT_MULTILINGUAL_MODEL);
+      setAutoSwitchNotice(
+        'Switched to Whisper Base (Multilingual) for accurate native-script transcription. You can also choose Whisper Small for highest multilingual accuracy.'
+      );
+    }
+  };
 
   // Clean up object URLs on replacement/unmount
   useEffect(() => {
@@ -390,7 +407,7 @@ export function WhisperDictationPanel({
             className="whisper-field__select"
             value={modelId}
             disabled={processing}
-            onChange={(e) => setModelId(e.target.value as WhisperModelId)}
+            onChange={(e) => handleModelChange(e.target.value as WhisperModelId)}
           >
             {WHISPER_MODELS.map((m) => (
               <option key={m.id} value={m.id}>
@@ -408,8 +425,8 @@ export function WhisperDictationPanel({
             id="whisper-lang-select"
             className="whisper-field__select"
             value={language}
-            disabled={processing || selectedModel.englishOnly}
-            onChange={(e) => setLanguage(e.target.value)}
+            disabled={processing}
+            onChange={(e) => handleLanguageChange(e.target.value)}
           >
             {WHISPER_LANGUAGES.map((lang) => (
               <option key={lang.code} value={lang.code}>
@@ -419,6 +436,13 @@ export function WhisperDictationPanel({
           </select>
         </div>
       </div>
+
+      {autoSwitchNotice && (
+        <p className="whisper-panel__hint" role="status">
+          <ShieldCheck size={13} aria-hidden="true" />
+          <span>{autoSwitchNotice}</span>
+        </p>
+      )}
 
       <p className="whisper-panel__hint">
         <ShieldCheck size={13} aria-hidden="true" />

@@ -415,13 +415,33 @@ export const LEARN_TRACKS: LearnTrack[] = [
         title: 'Writing Studio',
         subtitle: 'Distraction-free rich-text manuscript room',
         summary:
-          'Built for stories, chapters, essays, quotes, and journal entries. Enjoy clean formatting controls, continuous local autosave, Focus Mode, per-story themes, and PDF/Word export.',
+          'Built for stories, chapters, essays, quotes, storylines, ideas, and journal entries. Enjoy clean formatting controls, on-device voice dictation, continuous local autosave, Focus Mode, per-story themes, and PDF/Word export.',
         keyPoints: [
           'Every edit saves locally to IndexedDB within a fraction of a second.',
           'Assign any story its own theme without changing a single word of your text.',
           'Export as Professional PDF, Designed Themed PDF, or Word (.docx).',
         ],
         actionLink: { label: 'Open Writing Studio', to: '/studio' },
+      },
+      {
+        id: 'wt-voice-dictation',
+        title: 'Voice Dictation (On-Device Whisper)',
+        subtitle: 'Speak your thoughts and turn them into editable text offline',
+        summary:
+          'Inside Writing Studio, click Voice (or press Alt+Shift+V) to record your ideas, quotes, journal entries, storylines, or story paragraphs. Audio is transcribed privately on your device using Whisper — never uploaded to any cloud server.',
+        keyPoints: [
+          'Works completely offline after downloading a Whisper model once in Settings.',
+          'Choose Raw Transcription to preserve exact spoken words and literary repetitions, or Cleaned Transcription for gentle punctuation and spacing.',
+          'Review and edit the text freely, choose At Cursor or At End, and insert directly into your document without disturbing its theme.',
+        ],
+        steps: [
+          'Open Settings → Offline Whisper Models and download a model once while online (e.g., Whisper Tiny for English or Whisper Base for multilingual writing).',
+          'Open any Story, Quote, Storyline, Idea, or Journal in Writing Studio and click Voice (or press Alt+Shift+V).',
+          'Click Start Recording (or Upload Audio), speak naturally, and click Stop.',
+          'Click Transcribe Locally with Whisper, switch between Raw and Cleaned tabs, and edit freely.',
+          'Choose At Cursor or At End, then click Insert into Document — My Tales autosaves locally right away.',
+        ],
+        actionLink: { label: 'Manage Offline Whisper Models', to: '/settings' },
       },
       {
         id: 'wt-screenplay-studio',

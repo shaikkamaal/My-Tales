@@ -9,10 +9,12 @@ import {
   History,
   KeyRound,
   Keyboard,
+  Moon,
   RotateCcw,
   ShieldCheck,
   Smartphone,
   SlidersHorizontal,
+  Sun,
   Trash2,
   Upload,
   Wifi,
@@ -45,6 +47,7 @@ import {
   testGeminiApiKey,
   type DiscoveredGeminiModel,
 } from '../utils/pageScanner';
+import { WhisperModelManager } from '../components/settings/WhisperModelManager';
 import './SettingsPage.css';
 
 function formatTimestamp(iso: string | null): string {
@@ -64,6 +67,7 @@ export function SettingsPage() {
   const {
     preferences,
     prefersReducedMotion,
+    setAppearance,
     setShowOpeningReveal,
     setShowThemeTransitions,
     setCleanWritingMode,
@@ -270,6 +274,52 @@ export function SettingsPage() {
           archive.
         </p>
       </header>
+
+      {/* 0. Application Appearance (Independent of Individual Document Themes) */}
+      <section className="settings-card" aria-labelledby="appearance-heading">
+        <div className="settings-card__header">
+          <span className="settings-card__icon" aria-hidden="true">
+            {preferences.appearance === 'light' ? <Sun size={18} /> : <Moon size={18} />}
+          </span>
+          <div>
+            <h2 id="appearance-heading" className="settings-card__title">
+              Application Appearance
+            </h2>
+            <p className="settings-card__desc">
+              Choose a clean, neutral Light Mode or Dark Mode for the My Tales workspace. Changing
+              application appearance never overwrites individual story themes.
+            </p>
+          </div>
+        </div>
+
+        <div className="appearance-toggle-group" role="group" aria-label="Application appearance">
+          <button
+            type="button"
+            className={`appearance-option ${
+              preferences.appearance === 'light' ? 'appearance-option--active' : ''
+            }`}
+            aria-pressed={preferences.appearance === 'light'}
+            onClick={() => setAppearance('light')}
+          >
+            <Sun size={15} aria-hidden="true" />
+            <span>Light Mode (Neutral Default)</span>
+          </button>
+          <button
+            type="button"
+            className={`appearance-option ${
+              preferences.appearance === 'dark' ? 'appearance-option--active' : ''
+            }`}
+            aria-pressed={preferences.appearance === 'dark'}
+            onClick={() => setAppearance('dark')}
+          >
+            <Moon size={15} aria-hidden="true" />
+            <span>Dark Mode</span>
+          </button>
+        </div>
+      </section>
+
+      {/* 0.5. Offline Whisper Models & Voice Engine (Version 3.3) */}
+      <WhisperModelManager isOnline={isOnline} />
 
       {/* 1. Opening Brand Reveal */}
       <section className="settings-card" aria-labelledby="opening-exp-heading">
@@ -801,7 +851,8 @@ export function SettingsPage() {
             <dt>Writing Studio</dt>
             <dd>
               <code>Ctrl+B</code> Bold · <code>Ctrl+I</code> Italic · <code>Ctrl+U</code> Underline
-              · <code>Ctrl+Z</code> / <code>Ctrl+Y</code> Undo &amp; Redo
+              · <code>Alt+Shift+V</code> Voice Dictation · <code>Ctrl+Z</code> /{' '}
+              <code>Ctrl+Y</code> Undo &amp; Redo
             </dd>
           </div>
           <div className="settings-dl__item">
@@ -839,7 +890,7 @@ export function SettingsPage() {
         <dl className="settings-dl">
           <div className="settings-dl__item">
             <dt>Application Version</dt>
-            <dd>2.0.0</dd>
+            <dd>3.4.0 (Whisper V3)</dd>
           </div>
           <div className="settings-dl__item">
             <dt>Creative Works Storage</dt>

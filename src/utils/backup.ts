@@ -26,6 +26,7 @@ const LAST_BACKUP_STORAGE_KEY = 'my-tales:last-backup-at';
 const RECOVERY_SNAPSHOT_KEY = 'my-tales:recovery-snapshot';
 
 export interface BackupPreferencesSnapshot {
+  appearance?: 'light' | 'dark';
   showOpeningReveal?: boolean;
   showThemeTransitions?: boolean;
   cleanWritingMode?: boolean;
@@ -104,7 +105,7 @@ export async function buildBackupSnapshot(): Promise<MyTalesBackupPayload> {
   return {
     app: 'My Tales',
     schemaVersion: 1,
-    appVersion: '2.0.0',
+    appVersion: '3.4.0',
     exportedAt: new Date().toISOString(),
     preferences,
     data: {

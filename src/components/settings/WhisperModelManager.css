@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Offline Whisper Model Manager (Version 3.3)
+   ========================================================================== */
+
+.wm-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.wm-refresh-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+
+.wm-offline-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-gold-border);
+  background: var(--accent-gold-soft);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.wm-offline-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent-gold);
+}
+
+.wm-model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wm-model-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+}
+
+.wm-model-card--default {
+  border-color: var(--accent-gold-border);
+}
+
+.wm-model-card__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.wm-model-card__name {
+  font-size: 1.12rem;
+  line-height: 1.2;
+}
+
+.wm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.69rem;
+  color: var(--text-muted);
+}
+
+.wm-badge--gold {
+  border-color: var(--accent-gold-border);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.wm-badge--ok {
+  border-color: rgba(46, 158, 99, 0.4);
+  background: rgba(46, 158, 99, 0.12);
+  color: #2e9e63;
+  font-weight: 500;
+}
+
+.wm-badge--warn {
+  border-color: rgba(226, 109, 45, 0.45);
+  background: rgba(226, 109, 45, 0.14);
+  color: var(--accent-ember);
+  font-weight: 500;
+}
+
+.wm-model-card__desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.wm-model-card__meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.wm-model-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.73rem;
+  color: var(--accent-ember);
+  line-height: 1.45;
+}
+
+.wm-model-warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.wm-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-gold-border);
+  background: var(--accent-gold-soft);
+  font-size: 0.72rem;
+  color: var(--text-primary);
+}
+
+.wm-progress__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wm-progress__track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.22);
+  overflow: hidden;
+}
+
+.wm-progress__fill {
+  height: 100%;
+  background: var(--accent-gold);
+  transition: width 180ms ease;
+}
+
+.wm-model-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}

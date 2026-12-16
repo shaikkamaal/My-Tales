@@ -9,10 +9,14 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-appearance='dark'] {
+  color-scheme: dark;
 }
 
 body {
@@ -66,6 +70,20 @@ body {
   background-image:
     radial-gradient(ellipse 60% 42% at 50% 0%, rgba(208, 202, 191, 0.06), transparent 62%),
     linear-gradient(180deg, #15161a 0%, #111215 100%);
+}
+
+/* Clean, Neutral Light Mode Canvas (V3.1 Default — never forces a story template) */
+[data-appearance='light'] body {
+  background-color: #f7f5f0;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% 0%, rgba(214, 169, 85, 0.1), transparent 60%),
+    radial-gradient(ellipse 58% 46% at 88% 100%, rgba(180, 140, 88, 0.08), transparent 60%),
+    linear-gradient(180deg, #faf8f4 0%, #f5f2eb 52%, #f1ede4 100%);
+}
+
+[data-appearance='light'] body::before {
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.55) 0.5px, transparent 0.5px);
 }
 
 /* Subtle paper/film grain overlay for literary tactility */
@@ -229,4 +247,119 @@ button {
   -webkit-backdrop-filter: var(--glass-blur);
   border-color: var(--glass-border);
   box-shadow: var(--shadow-card);
+}
+
+
+/* ==========================================================================
+   Light Mode Surface & Contrast Harmonization (V3.1)
+   Ensures inner panels, inputs, and secondary cards stay bright and legible
+   in Light Mode while preserving dark-mode styling completely.
+   ========================================================================== */
+[data-appearance='light'] .welcome-hero__brand {
+  background: linear-gradient(180deg, #5c3d10 0%, #9a6b24 62%, #b84b18 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-appearance='light'] .recent-work-item,
+[data-appearance='light'] .inspiration-card__tabs,
+[data-appearance='light'] .library-tab,
+[data-appearance='light'] .library-search,
+[data-appearance='light'] .library-sort,
+[data-appearance='light'] .library-empty,
+[data-appearance='light'] .conn-tab,
+[data-appearance='light'] .conn-search,
+[data-appearance='light'] .conn-input,
+[data-appearance='light'] .conn-select,
+[data-appearance='light'] .conn-textarea,
+[data-appearance='light'] .conn-empty,
+[data-appearance='light'] .learn-tab,
+[data-appearance='light'] .learn-search__input,
+[data-appearance='light'] .learn-prose-example,
+[data-appearance='light'] .learn-comparison__box,
+[data-appearance='light'] .learn-steps,
+[data-appearance='light'] .learn-script-specimen,
+[data-appearance='light'] .scanner-dropzone,
+[data-appearance='light'] .import-file-pill,
+[data-appearance='light'] .scanner-blocks-editor,
+[data-appearance='light'] .studio-header,
+[data-appearance='light'] .studio-toolbar,
+[data-appearance='light'] .sp-header,
+[data-appearance='light'] .sp-toolbar-wrap,
+[data-appearance='light'] .sp-sidebar__tabs,
+[data-appearance='light'] .field-input,
+[data-appearance='light'] .field-textarea,
+[data-appearance='light'] .scanner-api-input,
+[data-appearance='light'] .scanner-api-select {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(28, 25, 23, 0.12);
+  color: var(--text-primary);
+}
+
+[data-appearance='light'] .library-tab__count,
+[data-appearance='light'] .conn-tab__count {
+  background: rgba(28, 25, 23, 0.08);
+  color: var(--text-secondary);
+}
+
+[data-appearance='light'] .library-sort__select option,
+[data-appearance='light'] .conn-select option,
+[data-appearance='light'] .scanner-api-select option {
+  background: #ffffff;
+  color: #1c1917;
+}
+
+[data-appearance='light'] .library-tab--active,
+[data-appearance='light'] .conn-tab--active {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+[data-appearance='light'] .brand-lockup__sigil {
+  background: radial-gradient(circle at 30% 25%, rgba(226, 109, 45, 0.18), rgba(255, 252, 245, 0.96));
+}
+
+[data-appearance='light'] .studio-paper[data-story-theme='neutral'] {
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 23, 0.11);
+  border-radius: var(--radius-md);
+  margin: 22px auto;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+  color: #1c1917;
+}
+
+[data-appearance='light'] .studio-statusbar,
+[data-appearance='light'] .studio-sidebar__search-input,
+[data-appearance='light'] .studio-info-input {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(28, 25, 23, 0.12);
+  color: var(--text-primary);
+}
+
+[data-appearance='light'] .studio-doc-item {
+  background: rgba(28, 25, 23, 0.025);
+}
+
+[data-appearance='light'] .studio-doc-item:hover {
+  background: rgba(28, 25, 23, 0.055);
+}
+
+[data-appearance='light'] .studio-info-danger__confirm {
+  color: #b9382a;
+}
+
+/* Ensure Light Mode search boxes win cleanly over lazy-loaded page stylesheets */
+:root[data-appearance='light'] .library-search,
+:root[data-appearance='light'] .conn-search {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(28, 25, 23, 0.14);
+  color: var(--text-primary);
+}
+
+:root[data-appearance='light'] .library-search input,
+:root[data-appearance='light'] .conn-search input {
+  background: transparent;
+  color: var(--text-primary);
 }

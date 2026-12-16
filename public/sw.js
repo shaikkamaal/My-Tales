@@ -1,5 +1,8 @@
-const CACHE_PREFIX = 'my-tales-v2-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}2.0`;
+// Isolated V3 app-shell cache prefix. Activate cleanup ONLY deletes older
+// `my-tales-v3-cache-*` keys so downloaded Whisper models (`transformers-cache`)
+// and production v1/v2 caches are never deleted during ordinary app updates.
+const CACHE_PREFIX = 'my-tales-v3-cache-';
+const CACHE_NAME = `${CACHE_PREFIX}3.4`;
 const PRECACHE_ASSETS = [
   './',
   './index.html',

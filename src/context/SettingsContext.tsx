@@ -11,22 +11,27 @@ import { THEME_MAP, type StoryThemeId } from '../config/themes';
 
 const PREFERENCES_STORAGE_KEY = 'my-tales:preferences:v1';
 
+export type AppAppearance = 'light' | 'dark';
+
 export interface AppPreferences {
+  /** Independent application appearance (defaults to clean, neutral light mode). */
+  appearance: AppAppearance;
   /** Controls whether the Fire-Dragon "MY TALES" brand reveal plays on initial launch. */
   showOpeningReveal: boolean;
   /** Controls whether theme-specific transitions play when applying/entering a themed story. */
   showThemeTransitions: boolean;
   /** Reduces/hides decorative theme watermarks for distraction-free drafting. */
   cleanWritingMode: boolean;
-  /** Workspace-wide theme (defaults to dark-cinematic). */
+  /** Optional creative watermark & accent atmosphere (independent of per-document themes). */
   globalTheme: StoryThemeId;
 }
 
 const DEFAULT_PREFERENCES: AppPreferences = {
+  appearance: 'light',
   showOpeningReveal: true,
   showThemeTransitions: true,
   cleanWritingMode: false,
-  globalTheme: 'dark-cinematic',
+  globalTheme: 'classic-writer',
 };
 
 function readStoredPreferences(): AppPreferences {
@@ -34,11 +39,16 @@ function readStoredPreferences(): AppPreferences {
     const raw = window.localStorage.getItem(PREFERENCES_STORAGE_KEY);
     if (!raw) return DEFAULT_PREFERENCES;
     const parsed = JSON.parse(raw) as Partial<AppPreferences>;
+    const validAppearance: AppAppearance =
+      parsed.appearance === 'dark' || parsed.appearance === 'light'
+        ? parsed.appearance
+        : DEFAULT_PREFERENCES.appearance;
     const validTheme: StoryThemeId =
       parsed.globalTheme && parsed.globalTheme in THEME_MAP
         ? parsed.globalTheme
         : DEFAULT_PREFERENCES.globalTheme;
     return {
+      appearance: validAppearance,
       showOpeningReveal:
         typeof parsed.showOpeningReveal === 'boolean'
           ? parsed.showOpeningReveal
@@ -66,6 +76,8 @@ export interface ThemeTransitionRequest {
 interface SettingsContextValue {
   preferences: AppPreferences;
   prefersReducedMotion: boolean;
+  setAppearance: (appearance: AppAppearance) => void;
+  toggleAppearance: () => void;
   setShowOpeningReveal: (enabled: boolean) => void;
   setShowThemeTransitions: (enabled: boolean) => void;
   setCleanWritingMode: (enabled: boolean) => void;
@@ -99,10 +111,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
-  // Apply global theme to <html data-theme="...">
+  // Apply independent application appearance & workspace theme to <html>
   useEffect(() => {
+    document.documentElement.setAttribute('data-appearance', preferences.appearance);
     document.documentElement.setAttribute('data-theme', preferences.globalTheme);
-  }, [preferences.globalTheme]);
+    document.documentElement.style.colorScheme = preferences.appearance;
+  }, [preferences.appearance, preferences.globalTheme]);
 
   useEffect(() => {
     try {
@@ -111,6 +125,17 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       // Ignore storage quota or private-mode write errors for simple preferences.
     }
   }, [preferences]);
+
+  const setAppearance = useCallback((appearance: AppAppearance) => {
+    setPreferences((prev) => ({ ...prev, appearance }));
+  }, []);
+
+  const toggleAppearance = useCallback(() => {
+    setPreferences((prev) => ({
+      ...prev,
+      appearance: prev.appearance === 'light' ? 'dark' : 'light',
+    }));
+  }, []);
 
   const setShowOpeningReveal = useCallback((enabled: boolean) => {
     setPreferences((prev) => ({ ...prev, showOpeningReveal: enabled }));
@@ -152,6 +177,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     () => ({
       preferences,
       prefersReducedMotion,
+      setAppearance,
+      toggleAppearance,
       setShowOpeningReveal,
       setShowThemeTransitions,
       setCleanWritingMode,
@@ -165,6 +192,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     [
       preferences,
       prefersReducedMotion,
+      setAppearance,
+      toggleAppearance,
       setShowOpeningReveal,
       setShowThemeTransitions,
       setCleanWritingMode,

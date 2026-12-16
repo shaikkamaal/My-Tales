@@ -3,7 +3,7 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
-import { Check, CloudOff, Eye, EyeOff, Feather, Loader2, Palette, PanelLeft, Plus } from 'lucide-react';
+import { Check, CloudOff, Eye, EyeOff, Feather, Loader2, Mic, Palette, PanelLeft, Plus } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext';
 import { useSettings } from '../context/SettingsContext';
@@ -22,6 +22,11 @@ import {
 import { DocumentSidebar } from '../components/studio/DocumentSidebar';
 import { StudioToolbar } from '../components/studio/StudioToolbar';
 import { DocumentInfoPanel } from '../components/studio/DocumentInfoPanel';
+import {
+  WhisperDictationPanel,
+  type InsertionPlacement,
+  type TranscriptionMode,
+} from '../components/studio/WhisperDictationPanel';
 import './WritingStudio.css';
 
 type SaveStatus = 'saved' | 'dirty' | 'saving' | 'error';
@@ -51,6 +56,7 @@ export function WritingStudioPage() {
 
   const [focusMode, setFocusMode] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
+  const [dictationOpen, setDictationOpen] = useState(false);
   const [mobileDocsOpen, setMobileDocsOpen] = useState(false);
 
   const [titleDraft, setTitleDraft] = useState('');
@@ -282,6 +288,37 @@ export function WritingStudioPage() {
     triggerThemeTransition(nextTheme);
   };
 
+  // Keyboard shortcut: Alt+Shift+V toggles Voice Dictation inside Writing Studio
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey && event.shiftKey && event.key.toLowerCase() === 'v' && activeEntry) {
+        event.preventDefault();
+        setDictationOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeEntry]);
+
+  const handleInsertDictation = (
+    text: string,
+    _mode: TranscriptionMode,
+    placement: InsertionPlacement
+  ) => {
+    if (!editor || editor.isDestroyed || !activeEntry) return;
+    const htmlChunk = plainTextToHtml(text);
+    if (placement === 'cursor') {
+      editor.chain().focus().insertContent(htmlChunk).run();
+    } else {
+      editor.chain().focus('end').insertContent(htmlChunk).run();
+    }
+  };
+
+  const handleStartWithVoice = async () => {
+    await handleCreateDocument('story');
+    setDictationOpen(true);
+  };
+
   const handleDeleteActive = async () => {
     if (!activeEntry) return;
     if (autosaveTimerRef.current !== null) {
@@ -346,14 +383,24 @@ export function WritingStudioPage() {
               Start a new manuscript with rich formatting, continuous local autosave, and live word
               counts — stored privately in IndexedDB.
             </p>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => void handleCreateDocument('story')}
-            >
-              <Plus size={16} aria-hidden="true" />
-              <span>Start New Manuscript</span>
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'center' }}>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => void handleCreateDocument('story')}
+              >
+                <Plus size={16} aria-hidden="true" />
+                <span>Start New Manuscript</span>
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => void handleStartWithVoice()}
+              >
+                <Mic size={16} aria-hidden="true" />
+                <span>Start with Voice Dictation</span>
+              </button>
+            </div>
           </div>
         ) : (
           <>
@@ -378,6 +425,17 @@ export function WritingStudioPage() {
               </div>
 
               <div className="studio-header__right">
+                <button
+                  type="button"
+                  className={`studio-clean-btn ${dictationOpen ? 'studio-clean-btn--active' : ''}`}
+                  onClick={() => setDictationOpen((open) => !open)}
+                  aria-pressed={dictationOpen}
+                  title="On-device Whisper Voice Dictation (Alt+Shift+V)"
+                >
+                  <Mic size={13} aria-hidden="true" />
+                  <span>Voice</span>
+                </button>
+
                 <label className="studio-theme-picker" title="Story paper theme (never alters story text)">
                   <Palette size={13} aria-hidden="true" />
                   <select
@@ -487,10 +545,19 @@ export function WritingStudioPage() {
               onToggleInfo={() => setInfoOpen((open) => !open)}
             />
 
-            {/* Manuscript Page (supports individual story themes & reusable watermarks without altering content) */}
+            {/* On-Device Whisper Voice Dictation Panel (Version 3.4 Integration) */}
+            <WhisperDictationPanel
+              open={dictationOpen}
+              documentTitle={titleDraft || activeEntry.title}
+              documentCategoryLabel={activeCategoryMeta?.label}
+              onClose={() => setDictationOpen(false)}
+              onInsertText={handleInsertDictation}
+            />
+
+            {/* Manuscript Page (supports independent per-story themes & watermarks without altering content) */}
             <div
               className="studio-paper"
-              data-story-theme={activeEntry.themeId ?? preferences.globalTheme}
+              data-story-theme={activeEntry.themeId ?? 'neutral'}
             >
               <ThemeAtmosphere
                 themeId={activeEntry.themeId ?? preferences.globalTheme}

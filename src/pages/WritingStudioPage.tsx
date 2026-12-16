@@ -22,7 +22,11 @@ import {
 import { DocumentSidebar } from '../components/studio/DocumentSidebar';
 import { StudioToolbar } from '../components/studio/StudioToolbar';
 import { DocumentInfoPanel } from '../components/studio/DocumentInfoPanel';
-import { WhisperDictationPanel } from '../components/studio/WhisperDictationPanel';
+import {
+  WhisperDictationPanel,
+  type InsertionPlacement,
+  type TranscriptionMode,
+} from '../components/studio/WhisperDictationPanel';
 import './WritingStudio.css';
 
 type SaveStatus = 'saved' | 'dirty' | 'saving' | 'error';
@@ -284,10 +288,35 @@ export function WritingStudioPage() {
     triggerThemeTransition(nextTheme);
   };
 
-  const handleInsertDictation = (text: string) => {
+  // Keyboard shortcut: Alt+Shift+V toggles Voice Dictation inside Writing Studio
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey && event.shiftKey && event.key.toLowerCase() === 'v' && activeEntry) {
+        event.preventDefault();
+        setDictationOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeEntry]);
+
+  const handleInsertDictation = (
+    text: string,
+    _mode: TranscriptionMode,
+    placement: InsertionPlacement
+  ) => {
     if (!editor || editor.isDestroyed || !activeEntry) return;
     const htmlChunk = plainTextToHtml(text);
-    editor.chain().focus('end').insertContent(htmlChunk).run();
+    if (placement === 'cursor') {
+      editor.chain().focus().insertContent(htmlChunk).run();
+    } else {
+      editor.chain().focus('end').insertContent(htmlChunk).run();
+    }
+  };
+
+  const handleStartWithVoice = async () => {
+    await handleCreateDocument('story');
+    setDictationOpen(true);
   };
 
   const handleDeleteActive = async () => {
@@ -354,14 +383,24 @@ export function WritingStudioPage() {
               Start a new manuscript with rich formatting, continuous local autosave, and live word
               counts — stored privately in IndexedDB.
             </p>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => void handleCreateDocument('story')}
-            >
-              <Plus size={16} aria-hidden="true" />
-              <span>Start New Manuscript</span>
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'center' }}>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => void handleCreateDocument('story')}
+              >
+                <Plus size={16} aria-hidden="true" />
+                <span>Start New Manuscript</span>
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => void handleStartWithVoice()}
+              >
+                <Mic size={16} aria-hidden="true" />
+                <span>Start with Voice Dictation</span>
+              </button>
+            </div>
           </div>
         ) : (
           <>
@@ -391,7 +430,7 @@ export function WritingStudioPage() {
                   className={`studio-clean-btn ${dictationOpen ? 'studio-clean-btn--active' : ''}`}
                   onClick={() => setDictationOpen((open) => !open)}
                   aria-pressed={dictationOpen}
-                  title="On-device Whisper Voice Dictation"
+                  title="On-device Whisper Voice Dictation (Alt+Shift+V)"
                 >
                   <Mic size={13} aria-hidden="true" />
                   <span>Voice</span>
@@ -506,11 +545,13 @@ export function WritingStudioPage() {
               onToggleInfo={() => setInfoOpen((open) => !open)}
             />
 
-            {/* On-Device Whisper Voice Dictation Panel (Version 3.2) */}
+            {/* On-Device Whisper Voice Dictation Panel (Version 3.4 Integration) */}
             <WhisperDictationPanel
               open={dictationOpen}
+              documentTitle={titleDraft || activeEntry.title}
+              documentCategoryLabel={activeCategoryMeta?.label}
               onClose={() => setDictationOpen(false)}
-              onInsertText={(text) => handleInsertDictation(text)}
+              onInsertText={handleInsertDictation}
             />
 
             {/* Manuscript Page (supports independent per-story themes & watermarks without altering content) */}

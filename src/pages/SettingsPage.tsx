@@ -851,7 +851,8 @@ export function SettingsPage() {
             <dt>Writing Studio</dt>
             <dd>
               <code>Ctrl+B</code> Bold · <code>Ctrl+I</code> Italic · <code>Ctrl+U</code> Underline
-              · <code>Ctrl+Z</code> / <code>Ctrl+Y</code> Undo &amp; Redo
+              · <code>Alt+Shift+V</code> Voice Dictation · <code>Ctrl+Z</code> /{' '}
+              <code>Ctrl+Y</code> Undo &amp; Redo
             </dd>
           </div>
           <div className="settings-dl__item">
@@ -889,7 +890,7 @@ export function SettingsPage() {
         <dl className="settings-dl">
           <div className="settings-dl__item">
             <dt>Application Version</dt>
-            <dd>3.3.0 (V3 Development)</dd>
+            <dd>3.4.0 (V3 Development)</dd>
           </div>
           <div className="settings-dl__item">
             <dt>Creative Works Storage</dt>

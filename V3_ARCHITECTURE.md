@@ -14,33 +14,32 @@
 
 ---
 
-## 2. Planned V3 Stage Architecture
+## 2. Completed V3 Stage Architecture (V3.0 – V3.4)
 
-### Version 3.0 — Foundation & Project Analysis (Current Stage)
+### Version 3.0 — Foundation & Project Analysis (Completed)
 - Isolated `my-tales-v3` directory and `my-tales-v3-development` branch.
-- Isolated Service Worker cache namespace (`my-tales-v3-cache-3.0`) that only prunes `my-tales-v3-cache-*` keys — never deleting v1/v2 caches or future Whisper model caches.
+- Isolated Service Worker cache namespace (`my-tales-v3-cache-3.x`) that only prunes `my-tales-v3-cache-*` keys — never deleting v1/v2 caches or downloaded Whisper model caches (`transformers-cache`).
 - Verified clean `npm ci`, `npm run typecheck`, `npm run build`, and live localhost preview at `http://localhost:5173/`.
 
-### Version 3.1 — Visual Experience & Independent Appearance System
-- Introduce independent **Application Appearance** (`data-appearance="light" | "dark"`), defaulting to a clean, neutral **Light Mode** on launch without forcing a creative story template.
-- Keep **Individual Document Themes** (`data-story-theme="..."` on `.studio-paper`) completely independent of Application Appearance.
-- Adapt all existing creative SVG watermarks (`ThemeWatermarks.tsx`, `ThemeAtmosphere.css`) and frosted glass surfaces so they maintain crisp contrast and never obstruct text in both Light and Dark modes.
+### Version 3.1 — Visual Experience & Independent Appearance System (Completed)
+- Independent **Application Appearance** (`data-appearance="light" | "dark"`), defaulting to a clean, neutral **Light Mode** on launch without forcing a creative story template.
+- **Individual Document Themes** (`data-story-theme="..."` on `.studio-paper`) remain completely independent of Application Appearance.
+- Adapted all 12+ creative SVG watermarks (`ThemeWatermarks.tsx`, `ThemeAtmosphere.css`), frosted glass surfaces, Creative Library, and Connections boxes for crisp contrast in both Light and Dark modes.
 
-### Version 3.2 — On-Device Whisper Speech-to-Text Engine
-- Evaluate and integrate browser-compatible Whisper inference (`@huggingface/transformers` ONNX Runtime Web with WebGPU acceleration + WebAssembly fallback, requiring no COOP/COEP headers).
-- Run Whisper inside a dedicated Web Worker (`src/workers/whisperWorker.ts`) so Writing Studio never freezes.
-- Local audio recorder using `MediaRecorder` + Web Audio API 16 kHz mono resampling (`OfflineAudioContext`), supporting microphone permissions, Start / Pause / Resume / Stop, live duration timer, and preserving audio blobs on error so recordings are never silently lost.
-- Provide two separate transcription modes:
+### Version 3.2 — On-Device Whisper Speech-to-Text Engine (Completed)
+- Integrated `@huggingface/transformers` (ONNX Runtime Web) with WebGPU acceleration + automatic WebAssembly fallback, requiring zero COOP/COEP headers.
+- Dedicated Vite module Web Worker (`src/workers/whisperWorker.ts`) so Writing Studio stays smooth during transcription.
+- Local audio recorder (`MediaRecorder` + Web Audio API 16 kHz mono PCM resampling) with Start / Pause / Resume / Stop, Upload Audio, live duration timer, `<audio>` playback, and Save Audio backup so recordings are never silently discarded.
+- Dual-mode Unicode-aware transcription (`src/utils/transcriptionFormatter.ts`):
   - **Raw Transcription:** Faithful spoken words without rewriting or removing literary repetition.
-  - **Cleaned Transcription:** Light punctuation, spacing, and paragraph readability without altering the author's voice or meaning.
-- Tested language selector and clear, honest error handling.
+  - **Cleaned Transcription:** Script-aware punctuation (`।`, `۔`, `.`), Unicode capitalization, and spacing while keeping the author's wording and repetitions intact.
 
-### Version 3.3 — Offline Model Management & Optimization
-- Explicit, user-initiated model download (never auto-downloading large weights silently).
-- Model picker (quantized tiny/base models), real-time download & load progress, storage availability checks (`navigator.storage.estimate()`), cached reuse across reloads/offline mode, failure recovery, and model delete/replace controls.
-- Guaranteed cache separation so app updates never wipe downloaded Whisper models.
+### Version 3.3 — Offline Model Management & Optimization (Completed)
+- Added `src/utils/whisperModelCache.ts` and `src/components/settings/WhisperModelManager.tsx` in Settings (`#whisper-models`).
+- Explicit, user-initiated model download (never auto-downloading large weights silently), real-time progress bar, real `transformers-cache` inspection, `navigator.storage.estimate()` storage availability checks, device WebGPU/WASM/RAM diagnostics, cached reuse across reloads/offline mode, failure recovery, and per-model deletion.
 
-### Version 3.4 — Writing Studio Dictation Integration
-- Seamless inline voice dictation panel inside **Writing Studio** for Stories, Quotes, Storylines, Journals, and Ideas:
-  `Open Document → Record → Stop → Raw / Cleaned → Review & Edit → Insert into Document → Autosave`.
-- Preserves selected document theme and all existing TipTap rich-text editing and export capabilities.
+### Version 3.4 — Writing Studio Dictation Integration (Completed)
+- Deep inline voice dictation integration inside **Writing Studio** for Stories, Quotes, Storylines, Journals, and Ideas (`Alt+Shift+V` shortcut, document title & category badge, Start with Voice Dictation empty-state button, Re-clean from Raw, live word count, **At Cursor** vs **At End** insertion placement, and clear autosave feedback).
+- Preserves each document's selected theme (`data-story-theme`), TipTap rich-text formatting, and PDF/Word exports.
+- Added a beginner-friendly **Voice Dictation (On-Device Whisper)** walkthrough lesson in Learn My Tales.
+- Screenplay Studio remains untouched per explicit V3 scope exclusion.

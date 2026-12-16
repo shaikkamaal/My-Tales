@@ -11,6 +11,7 @@ import {
   Pause,
   Play,
   PlusCircle,
+  RefreshCw,
   ShieldCheck,
   Square,
   Trash2,
@@ -45,17 +46,22 @@ import {
 import './WhisperDictationPanel.css';
 
 export type TranscriptionMode = 'raw' | 'cleaned';
+export type InsertionPlacement = 'cursor' | 'end';
 
 interface WhisperDictationPanelProps {
   open: boolean;
+  documentTitle?: string;
+  documentCategoryLabel?: string;
   onClose: () => void;
-  onInsertText: (text: string, mode: TranscriptionMode) => void;
+  onInsertText: (text: string, mode: TranscriptionMode, placement: InsertionPlacement) => void;
 }
 
 type RecordingState = 'idle' | 'recording' | 'paused';
 
 export function WhisperDictationPanel({
   open,
+  documentTitle,
+  documentCategoryLabel,
   onClose,
   onInsertText,
 }: WhisperDictationPanelProps) {
@@ -84,9 +90,10 @@ export function WhisperDictationPanel({
   const [lastElapsedMs, setLastElapsedMs] = useState<number | null>(null);
 
   const [activeMode, setActiveMode] = useState<TranscriptionMode>('raw');
+  const [placement, setPlacement] = useState<InsertionPlacement>('cursor');
   const [rawDraft, setRawDraft] = useState('');
   const [cleanedDraft, setCleanedDraft] = useState('');
-  const [insertedNotice, setInsertedNotice] = useState(false);
+  const [insertedNotice, setInsertedNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -155,6 +162,12 @@ export function WhisperDictationPanel({
     };
   }, []);
 
+  const currentTranscript = activeMode === 'raw' ? rawDraft : cleanedDraft;
+  const draftWordCount = useMemo(() => {
+    const trimmed = currentTranscript.trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+  }, [currentTranscript]);
+
   if (!open) return null;
 
   const stopTimer = () => {
@@ -183,7 +196,7 @@ export function WhisperDictationPanel({
     setAudioBlob(blob);
     setAudioUrl(URL.createObjectURL(blob));
     setAudioLabel(label);
-    setInsertedNotice(false);
+    setInsertedNotice(null);
   };
 
   const handleStartRecording = async () => {
@@ -193,7 +206,7 @@ export function WhisperDictationPanel({
     }
 
     setError(null);
-    setInsertedNotice(false);
+    setInsertedNotice(null);
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -356,7 +369,7 @@ export function WhisperDictationPanel({
 
     setProcessing(true);
     setError(null);
-    setInsertedNotice(false);
+    setInsertedNotice(null);
     setProgressPercent(null);
     setProgressText('Decoding & resampling audio to 16 kHz locally…');
 
@@ -414,13 +427,20 @@ export function WhisperDictationPanel({
     }
   };
 
-  const currentTranscript = activeMode === 'raw' ? rawDraft : cleanedDraft;
+  const handleRecleanFromRaw = () => {
+    if (!rawDraft.trim()) return;
+    setCleanedDraft(formatCleanedTranscription(rawDraft, language));
+    setInsertedNotice(null);
+  };
 
   const handleInsert = () => {
     const text = currentTranscript.trim();
     if (!text) return;
-    onInsertText(text, activeMode);
-    setInsertedNotice(true);
+    onInsertText(text, activeMode, placement);
+    const targetName = documentTitle?.trim() || 'your document';
+    setInsertedNotice(
+      `Inserted ${placement === 'cursor' ? 'at cursor' : 'at end'} into “${targetName}” — autosaving locally`
+    );
   };
 
   return (
@@ -434,7 +454,15 @@ export function WhisperDictationPanel({
             <Mic size={16} />
           </span>
           <div>
-            <h2 className="whisper-panel__title">Voice Dictation (On-Device Whisper)</h2>
+            <div className="whisper-panel__title-row">
+              <h2 className="whisper-panel__title">Voice Dictation (On-Device Whisper)</h2>
+              {documentCategoryLabel && (
+                <span className="whisper-doc-badge" title="Target document in Writing Studio">
+                  {documentCategoryLabel}
+                  {documentTitle?.trim() ? ` · ${documentTitle.trim()}` : ''}
+                </span>
+              )}
+            </div>
             <p className="whisper-panel__sub">
               Speak naturally — audio is transcribed locally on your device and never uploaded.
             </p>
@@ -708,11 +736,29 @@ export function WhisperDictationPanel({
               </button>
             </div>
 
-            {activeBackend && lastElapsedMs !== null && (
-              <span className="whisper-engine-badge">
-                {activeBackend} · {(lastElapsedMs / 1000).toFixed(1)}s
-              </span>
-            )}
+            <div className="whisper-output__meta">
+              {draftWordCount > 0 && (
+                <span className="whisper-word-badge">
+                  {draftWordCount} {draftWordCount === 1 ? 'word' : 'words'}
+                </span>
+              )}
+              {activeMode === 'cleaned' && rawDraft.trim() && (
+                <button
+                  type="button"
+                  className="whisper-mini-btn"
+                  onClick={handleRecleanFromRaw}
+                  title="Re-generate cleaned punctuation and spacing from your edited Raw text"
+                >
+                  <RefreshCw size={12} aria-hidden="true" />
+                  <span>Re-clean from Raw</span>
+                </button>
+              )}
+              {activeBackend && lastElapsedMs !== null && (
+                <span className="whisper-engine-badge">
+                  {activeBackend} · {(lastElapsedMs / 1000).toFixed(1)}s
+                </span>
+              )}
+            </div>
           </div>
 
           <p className="whisper-output__note">
@@ -731,7 +777,7 @@ export function WhisperDictationPanel({
             }
             value={currentTranscript}
             onChange={(e) => {
-              setInsertedNotice(false);
+              setInsertedNotice(null);
               if (activeMode === 'raw') {
                 setRawDraft(e.target.value);
               } else {
@@ -744,7 +790,7 @@ export function WhisperDictationPanel({
             {insertedNotice ? (
               <span className="whisper-inserted-ok" role="status">
                 <Check size={14} aria-hidden="true" />
-                <span>Inserted into your document (autosaving locally)</span>
+                <span>{insertedNotice}</span>
               </span>
             ) : (
               <span className="whisper-output__tip">
@@ -752,15 +798,29 @@ export function WhisperDictationPanel({
               </span>
             )}
 
-            <button
-              type="button"
-              className="whisper-btn whisper-btn--primary"
-              disabled={!currentTranscript.trim()}
-              onClick={handleInsert}
-            >
-              <PlusCircle size={15} aria-hidden="true" />
-              <span>Insert into Document</span>
-            </button>
+            <div className="whisper-insert-controls">
+              <label className="whisper-placement-select" title="Choose where to insert dictated text">
+                <span className="sr-only">Insertion position</span>
+                <select
+                  aria-label="Insertion position"
+                  value={placement}
+                  onChange={(e) => setPlacement(e.target.value as InsertionPlacement)}
+                >
+                  <option value="cursor">At Cursor</option>
+                  <option value="end">At End</option>
+                </select>
+              </label>
+
+              <button
+                type="button"
+                className="whisper-btn whisper-btn--primary"
+                disabled={!currentTranscript.trim()}
+                onClick={handleInsert}
+              >
+                <PlusCircle size={15} aria-hidden="true" />
+                <span>Insert into Document</span>
+              </button>
+            </div>
           </div>
         </div>
       )}

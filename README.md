@@ -8,7 +8,7 @@ A personal, local-first creative writing sanctuary for stories, storylines, quot
 
 [![CI](https://github.com/shaikkamaal/My-Tales/actions/workflows/ci.yml/badge.svg)](https://github.com/shaikkamaal/My-Tales/actions/workflows/ci.yml)
 [![Deploy to GitHub Pages](https://github.com/shaikkamaal/My-Tales/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/shaikkamaal/My-Tales/actions/workflows/deploy-pages.yml)
-[![Version](https://img.shields.io/badge/version-2.0.0-d6a955?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.4.0-d6a955?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-996d38?style=flat-square)](LICENSE)
 
 [**Open Live App on GitHub Pages**](https://shaikkamaal.github.io/My-Tales/) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)

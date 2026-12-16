@@ -105,7 +105,7 @@ export async function buildBackupSnapshot(): Promise<MyTalesBackupPayload> {
   return {
     app: 'My Tales',
     schemaVersion: 1,
-    appVersion: '2.0.0',
+    appVersion: '3.4.0',
     exportedAt: new Date().toISOString(),
     preferences,
     data: {

@@ -329,3 +329,37 @@ button {
   box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
   color: #1c1917;
 }
+
+[data-appearance='light'] .studio-statusbar,
+[data-appearance='light'] .studio-sidebar__search-input,
+[data-appearance='light'] .studio-info-input {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(28, 25, 23, 0.12);
+  color: var(--text-primary);
+}
+
+[data-appearance='light'] .studio-doc-item {
+  background: rgba(28, 25, 23, 0.025);
+}
+
+[data-appearance='light'] .studio-doc-item:hover {
+  background: rgba(28, 25, 23, 0.055);
+}
+
+[data-appearance='light'] .studio-info-danger__confirm {
+  color: #b9382a;
+}
+
+/* Ensure Light Mode search boxes win cleanly over lazy-loaded page stylesheets */
+:root[data-appearance='light'] .library-search,
+:root[data-appearance='light'] .conn-search {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(28, 25, 23, 0.14);
+  color: var(--text-primary);
+}
+
+:root[data-appearance='light'] .library-search input,
+:root[data-appearance='light'] .conn-search input {
+  background: transparent;
+  color: var(--text-primary);
+}

@@ -4,6 +4,32 @@ All notable changes to **My Tales** are documented in this file following its it
 
 ---
 
+## [3.4.0] — 2026-12-16 (My Tales V3 — Whisper-Powered Offline Creative Writing Studio)
+
+### v3.4 — Writing Studio Integration & Final Polish
+- Deeply integrated **On-Device Whisper Voice Dictation** into **Writing Studio** for Stories, Quotes, Storylines, Ideas, and Personal Journals (`Alt+Shift+V` shortcut, active document title/category badge, `Start with Voice Dictation` empty-state trigger, `At Cursor` / `At End` insertion placement, live draft word count, `Re-clean from Raw`, and automatic local IndexedDB saving without altering per-document themes).
+- Added a beginner-friendly **Voice Dictation (On-Device Whisper)** walkthrough lesson in **Learn My Tales**.
+- Refined Light Mode contrast across Writing Studio controls, status bar, sidebar items, and delete confirmation prompts, and updated exported JSON backup metadata to `appVersion: "3.4.0"` while keeping `schemaVersion: 1` for 100% v1/v2 compatibility.
+- Preserved Screenplay Studio untouched per explicit V3 scope boundaries.
+
+### v3.3 — Offline Model Management & Optimization
+- Added **Offline Whisper Models & Voice Engine** manager in **Settings** (`#whisper-models`) with explicit user-initiated downloads, real-time progress tracking, real browser `transformers-cache` inspection, `navigator.storage.estimate()` storage checks, WebGPU/WebAssembly/RAM diagnostics, cached offline reuse across reloads, and per-model deletion.
+- Connected live cached-model status pills and offline uncached model guards directly inside Writing Studio's Voice Dictation panel.
+
+### v3.2 — On-Device Whisper Speech-to-Text Engine
+- Integrated `@huggingface/transformers` (ONNX Runtime Web) in a dedicated Vite module Web Worker (`src/workers/whisperWorker.ts`) with WebGPU acceleration and automatic WebAssembly fallback — requiring zero cloud APIs or COOP/COEP headers.
+- Built local `MediaRecorder` audio capture + Web Audio API 16 kHz mono PCM resampling (`Start`, `Pause`/`Resume`, `Stop`, live timer, `Upload Audio`, `<audio>` playback, and `Save Audio` backup so recordings are never silently lost).
+- Implemented Unicode-aware dual-mode transcription: **Raw Transcription** (verbatim spoken words and literary repetitions preserved) and **Cleaned Transcription** (script-aware punctuation `।`/`۔`/`.`, Unicode capitalization, and spacing without rewriting).
+
+### v3.1 — Independent Visual Appearance & Theme System
+- Introduced independent **Application Appearance** (`Light Mode` default + `Dark Mode` toggle in TopBar and Settings) completely decoupled from individual per-document themes (`data-story-theme`).
+- Adapted all 12+ bespoke SVG theme watermarks, frosted glass surfaces, Creative Library, and Creative Connections for crisp readability in both Light and Dark modes.
+
+### v3.0 — Isolated V3 Foundation
+- Established isolated `my-tales-v3` workspace (`my-tales-v3-development` branch), documented V3 architecture (`V3_ARCHITECTURE.md`), and isolated Service Worker cache namespace (`my-tales-v3-cache-*`) so downloaded Whisper models and v1/v2 caches are never cleared during updates.
+
+---
+
 ## [2.0.0] — 2026-12-14 (Milestones v2.1 – v2.5)
 
 ### v2.5 — Final Testing, Documentation & Release Readiness

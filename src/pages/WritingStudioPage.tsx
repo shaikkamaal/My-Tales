@@ -487,10 +487,10 @@ export function WritingStudioPage() {
               onToggleInfo={() => setInfoOpen((open) => !open)}
             />
 
-            {/* Manuscript Page (supports individual story themes & reusable watermarks without altering content) */}
+            {/* Manuscript Page (supports independent per-story themes & watermarks without altering content) */}
             <div
               className="studio-paper"
-              data-story-theme={activeEntry.themeId ?? preferences.globalTheme}
+              data-story-theme={activeEntry.themeId ?? 'neutral'}
             >
               <ThemeAtmosphere
                 themeId={activeEntry.themeId ?? preferences.globalTheme}

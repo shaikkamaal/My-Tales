@@ -26,6 +26,7 @@ const LAST_BACKUP_STORAGE_KEY = 'my-tales:last-backup-at';
 const RECOVERY_SNAPSHOT_KEY = 'my-tales:recovery-snapshot';
 
 export interface BackupPreferencesSnapshot {
+  appearance?: 'light' | 'dark';
   showOpeningReveal?: boolean;
   showThemeTransitions?: boolean;
   cleanWritingMode?: boolean;

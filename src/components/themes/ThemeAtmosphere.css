@@ -507,3 +507,41 @@
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Light Mode Watermark Adaptation (V3.1)
+   Maintains rich, engraved-print contrast on neutral light surfaces without
+   ever obstructing reading or writing.
+   ========================================================================== */
+[data-appearance='light'] .theme-atmo--workspace.theme-atmo--dark-cinematic {
+  color: #7a541c;
+}
+
+[data-appearance='light'] .theme-atmo--workspace.theme-atmo--medieval-chronicles {
+  color: #7c4f17;
+}
+
+[data-appearance='light'] .theme-atmo--workspace.theme-atmo--love-memories {
+  color: #a84a62;
+}
+
+[data-appearance='light'] .theme-atmo--workspace.theme-atmo--dark-fantasy {
+  color: #475569;
+}
+
+[data-appearance='light'] .theme-atmo--workspace.theme-atmo--vintage-cinema {
+  color: #8c5a1e;
+}
+
+[data-appearance='light'] .theme-atmo--workspace.theme-atmo--classic-writer {
+  color: #475569;
+}
+
+[data-appearance='light'] .theme-atmo--workspace .atmo-mark {
+  opacity: 0.14;
+}
+
+[data-appearance='light'] .theme-atmo--workspace .atmo-corner {
+  opacity: 0.22;
+}

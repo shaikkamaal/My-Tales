@@ -1,7 +1,8 @@
-import { FileUp, Flame, Menu, Plus, Smartphone, WifiOff } from 'lucide-react';
+import { FileUp, Flame, Menu, Moon, Plus, Smartphone, Sun, WifiOff } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLibrary } from '../../context/LibraryContext';
 import { useScanner } from '../../context/ScannerContext';
+import { useSettings } from '../../context/SettingsContext';
 import { useOfflineAndInstall } from '../../hooks/useOfflineAndInstall';
 
 interface TopBarProps {
@@ -12,7 +13,9 @@ interface TopBarProps {
 export function TopBar({ currentTitle, onOpenMenu }: TopBarProps) {
   const { openQuickCapture } = useLibrary();
   const { openScanner } = useScanner();
+  const { preferences, toggleAppearance } = useSettings();
   const { isOnline, canInstall, isInstalled, promptInstall } = useOfflineAndInstall();
+  const isLight = preferences.appearance === 'light';
 
   return (
     <header className="topbar">
@@ -59,6 +62,17 @@ export function TopBar({ currentTitle, onOpenMenu }: TopBarProps) {
             <span className="topbar__btn-label">Install App</span>
           </button>
         )}
+
+        <button
+          type="button"
+          className="topbar__appearance-btn"
+          onClick={toggleAppearance}
+          aria-label={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+          title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+        >
+          {isLight ? <Moon size={14} aria-hidden="true" /> : <Sun size={14} aria-hidden="true" />}
+          <span className="topbar__btn-label">{isLight ? 'Dark' : 'Light'}</span>
+        </button>
 
         <button
           type="button"

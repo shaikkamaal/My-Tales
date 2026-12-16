@@ -264,6 +264,16 @@ button {
 
 [data-appearance='light'] .recent-work-item,
 [data-appearance='light'] .inspiration-card__tabs,
+[data-appearance='light'] .library-tab,
+[data-appearance='light'] .library-search,
+[data-appearance='light'] .library-sort,
+[data-appearance='light'] .library-empty,
+[data-appearance='light'] .conn-tab,
+[data-appearance='light'] .conn-search,
+[data-appearance='light'] .conn-input,
+[data-appearance='light'] .conn-select,
+[data-appearance='light'] .conn-textarea,
+[data-appearance='light'] .conn-empty,
 [data-appearance='light'] .learn-tab,
 [data-appearance='light'] .learn-search__input,
 [data-appearance='light'] .learn-prose-example,
@@ -282,9 +292,29 @@ button {
 [data-appearance='light'] .field-textarea,
 [data-appearance='light'] .scanner-api-input,
 [data-appearance='light'] .scanner-api-select {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   border-color: rgba(28, 25, 23, 0.12);
   color: var(--text-primary);
+}
+
+[data-appearance='light'] .library-tab__count,
+[data-appearance='light'] .conn-tab__count {
+  background: rgba(28, 25, 23, 0.08);
+  color: var(--text-secondary);
+}
+
+[data-appearance='light'] .library-sort__select option,
+[data-appearance='light'] .conn-select option,
+[data-appearance='light'] .scanner-api-select option {
+  background: #ffffff;
+  color: #1c1917;
+}
+
+[data-appearance='light'] .library-tab--active,
+[data-appearance='light'] .conn-tab--active {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
 }
 
 [data-appearance='light'] .brand-lockup__sigil {

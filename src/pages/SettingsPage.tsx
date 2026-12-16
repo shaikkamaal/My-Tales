@@ -47,6 +47,7 @@ import {
   testGeminiApiKey,
   type DiscoveredGeminiModel,
 } from '../utils/pageScanner';
+import { WhisperModelManager } from '../components/settings/WhisperModelManager';
 import './SettingsPage.css';
 
 function formatTimestamp(iso: string | null): string {
@@ -316,6 +317,9 @@ export function SettingsPage() {
           </button>
         </div>
       </section>
+
+      {/* 0.5. Offline Whisper Models & Voice Engine (Version 3.3) */}
+      <WhisperModelManager isOnline={isOnline} />
 
       {/* 1. Opening Brand Reveal */}
       <section className="settings-card" aria-labelledby="opening-exp-heading">
@@ -885,7 +889,7 @@ export function SettingsPage() {
         <dl className="settings-dl">
           <div className="settings-dl__item">
             <dt>Application Version</dt>
-            <dd>3.2.0 (V3 Development)</dd>
+            <dd>3.3.0 (V3 Development)</dd>
           </div>
           <div className="settings-dl__item">
             <dt>Creative Works Storage</dt>

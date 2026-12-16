@@ -414,3 +414,42 @@
     padding: 14px;
   }
 }
+
+
+/* Live Offline Model Cache Status Strip (V3.3) */
+.whisper-cache-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.whisper-cache-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+.whisper-cache-pill--ready {
+  border-color: rgba(46, 158, 99, 0.4);
+  background: rgba(46, 158, 99, 0.12);
+  color: #2e9e63;
+  font-weight: 500;
+}
+
+.whisper-manage-link {
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--accent-gold);
+}
+
+.whisper-manage-link:hover {
+  text-decoration: underline;
+}

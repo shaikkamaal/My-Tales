@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
   AlertCircle,
   Check,
+  CheckCircle2,
   Download,
   FileAudio,
+  HardDrive,
   Loader2,
   Mic,
   Pause,
@@ -14,9 +16,9 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import {
   DEFAULT_MULTILINGUAL_MODEL,
-  DEFAULT_WHISPER_MODEL,
   getWhisperModelMeta,
   WHISPER_LANGUAGES,
   WHISPER_MODELS,
@@ -32,6 +34,14 @@ import {
   formatRawTranscription,
 } from '../../utils/transcriptionFormatter';
 import { transcribeAudioWithWhisper } from '../../utils/whisperClient';
+import {
+  formatModelBytes,
+  getPreferredWhisperModel,
+  inspectAllWhisperModelCaches,
+  recordWhisperModelDownloaded,
+  setPreferredWhisperModel,
+  type WhisperModelCacheStatus,
+} from '../../utils/whisperModelCache';
 import './WhisperDictationPanel.css';
 
 export type TranscriptionMode = 'raw' | 'cleaned';
@@ -51,9 +61,15 @@ export function WhisperDictationPanel({
 }: WhisperDictationPanelProps) {
   const support = useMemo(() => getAudioRecordingSupport(), []);
 
-  const [modelId, setModelId] = useState<WhisperModelId>(DEFAULT_WHISPER_MODEL);
+  const [modelId, setModelId] = useState<WhisperModelId>(getPreferredWhisperModel);
   const [language, setLanguage] = useState<string>('english');
   const [autoSwitchNotice, setAutoSwitchNotice] = useState<string | null>(null);
+  const [cacheMap, setCacheMap] = useState<Record<WhisperModelId, WhisperModelCacheStatus> | null>(
+    null
+  );
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
 
   const [recordingState, setRecordingState] = useState<RecordingState>('idle');
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -80,9 +96,28 @@ export function WhisperDictationPanel({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const selectedModel = useMemo(() => getWhisperModelMeta(modelId), [modelId]);
+  const selectedCache = cacheMap?.[modelId];
+
+  useEffect(() => {
+    if (!open) return;
+    setModelId(getPreferredWhisperModel());
+    void inspectAllWhisperModelCaches().then(setCacheMap);
+  }, [open]);
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
 
   const handleModelChange = (nextModel: WhisperModelId) => {
     setModelId(nextModel);
+    setPreferredWhisperModel(nextModel);
     setAutoSwitchNotice(null);
     const meta = getWhisperModelMeta(nextModel);
     if (meta.englishOnly && language !== 'english') {
@@ -96,6 +131,7 @@ export function WhisperDictationPanel({
     setAutoSwitchNotice(null);
     if (nextLang !== 'english' && selectedModel.englishOnly) {
       setModelId(DEFAULT_MULTILINGUAL_MODEL);
+      setPreferredWhisperModel(DEFAULT_MULTILINGUAL_MODEL);
       setAutoSwitchNotice(
         'Switched to Whisper Base (Multilingual) for accurate native-script transcription. You can also choose Whisper Small for highest multilingual accuracy.'
       );
@@ -306,6 +342,18 @@ export function WhisperDictationPanel({
       return;
     }
 
+    if (!isOnline && selectedCache && !selectedCache.isCached) {
+      const cachedAlt = cacheMap
+        ? WHISPER_MODELS.find((m) => cacheMap[m.id]?.isCached)
+        : undefined;
+      setError(
+        cachedAlt
+          ? `${selectedModel.name} is not downloaded yet and you are offline. Switch to your cached model (${cachedAlt.name}) or connect once to download.`
+          : `${selectedModel.name} is not cached yet and you are currently offline. Connect to the internet once to download it, then it will work offline.`
+      );
+      return;
+    }
+
     setProcessing(true);
     setError(null);
     setInsertedNotice(false);
@@ -315,7 +363,11 @@ export function WhisperDictationPanel({
     try {
       const { pcm } = await decodeAudioBlobToMono16k(audioBlob);
 
-      setProgressText(`Loading ${selectedModel.shortName} locally…`);
+      setProgressText(
+        selectedCache?.isCached
+          ? `Loading cached ${selectedModel.shortName} offline…`
+          : `Downloading & loading ${selectedModel.shortName} (~${selectedModel.approxDownloadMb} MB)…`
+      );
       const result = await transcribeAudioWithWhisper({
         modelId,
         audio: pcm,
@@ -331,6 +383,9 @@ export function WhisperDictationPanel({
           }
         },
       });
+
+      recordWhisperModelDownloaded(modelId, result.backend);
+      void inspectAllWhisperModelCaches().then(setCacheMap);
 
       setActiveBackend(result.backend === 'webgpu' ? 'WebGPU' : 'WebAssembly');
       setLastElapsedMs(result.elapsedMs);
@@ -443,6 +498,23 @@ export function WhisperDictationPanel({
           <span>{autoSwitchNotice}</span>
         </p>
       )}
+
+      <div className="whisper-cache-row">
+        {selectedCache?.isCached ? (
+          <span className="whisper-cache-pill whisper-cache-pill--ready">
+            <CheckCircle2 size={12} aria-hidden="true" />
+            <span>Cached · Ready Offline ({formatModelBytes(selectedCache.cachedBytes)})</span>
+          </span>
+        ) : (
+          <span className="whisper-cache-pill">
+            <HardDrive size={12} aria-hidden="true" />
+            <span>One-time ~{selectedModel.approxDownloadMb} MB download on first use</span>
+          </span>
+        )}
+        <Link to="/settings#whisper-models" className="whisper-manage-link">
+          Manage Offline Models
+        </Link>
+      </div>
 
       <p className="whisper-panel__hint">
         <ShieldCheck size={13} aria-hidden="true" />

@@ -1,11 +1,11 @@
 import {
+  BookMarked,
   BookOpen,
   Clapperboard,
   Compass,
   Feather,
   GraduationCap,
   Network,
-  Palette,
   Settings,
 } from 'lucide-react';
 import type { SpaceIconKey } from '../../config/navigation';
@@ -27,8 +27,8 @@ export function SpaceIcon({ name, size = 18, className }: SpaceIconProps) {
       return <Feather {...props} />;
     case 'screenplay':
       return <Clapperboard {...props} />;
-    case 'themes':
-      return <Palette {...props} />;
+    case 'bioscope':
+      return <BookMarked {...props} />;
     case 'connections':
       return <Network {...props} />;
     case 'learn':

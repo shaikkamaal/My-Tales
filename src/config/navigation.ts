@@ -3,7 +3,7 @@ export type SpaceIconKey =
   | 'library'
   | 'writing-studio'
   | 'screenplay'
-  | 'themes'
+  | 'bioscope'
   | 'connections'
   | 'learn'
   | 'settings';
@@ -25,24 +25,24 @@ export interface SpaceDefinition {
 }
 
 /**
- * Single source of truth for My Tales navigation, routes, and creative spaces.
+ * Single source of truth for My Tales V4 navigation, routes, and creative spaces.
  */
 export const APP_SPACES: SpaceDefinition[] = [
   {
     id: 'dashboard',
-    title: 'Sanctuary',
-    shortTitle: 'Sanctuary',
+    title: 'Dashboard',
+    shortTitle: 'Dashboard',
     path: '/',
     icon: 'sanctuary',
     status: 'active',
-    versionLabel: 'Sanctuary',
-    tagline: 'Your creative home and daily spark',
+    versionLabel: 'Standard',
+    tagline: 'Your calm, distraction-free writing home',
     description:
-      'A calm, atmospheric threshold into your personal writing universe — built to welcome every fleeting thought and grand narrative.',
+      'A focused, professional creative workspace for stories, screenplays, characters, and daily inspiration.',
     highlights: [
-      'Daily original literary reflections and story prompts',
-      'Direct doorway to every space in your creative universe',
-      'Quick resume shelf for your most recent stories and screenplays',
+      'Daily literary reflections and story prompts',
+      'Direct access to recent stories and screenplays',
+      'Optional doorway into Bioscope Edition',
     ],
     accentHue: 'gold',
   },
@@ -53,14 +53,14 @@ export const APP_SPACES: SpaceDefinition[] = [
     path: '/library',
     icon: 'library',
     status: 'active',
-    versionLabel: 'Version 1.1',
+    versionLabel: 'Library',
     tagline: 'Stories, loglines, quotes, ideas & personal journal',
     description:
-      'A personal archive where every form of writing has its own shelf — from a single line of dialogue to a full short story or private memory.',
+      'Organize every form of writing in one local archive — from a single quote to a full manuscript.',
     highlights: [
-      'Dedicated spaces for Stories, Storylines & Loglines, Quotes, Ideas, and Personal Journal',
-      'Quick capture for fleeting sparks before they vanish',
-      'Categories, custom tags, and instant local search',
+      'Stories, Storylines & Loglines, Quotes, Ideas, and Personal Journal',
+      'Quick capture for fleeting sparks',
+      'Tags, pinning, and instant local search',
     ],
     accentHue: 'gold',
   },
@@ -71,14 +71,14 @@ export const APP_SPACES: SpaceDefinition[] = [
     path: '/studio',
     icon: 'writing-studio',
     status: 'active',
-    versionLabel: 'Version 1.2',
-    tagline: 'Distraction-free rich-text manuscript editor',
+    versionLabel: 'Studio',
+    tagline: 'Distraction-free rich-text manuscript editor with offline Whisper',
     description:
-      'A calm, candlelit writing room for long-form stories — with clean typography, automatic local saving, and simple manuscript organization.',
+      'A crisp writing room for stories, journals, and notes — featuring local autosave, on-device Whisper dictation, and PDF/Word exports.',
     highlights: [
-      'Rich-text formatting crafted for literary prose',
-      'Continuous local autosave with live save-status clarity',
-      'Live word count, reading time, and document metadata',
+      'Clean rich-text prose formatting',
+      'On-device Whisper speech-to-text dictation',
+      'Continuous local IndexedDB autosave and live stats',
     ],
     accentHue: 'ember',
   },
@@ -89,52 +89,52 @@ export const APP_SPACES: SpaceDefinition[] = [
     path: '/screenplay',
     icon: 'screenplay',
     status: 'active',
-    versionLabel: 'Version 1.3',
-    tagline: 'Structured cinema-grade screenplay engine',
+    versionLabel: 'Cinema',
+    tagline: 'Structured cinema-grade screenplay editor',
     description:
-      'A genuine structured screenplay editor — not plain text with manual spaces. Write sluglines, action, characters, parentheticals, dialogue, and transitions in industry-standard layout.',
+      'Write sluglines, action, characters, parentheticals, dialogue, and transitions in industry-standard layout.',
     highlights: [
       'Smart automatic transitions (Scene Heading → Action → Character → Dialogue)',
-      'Proper screenplay indentation, alignment, and character name suggestions',
-      'Scene navigator to organize and reorder sequences effortlessly',
+      'Character autocomplete and Scene Navigator',
+      'Industry Screenplay PDF and Word (.docx) export',
     ],
     accentHue: 'bronze',
   },
   {
-    id: 'theme-gallery',
-    title: 'Theme Gallery',
-    shortTitle: 'Themes',
-    path: '/themes',
-    icon: 'themes',
-    status: 'active',
-    versionLabel: 'Version 1.4',
-    tagline: 'Five bespoke literary worlds for individual stories',
-    description:
-      'Dress each story in the atmosphere it deserves — without ever altering a single word of your manuscript.',
-    highlights: [
-      'Five bespoke themes: Medieval Chronicles, Love & Memories, Dark Fantasy, Vintage Cinema, Classic Writer',
-      'Per-story theme assignment with theme-specific opening transitions',
-      'Instant switching that never alters your manuscript text',
-    ],
-    accentHue: 'amethyst',
-  },
-  {
     id: 'connections',
-    title: 'Creative Connections',
-    shortTitle: 'Connections',
+    title: 'Characters & Notes',
+    shortTitle: 'Characters',
     path: '/connections',
     icon: 'connections',
     status: 'active',
-    versionLabel: 'Version 1.5',
-    tagline: 'Weave characters, scenes, quotes & shared worlds',
+    versionLabel: 'Worlds',
+    tagline: 'Fictional worlds, characters & narrative links',
     description:
-      'Link the threads of your imagination so a single quote can anchor a character, a scene can belong to a screenplay, and separate tales can share one living world.',
+      'Track characters, fictional worlds, and story relationships across your entire personal archive.',
     highlights: [
       'Connect characters across stories and screenplays',
-      'Attach quotes and stray ideas directly to storylines',
-      'Build shared fictional worlds with clear narrative relationships',
+      'Build shared fictional worlds and lore notes',
+      'Import cast names directly from Screenplay Studio',
     ],
     accentHue: 'slate',
+  },
+  {
+    id: 'bioscope',
+    title: 'Bioscope Edition',
+    shortTitle: 'Bioscope Edition',
+    path: '/bioscope',
+    icon: 'bioscope',
+    status: 'active',
+    versionLabel: 'Edition',
+    tagline: 'Immersive vintage-book writing experience on a wooden desk',
+    description:
+      'Step into an optional physical book-opening workspace inspired by Bioscope, with sticky-note navigation and page-turning transitions.',
+    highlights: [
+      'Burnt-orange vintage hardcover book with official Bioscope emblem',
+      'Tactile sticky-note tab navigation across every studio',
+      'Connected directly to your existing stories, scripts, and characters',
+    ],
+    accentHue: 'ember',
   },
   {
     id: 'learn',
@@ -143,14 +143,14 @@ export const APP_SPACES: SpaceDefinition[] = [
     path: '/learn',
     icon: 'learn',
     status: 'active',
-    versionLabel: 'Version 2.4',
+    versionLabel: 'Guides',
     tagline: 'Story craft, screenplay formatting, walkthrough & backup guide',
     description:
-      'Beginner-friendly tutorials for storytelling and screenplays, visual formatting examples, a guided tour of My Tales, and a clear JSON backup guide.',
+      'Beginner-friendly tutorials for storytelling and screenplays, walkthrough guides, and offline JSON backup practices.',
     highlights: [
-      'Story-writing craft guides with clear visual examples',
-      'Formatted screenplay tutorials and reference notes gallery',
-      'Complete My Tales walkthrough and offline JSON backup safety guide',
+      'Story-writing craft guides with clear examples',
+      'Formatted screenplay tutorials',
+      'Complete walkthrough and offline JSON backup guide',
     ],
     accentHue: 'gold',
   },
@@ -163,78 +163,14 @@ export const SETTINGS_SPACE: SpaceDefinition = {
   path: '/settings',
   icon: 'settings',
   status: 'active',
-  versionLabel: 'Version 1.7',
-  tagline: 'Sanctuary preferences, offline PWA & data backups',
+  versionLabel: 'Settings',
+  tagline: 'Appearance, Bioscope options, offline Whisper models & backups',
   description:
-    'Control your My Tales opening experience, accessibility settings, mobile PWA installation, and full JSON backup & recovery.',
+    'Control Light/Dark appearance, Bioscope Edition audio and intro preferences, offline Whisper models, PWA installation, and JSON backups.',
   highlights: [
-    'Enable or disable the Fire-Dragon opening reveal',
-    'Export and restore full JSON backups with pre-replace recovery snapshots',
-    'Offline status and mobile PWA installation',
+    'Clean neutral Light Mode and Dark Mode',
+    'Offline Whisper speech-to-text model manager',
+    'Export and restore full JSON backups with recovery snapshots',
   ],
   accentHue: 'gold',
 };
-
-export interface RoadmapMilestone {
-  version: string;
-  title: string;
-  summary: string;
-  status: 'completed' | 'current' | 'upcoming';
-}
-
-export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
-  {
-    version: 'v1.0',
-    title: 'Foundation',
-    summary: 'Sanctuary dashboard, fire-dragon reveal, responsive navigation, and themeable design system.',
-    status: 'completed',
-  },
-  {
-    version: 'v1.1',
-    title: 'Creative Library',
-    summary: 'Stories, storylines, quotes, ideas, personal journal, tags, and search.',
-    status: 'completed',
-  },
-  {
-    version: 'v1.2',
-    title: 'Writing Studio',
-    summary: 'Rich-text writing editor, autosave, word count, and manuscript organization.',
-    status: 'completed',
-  },
-  {
-    version: 'v1.3',
-    title: 'Screenplay Studio',
-    summary: 'Structured screenplay engine with smart element transitions and scene management.',
-    status: 'completed',
-  },
-  {
-    version: 'v1.4',
-    title: 'Theme Gallery',
-    summary: 'Five atmospheric story themes with per-story styling, transitions, and PDF/Word export.',
-    status: 'completed',
-  },
-  {
-    version: 'v1.5',
-    title: 'Creative Connections',
-    summary: 'Link characters, scenes, quotes, and shared fictional worlds.',
-    status: 'completed',
-  },
-  {
-    version: 'v1.6',
-    title: 'Offline & Data Protection',
-    summary: 'PWA installation, offline resilience, JSON backup/restore, and data recovery.',
-    status: 'completed',
-  },
-  {
-    version: 'v1.7',
-    title: 'Export & Final Polish',
-    summary: 'Professional & designed PDF exports, code splitting, error recovery, and polish.',
-    status: 'current',
-  },
-  {
-    version: 'v1.8',
-    title: 'Deployment & Verification',
-    summary: 'Production GitHub Pages deployment, mobile PWA install, and verification.',
-    status: 'upcoming',
-  },
-];

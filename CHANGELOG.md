@@ -4,6 +4,20 @@ All notable changes to **My Tales** are documented in this file following its it
 
 ---
 
+## [4.0.0] — 2026-12-26 (My Tales V4 — Professional Redesign & Bioscope Edition)
+
+### Standard My Tales Redesign
+- Redesigned Standard My Tales into a crisp, minimal, neutral SaaS-grade interface with **Light Mode** (default) and **Dark Mode** sharing identical layout and functionality.
+- Removed the obsolete full-application decorative fantasy theme system (`ThemeGalleryPage`, `ThemeAtmosphere`, `ThemeWatermarks`, `ThemeTransitionOverlay`, `themes.ts`, and obsolete theme pickers) while preserving all existing IndexedDB entries, v1–v3 JSON backup compatibility (`schemaVersion: 1`), Writing Studio, Screenplay Studio, on-device Whisper dictation, PDF/OCR import, and PDF/DOCX exports.
+- Preserved the official **My Tales** logo and updated the isolated Service Worker cache namespace to `my-tales-v4-cache-4.0`.
+
+### Bioscope Edition (`/bioscope`)
+- Added an optional **Bioscope Edition** immersive vintage-book experience accessible from the Dashboard, sidebar, TopBar, and Settings (Standard My Tales remains the default experience).
+- Built **Scene 1 & 2 (Wooden Desk & Revolving Reel-to-Book Opening):** Warm wooden writing desk where the official **Bioscope** logo's outer film-strip reel revolves before sticking onto a clean burnt-orange hardcover book, which then opens smoothly with plain ivory turning pages (skippable anytime and Reduced Motion compatible).
+- Built **Scene 3 (Open-Book Dashboard) & Sticky-Note Navigation:** Two-page warm ivory open-book spread with 6 colourful physical sticky-note tabs (**Orange** Home, **Yellow** Writing Studio, **Blue** Screenplay Studio, **Pink** My Projects, **Green** Characters & Notes, **Red** Daily Inspiration), clean plain directional 3D page-turn flips, responsive mobile horizontal sticky-tab strip, and minimal single-sketch page-only themes strictly for Writing Studio and Screenplay Studio papers.
+
+---
+
 ## [3.4.0] — 2026-12-16 (My Tales V3 — Whisper-Powered Offline Creative Writing Studio)
 
 ### v3.4 — Writing Studio Integration & Final Polish

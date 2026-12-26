@@ -1,5 +1,6 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import {
+  BookMarked,
   CheckCircle2,
   Download,
   Eye,
@@ -13,18 +14,17 @@ import {
   RotateCcw,
   ShieldCheck,
   Smartphone,
-  SlidersHorizontal,
   Sun,
   Trash2,
   Upload,
   Wifi,
   WifiOff,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useSettings } from '../context/SettingsContext';
 import { useLibrary } from '../context/LibraryContext';
 import { useScreenplays } from '../context/ScreenplayContext';
 import { useConnections } from '../context/ConnectionsContext';
-import { THEME_MAP } from '../config/themes';
 import { useOfflineAndInstall } from '../hooks/useOfflineAndInstall';
 import {
   downloadBackupJson,
@@ -69,8 +69,7 @@ export function SettingsPage() {
     prefersReducedMotion,
     setAppearance,
     setShowOpeningReveal,
-    setShowThemeTransitions,
-    setCleanWritingMode,
+    setBioscopeSkipIntro,
     triggerIntroReplay,
   } = useSettings();
   const { entries, refreshFromDb: refreshLibrary } = useLibrary();
@@ -116,8 +115,6 @@ export function SettingsPage() {
     kind: 'success' | 'error';
     text: string;
   } | null>(null);
-
-  const activeTheme = THEME_MAP[preferences.globalTheme];
 
   const refreshAllContexts = async () => {
     await Promise.all([
@@ -286,8 +283,8 @@ export function SettingsPage() {
               Application Appearance
             </h2>
             <p className="settings-card__desc">
-              Choose a clean, neutral Light Mode or Dark Mode for the My Tales workspace. Changing
-              application appearance never overwrites individual story themes.
+              Choose a clean, distraction-free Light Mode or Dark Mode for the standard My Tales
+              workspace.
             </p>
           </div>
         </div>
@@ -379,43 +376,41 @@ export function SettingsPage() {
         </div>
       </section>
 
-      {/* 2. Accessibility & Atmosphere */}
-      <section className="settings-card" aria-labelledby="a11y-heading">
+      {/* 2. Bioscope Edition Preferences */}
+      <section className="settings-card" aria-labelledby="bioscope-pref-heading">
         <div className="settings-card__header">
           <span className="settings-card__icon" aria-hidden="true">
-            <SlidersHorizontal size={18} />
+            <BookMarked size={18} />
           </span>
           <div>
-            <h2 id="a11y-heading" className="settings-card__title">
-              Accessibility &amp; Atmosphere
+            <h2 id="bioscope-pref-heading" className="settings-card__title">
+              Bioscope Edition &amp; Motion
             </h2>
             <p className="settings-card__desc">
-              My Tales honors your operating system’s motion preferences automatically.
+              Customize the optional vintage-book Bioscope experience and motion accessibility.
             </p>
           </div>
         </div>
 
         <div className="settings-row">
           <div className="settings-row__info">
-            <span id="toggle-theme-transitions-label" className="settings-row__label">
-              Play theme transition animations
+            <span id="toggle-bioscope-skip-label" className="settings-row__label">
+              Skip Bioscope cover-opening animation
             </span>
             <p className="settings-row__hint">
-              Shows a brief atmospheric veil (petals, parchment, sepia film) when switching themes.
-              Always skipped when system Reduced Motion is active.
+              Opens directly to the open-book dashboard when entering Bioscope Edition. Always
+              skipped automatically if system Reduced Motion is active.
             </p>
           </div>
 
           <button
-            id="toggle-theme-transitions"
+            id="toggle-bioscope-skip"
             type="button"
             role="switch"
-            aria-checked={preferences.showThemeTransitions}
-            aria-labelledby="toggle-theme-transitions-label"
-            className={`toggle-switch ${
-              preferences.showThemeTransitions ? 'toggle-switch--on' : ''
-            }`}
-            onClick={() => setShowThemeTransitions(!preferences.showThemeTransitions)}
+            aria-checked={preferences.bioscopeSkipIntro}
+            aria-labelledby="toggle-bioscope-skip-label"
+            className={`toggle-switch ${preferences.bioscopeSkipIntro ? 'toggle-switch--on' : ''}`}
+            onClick={() => setBioscopeSkipIntro(!preferences.bioscopeSkipIntro)}
           >
             <span className="toggle-switch__thumb" />
           </button>
@@ -423,38 +418,23 @@ export function SettingsPage() {
 
         <div className="settings-row settings-row--divider">
           <div className="settings-row__info">
-            <span id="toggle-clean-mode-label" className="settings-row__label">
-              Clean Writing Mode (Hide decorative watermarks)
-            </span>
+            <span className="settings-row__label">Launch Bioscope Edition</span>
             <p className="settings-row__hint">
-              Reduces visual ornamentation and hides background watermarks while keeping your chosen
-              theme colors and typography active.
+              Enter the vintage orange book desk experience using your existing saved stories and
+              screenplays.
             </p>
           </div>
 
-          <button
-            id="toggle-clean-mode"
-            type="button"
-            role="switch"
-            aria-checked={preferences.cleanWritingMode}
-            aria-labelledby="toggle-clean-mode-label"
-            className={`toggle-switch ${preferences.cleanWritingMode ? 'toggle-switch--on' : ''}`}
-            onClick={() => setCleanWritingMode(!preferences.cleanWritingMode)}
-          >
-            <span className="toggle-switch__thumb" />
-          </button>
+          <Link to="/bioscope" className="settings-action-btn">
+            <BookMarked size={15} aria-hidden="true" />
+            <span>Open Bioscope</span>
+          </Link>
         </div>
 
         <dl className="settings-dl">
           <div className="settings-dl__item">
             <dt>System Reduced Motion</dt>
             <dd>{prefersReducedMotion ? 'Enabled (animations minimized)' : 'Standard motion'}</dd>
-          </div>
-          <div className="settings-dl__item">
-            <dt>Active Workspace Theme</dt>
-            <dd>
-              {activeTheme.name} — {activeTheme.tagline}
-            </dd>
           </div>
         </dl>
       </section>
@@ -890,7 +870,7 @@ export function SettingsPage() {
         <dl className="settings-dl">
           <div className="settings-dl__item">
             <dt>Application Version</dt>
-            <dd>3.4.0 (Whisper V3)</dd>
+            <dd>4.0.0 (Standard &amp; Bioscope Edition)</dd>
           </div>
           <div className="settings-dl__item">
             <dt>Creative Works Storage</dt>

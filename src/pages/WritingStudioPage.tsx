@@ -3,13 +3,12 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
-import { Check, CloudOff, Eye, EyeOff, Feather, Loader2, Mic, Palette, PanelLeft, Plus } from 'lucide-react';
+import { Check, CloudOff, Feather, Loader2, Mic, Palette, PanelLeft, Plus } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext';
-import { useSettings } from '../context/SettingsContext';
-import { ALL_THEMES, type StoryThemeId } from '../config/themes';
+import { PAGE_THEMES, resolvePageTheme, type PageThemeId } from '../config/pageThemes';
 import { ExportMenu } from '../components/shared/ExportMenu';
-import { ThemeAtmosphere } from '../components/themes/ThemeAtmosphere';
+import { PageSketch } from '../components/shared/PageSketch';
 import {
   CATEGORY_META_MAP,
   countCharacters,
@@ -41,8 +40,20 @@ interface PendingDraft {
   richContent: string;
 }
 
-export function WritingStudioPage() {
-  const { entryId } = useParams<{ entryId?: string }>();
+export interface WritingStudioPageProps {
+  /** Optional explicit entry ID override (used when embedded inside Bioscope Edition). */
+  embeddedEntryId?: string | null;
+  /** Optional callback when selecting/creating a document in embedded mode. */
+  onSelectEmbeddedEntry?: (id: string | null) => void;
+}
+
+export function WritingStudioPage({
+  embeddedEntryId,
+  onSelectEmbeddedEntry,
+}: WritingStudioPageProps = {}) {
+  const { entryId: routeEntryId } = useParams<{ entryId?: string }>();
+  const entryId = embeddedEntryId !== undefined ? embeddedEntryId ?? undefined : routeEntryId;
+  const isEmbedded = embeddedEntryId !== undefined;
   const navigate = useNavigate();
   const {
     entries,
@@ -52,7 +63,6 @@ export function WritingStudioPage() {
     removeEntry,
     markEntryOpened,
   } = useLibrary();
-  const { preferences, setCleanWritingMode, triggerThemeTransition } = useSettings();
 
   const [focusMode, setFocusMode] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
@@ -224,7 +234,11 @@ export function WritingStudioPage() {
     }
     await flushPendingSave();
     setMobileDocsOpen(false);
-    navigate(`/studio/${encodeURIComponent(id)}`);
+    if (isEmbedded && onSelectEmbeddedEntry) {
+      onSelectEmbeddedEntry(id);
+    } else {
+      navigate(`/studio/${encodeURIComponent(id)}`);
+    }
   };
 
   const handleCreateDocument = async (category: LibraryCategory) => {
@@ -238,7 +252,11 @@ export function WritingStudioPage() {
       tags: [],
     });
     setMobileDocsOpen(false);
-    navigate(`/studio/${encodeURIComponent(created.id)}`);
+    if (isEmbedded && onSelectEmbeddedEntry) {
+      onSelectEmbeddedEntry(created.id);
+    } else {
+      navigate(`/studio/${encodeURIComponent(created.id)}`);
+    }
     window.setTimeout(() => {
       if (editor && !editor.isDestroyed) {
         editor.chain().focus('start').run();
@@ -276,17 +294,13 @@ export function WritingStudioPage() {
     category?: LibraryCategory;
     tags?: string[];
     pinned?: boolean;
-    themeId?: StoryThemeId;
+    themeId?: PageThemeId;
   }) => {
     if (!activeEntry) return;
     void updateEntry(activeEntry.id, patch);
   };
 
-  const handleStoryThemeChange = (nextTheme: StoryThemeId) => {
-    if (!activeEntry) return;
-    void updateEntry(activeEntry.id, { themeId: nextTheme });
-    triggerThemeTransition(nextTheme);
-  };
+  const activePageTheme: PageThemeId = resolvePageTheme(activeEntry?.themeId);
 
   // Keyboard shortcut: Alt+Shift+V toggles Voice Dictation inside Writing Studio
   useEffect(() => {
@@ -330,7 +344,11 @@ export function WritingStudioPage() {
     loadedEntryIdRef.current = null;
     await removeEntry(deletedId);
     setInfoOpen(false);
-    navigate('/studio', { replace: true });
+    if (isEmbedded && onSelectEmbeddedEntry) {
+      onSelectEmbeddedEntry(null);
+    } else {
+      navigate('/studio', { replace: true });
+    }
   };
 
   const wordCount = useMemo(() => countWords(plainTextDraft), [plainTextDraft]);
@@ -436,15 +454,18 @@ export function WritingStudioPage() {
                   <span>Voice</span>
                 </button>
 
-                <label className="studio-theme-picker" title="Story paper theme (never alters story text)">
+                <label
+                  className="page-theme-picker"
+                  title="Page paper style (applies only to this writing page)"
+                >
                   <Palette size={13} aria-hidden="true" />
                   <select
-                    className="studio-theme-select"
-                    value={activeEntry.themeId ?? preferences.globalTheme}
-                    aria-label="Story theme"
-                    onChange={(e) => handleStoryThemeChange(e.target.value as StoryThemeId)}
+                    className="page-theme-picker__select"
+                    aria-label="Writing page style"
+                    value={activePageTheme}
+                    onChange={(e) => handleUpdateMeta({ themeId: e.target.value as PageThemeId })}
                   >
-                    {ALL_THEMES.map((theme) => (
+                    {PAGE_THEMES.map((theme) => (
                       <option key={theme.id} value={theme.id}>
                         {theme.name}
                       </option>
@@ -452,32 +473,11 @@ export function WritingStudioPage() {
                   </select>
                 </label>
 
-                <button
-                  type="button"
-                  className={`studio-clean-btn ${
-                    preferences.cleanWritingMode ? 'studio-clean-btn--active' : ''
-                  }`}
-                  onClick={() => setCleanWritingMode(!preferences.cleanWritingMode)}
-                  aria-pressed={preferences.cleanWritingMode}
-                  title={
-                    preferences.cleanWritingMode
-                      ? 'Show decorative theme watermarks'
-                      : 'Clean Writing Mode: hide decorative watermarks'
-                  }
-                >
-                  {preferences.cleanWritingMode ? (
-                    <EyeOff size={13} aria-hidden="true" />
-                  ) : (
-                    <Eye size={13} aria-hidden="true" />
-                  )}
-                  <span>{preferences.cleanWritingMode ? 'Clean On' : 'Clean'}</span>
-                </button>
-
                 <ExportMenu
                   pdfLabel="Professional PDF"
                   pdfSubLabel="Clean literary .pdf"
-                  designedPdfLabel="Designed Themed PDF"
-                  designedPdfSubLabel="Story theme edition .pdf"
+                  designedPdfLabel="Editorial Edition PDF"
+                  designedPdfSubLabel="Framed literary .pdf"
                   onExportPdf={async () => {
                     const { exportManuscriptToPdf } = await import('../utils/exportDocuments');
                     exportManuscriptToPdf({
@@ -485,7 +485,6 @@ export function WritingStudioPage() {
                       excerpt: excerptDraft,
                       plainText: plainTextDraft,
                       richHtml: editor?.getHTML(),
-                      themeId: activeEntry.themeId ?? preferences.globalTheme,
                     });
                   }}
                   onExportDesignedPdf={async () => {
@@ -497,7 +496,6 @@ export function WritingStudioPage() {
                       excerpt: excerptDraft,
                       plainText: plainTextDraft,
                       richHtml: editor?.getHTML(),
-                      themeId: activeEntry.themeId ?? preferences.globalTheme,
                     });
                   }}
                   onExportDocx={async () => {
@@ -507,7 +505,6 @@ export function WritingStudioPage() {
                       excerpt: excerptDraft,
                       plainText: plainTextDraft,
                       richHtml: editor?.getHTML(),
-                      themeId: activeEntry.themeId ?? preferences.globalTheme,
                     });
                   }}
                 />
@@ -554,16 +551,9 @@ export function WritingStudioPage() {
               onInsertText={handleInsertDictation}
             />
 
-            {/* Manuscript Page (supports independent per-story themes & watermarks without altering content) */}
-            <div
-              className="studio-paper"
-              data-story-theme={activeEntry.themeId ?? 'neutral'}
-            >
-              <ThemeAtmosphere
-                themeId={activeEntry.themeId ?? preferences.globalTheme}
-                surface="paper"
-                disabled={preferences.cleanWritingMode}
-              />
+            {/* Clean Distraction-Free Manuscript Page (Optional minimal page-only style) */}
+            <div className="studio-paper" data-page-theme={activePageTheme}>
+              <PageSketch themeId={activePageTheme} />
               <input
                 type="text"
                 className="studio-title-input"

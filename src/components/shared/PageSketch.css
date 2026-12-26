@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Minimal, Professional Page-Only Themes (Writing Studio & Screenplay Studio)
+   Strictly scoped to `.studio-paper` and `.sp-sheet` — never affects site chrome.
+   Each theme features refined stationery tones + ONE single fine-line ink sketch.
+   ========================================================================== */
+
+.studio-paper,
+.sp-sheet {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+.studio-paper > *:not(.page-sketch),
+.sp-sheet > *:not(.page-sketch) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Single fine-line ink sketch tucked discreetly into bottom-right corner */
+.page-sketch {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: clamp(128px, 18vw, 178px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.13;
+}
+
+.page-sketch svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Compact header page-theme picker */
+.page-theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+}
+
+.page-theme-picker__select {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding-right: 2px;
+}
+
+.page-theme-picker__select:focus {
+  outline: none;
+}
+
+.page-theme-picker__select option {
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   1. LOVE & LETTERS — Warm blush-ivory stationery + rose-stem ink sketch
+   -------------------------------------------------------------------------- */
+:root .studio-paper[data-page-theme='love'],
+:root .sp-sheet[data-page-theme='love'] {
+  background: #fdf8f6;
+  border: 1px solid #ead5cf;
+  color: #2c1e21;
+  --text-primary: #2c1e21;
+  --text-secondary: #5c4248;
+  --text-muted: #8a6c73;
+  --text-faint: #b3959b;
+  --accent-gold: #a54e5d;
+  --border-subtle: rgba(165, 78, 93, 0.16);
+}
+
+:root .studio-paper[data-page-theme='love'] .page-sketch,
+:root .sp-sheet[data-page-theme='love'] .page-sketch {
+  color: #9e4757;
+  opacity: 0.15;
+}
+
+/* --------------------------------------------------------------------------
+   2. CHRONICLE PARCHMENT — Refined archival cream + archway tower sketch
+   -------------------------------------------------------------------------- */
+:root .studio-paper[data-page-theme='parchment'],
+:root .sp-sheet[data-page-theme='parchment'] {
+  background: #faf4e6;
+  border: 1px solid #dfd1b5;
+  color: #291f16;
+  --text-primary: #291f16;
+  --text-secondary: #574534;
+  --text-muted: #806a53;
+  --text-faint: #a8937c;
+  --accent-gold: #8c5c2b;
+  --border-subtle: rgba(140, 92, 43, 0.18);
+}
+
+:root .studio-paper[data-page-theme='parchment'] .page-sketch,
+:root .sp-sheet[data-page-theme='parchment'] .page-sketch {
+  color: #7d5227;
+  opacity: 0.14;
+}
+
+/* --------------------------------------------------------------------------
+   3. VINTAGE CINEMA — Warm sepia script stock + twin-reel camera sketch
+   -------------------------------------------------------------------------- */
+:root .studio-paper[data-page-theme='cinema'],
+:root .sp-sheet[data-page-theme='cinema'] {
+  background: #f6efe0;
+  border: 1px solid #d9c8ab;
+  color: #241b14;
+  --text-primary: #241b14;
+  --text-secondary: #524133;
+  --text-muted: #7c6756;
+  --text-faint: #a48f7c;
+  --accent-gold: #9a4a24;
+  --border-subtle: rgba(154, 74, 36, 0.18);
+}
+
+:root .studio-paper[data-page-theme='cinema'] .page-sketch,
+:root .sp-sheet[data-page-theme='cinema'] .page-sketch {
+  color: #8f4623;
+  opacity: 0.14;
+}
+
+/* --------------------------------------------------------------------------
+   4. MIDNIGHT INK — Deep editorial charcoal paper + crescent & nib sketch
+   -------------------------------------------------------------------------- */
+:root .studio-paper[data-page-theme='midnight'],
+:root .sp-sheet[data-page-theme='midnight'] {
+  background: #151821;
+  border: 1px solid rgba(186, 198, 220, 0.18);
+  color: #edf1f7;
+  --text-primary: #edf1f7;
+  --text-secondary: #b9c3d4;
+  --text-muted: #8894ab;
+  --text-faint: #5e6a82;
+  --accent-gold: #c6a572;
+  --border-subtle: rgba(186, 198, 220, 0.14);
+}
+
+:root .studio-paper[data-page-theme='midnight'] .page-sketch,
+:root .sp-sheet[data-page-theme='midnight'] .page-sketch {
+  color: #c9d4e8;
+  opacity: 0.13;
+}
+
+@media (max-width: 640px) {
+  .page-sketch {
+    right: 12px;
+    bottom: 10px;
+    width: 108px;
+    opacity: 0.1;
+  }
+}

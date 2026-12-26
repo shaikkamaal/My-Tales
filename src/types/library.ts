@@ -1,5 +1,3 @@
-import type { StoryThemeId } from '../config/themes';
-
 export type LibraryCategory = 'story' | 'storyline' | 'quote' | 'idea' | 'journal';
 
 export interface LibraryCategoryMeta {
@@ -83,8 +81,8 @@ export interface LibraryEntry {
   content: string;
   /** Optional sanitized HTML produced by the Version 1.2 Writing Studio rich-text editor. */
   richContent?: string;
-  /** Optional individual story theme (Version 1.4). Never alters story content. */
-  themeId?: StoryThemeId;
+  /** Legacy optional theme identifier preserved for backward compatibility with v1-v3 data. */
+  themeId?: string;
   tags: string[];
   pinned: boolean;
   createdAt: string;
@@ -98,7 +96,7 @@ export interface LibraryEntryInput {
   excerpt?: string;
   content: string;
   richContent?: string;
-  themeId?: StoryThemeId;
+  themeId?: string;
   tags?: string[];
   pinned?: boolean;
 }

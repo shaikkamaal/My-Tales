@@ -143,6 +143,8 @@ export interface ScreenplayDocument {
   author: string;
   logline: string;
   blocks: ScreenplayBlock[];
+  /** Optional page-only paper style (never affects surrounding app UI or script text). */
+  themeId?: string;
   createdAt: string;
   updatedAt: string;
   lastOpenedAt: string;

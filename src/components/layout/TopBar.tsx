@@ -1,4 +1,4 @@
-import { FileUp, Flame, Menu, Moon, Plus, Smartphone, Sun, WifiOff } from 'lucide-react';
+import { BookMarked, FileUp, Flame, Menu, Moon, Plus, Smartphone, Sun, WifiOff } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLibrary } from '../../context/LibraryContext';
 import { useScanner } from '../../context/ScannerContext';
@@ -29,7 +29,7 @@ export function TopBar({ currentTitle, onOpenMenu }: TopBarProps) {
           <Menu size={20} aria-hidden="true" />
         </button>
 
-        <Link to="/" className="topbar__mobile-brand" aria-label="My Tales Sanctuary">
+        <Link to="/" className="topbar__mobile-brand" aria-label="My Tales Home">
           <Flame size={17} className="topbar__brand-flame" aria-hidden="true" />
           <span>MY TALES</span>
         </Link>
@@ -47,7 +47,7 @@ export function TopBar({ currentTitle, onOpenMenu }: TopBarProps) {
             title="Offline — edits continue saving to IndexedDB"
           >
             <WifiOff size={13} aria-hidden="true" />
-            <span className="topbar__btn-label">Offline · Local Save</span>
+            <span className="topbar__btn-label">Offline</span>
           </span>
         )}
 
@@ -59,9 +59,18 @@ export function TopBar({ currentTitle, onOpenMenu }: TopBarProps) {
             title="Install My Tales on your home screen or desktop"
           >
             <Smartphone size={14} aria-hidden="true" />
-            <span className="topbar__btn-label">Install App</span>
+            <span className="topbar__btn-label">Install</span>
           </button>
         )}
+
+        <Link
+          to="/bioscope"
+          className="topbar__bioscope-btn"
+          title="Enter Bioscope Edition — immersive vintage book experience"
+        >
+          <BookMarked size={14} aria-hidden="true" />
+          <span className="topbar__btn-label">Bioscope Edition</span>
+        </Link>
 
         <button
           type="button"

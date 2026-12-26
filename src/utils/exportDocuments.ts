@@ -8,7 +8,6 @@ import {
   Paragraph,
   TextRun,
 } from 'docx';
-import { THEME_MAP, type StoryThemeId } from '../config/themes';
 import { plainTextToHtml } from '../types/library';
 import type { ScreenplayBlock } from '../types/screenplay';
 
@@ -49,59 +48,17 @@ interface DesignedPdfPalette {
   quoteBg: Rgb;
 }
 
-const DESIGNED_PDF_PALETTES: Record<StoryThemeId, DesignedPdfPalette> = {
-  'dark-cinematic': {
-    bg: [20, 17, 26],
-    ink: [244, 236, 225],
-    muted: [164, 152, 138],
-    accent: [214, 169, 85],
-    border: [153, 109, 56],
-    quoteBg: [29, 24, 38],
-  },
-  'medieval-chronicles': {
-    bg: [245, 234, 210],
-    ink: [43, 30, 18],
-    muted: [110, 82, 48],
-    accent: [139, 94, 39],
-    border: [155, 107, 47],
-    quoteBg: [236, 222, 192],
-  },
-  'love-memories': {
-    bg: [252, 245, 242],
-    ink: [58, 35, 43],
-    muted: [134, 92, 104],
-    accent: [163, 86, 103],
-    border: [184, 104, 120],
-    quoteBg: [246, 233, 229],
-  },
-  'dark-fantasy': {
-    bg: [16, 19, 31],
-    ink: [234, 239, 248],
-    muted: [148, 162, 190],
-    accent: [169, 183, 208],
-    border: [110, 128, 162],
-    quoteBg: [24, 29, 46],
-  },
-  'vintage-cinema': {
-    bg: [30, 23, 17],
-    ink: [244, 231, 210],
-    muted: [176, 152, 122],
-    accent: [218, 160, 88],
-    border: [162, 114, 58],
-    quoteBg: [41, 31, 22],
-  },
-  'classic-writer': {
-    bg: [250, 249, 245],
-    ink: [30, 35, 42],
-    muted: [100, 112, 128],
-    accent: [51, 65, 85],
-    border: [148, 163, 184],
-    quoteBg: [241, 242, 238],
-  },
+const EDITORIAL_PDF_PALETTE: DesignedPdfPalette = {
+  bg: [250, 247, 240],
+  ink: [28, 25, 23],
+  muted: [104, 96, 88],
+  accent: [184, 74, 34],
+  border: [198, 178, 152],
+  quoteBg: [243, 238, 228],
 };
 
 /* ==========================================================================
-   1. Writing Studio — Professional PDF, Designed Themed PDF & Word (.docx)
+   1. Writing Studio — Professional PDF, Editorial Edition PDF & Word (.docx)
    ========================================================================== */
 
 export interface ManuscriptExportPayload {
@@ -109,7 +66,6 @@ export interface ManuscriptExportPayload {
   excerpt: string;
   plainText: string;
   richHtml?: string;
-  themeId?: StoryThemeId;
 }
 
 function renderManuscriptBodyToPdf(
@@ -266,8 +222,7 @@ export function exportManuscriptToPdf(payload: ManuscriptExportPayload): void {
   const maxWidth = pageWidth - marginX * 2;
   let y = marginTop;
 
-  const theme = THEME_MAP[payload.themeId ?? 'dark-cinematic'];
-  const accent = hexToRgb(theme.pdfAccentHex);
+  const accent: Rgb = hexToRgb('#9a5b2c');
   const ink: Rgb = [32, 28, 26];
   const muted: Rgb = [84, 76, 70];
 
@@ -324,9 +279,7 @@ export function exportManuscriptToPdf(payload: ManuscriptExportPayload): void {
 }
 
 export function exportManuscriptToDesignedPdf(payload: ManuscriptExportPayload): void {
-  const themeId: StoryThemeId = payload.themeId ?? 'dark-cinematic';
-  const themeMeta = THEME_MAP[themeId];
-  const palette = DESIGNED_PDF_PALETTES[themeId];
+  const palette = EDITORIAL_PDF_PALETTE;
 
   const doc = new jsPDF({ unit: 'pt', format: 'letter' });
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -368,11 +321,11 @@ export function exportManuscriptToDesignedPdf(payload: ManuscriptExportPayload):
 
   let y = marginTop;
 
-  // Theme Edition Eyebrow
+  // Editorial Edition Eyebrow
   doc.setFont('times', 'italic');
   doc.setFontSize(9.5);
   doc.setTextColor(palette.accent[0], palette.accent[1], palette.accent[2]);
-  doc.text(`MY TALES  ·  ${themeMeta.name.toUpperCase()} EDITION`, pageWidth / 2, y, {
+  doc.text('MY TALES  ·  EDITORIAL EDITION', pageWidth / 2, y, {
     align: 'center',
   });
   y += 24;
@@ -470,8 +423,7 @@ function collectDocxRuns(node: Node, flags: InlineFormatFlags = {}): TextRun[] {
 }
 
 export async function exportManuscriptToDocx(payload: ManuscriptExportPayload): Promise<void> {
-  const theme = THEME_MAP[payload.themeId ?? 'dark-cinematic'];
-  const accentHex = theme.pdfAccentHex.replace('#', '');
+  const accentHex = '9A5B2C';
   const paragraphs: Paragraph[] = [];
 
   paragraphs.push(
@@ -780,7 +732,14 @@ export function exportScreenplayToPdf(payload: ScreenplayExportPayload): void {
 }
 
 export function exportScreenplayToDesignedPdf(payload: ScreenplayExportPayload): void {
-  const palette = DESIGNED_PDF_PALETTES['vintage-cinema'];
+  const palette: DesignedPdfPalette = {
+    bg: [30, 23, 17],
+    ink: [244, 231, 210],
+    muted: [176, 152, 122],
+    accent: [218, 160, 88],
+    border: [162, 114, 58],
+    quoteBg: [41, 31, 22],
+  };
   const doc = new jsPDF({ unit: 'pt', format: 'letter' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();

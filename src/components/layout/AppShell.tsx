@@ -2,11 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Flame, X } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { APP_SPACES, SETTINGS_SPACE } from '../../config/navigation';
-import { THEME_MAP } from '../../config/themes';
-import { useSettings } from '../../context/SettingsContext';
 import { SpaceIcon } from './SpaceIcon';
 import { TopBar } from './TopBar';
-import { ThemeAtmosphere } from '../themes/ThemeAtmosphere';
 import './AppShell.css';
 
 interface AppShellProps {
@@ -17,8 +14,6 @@ export function AppShell({ children }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [railHovered, setRailHovered] = useState(false);
   const location = useLocation();
-  const { preferences } = useSettings();
-  const activeThemeName = THEME_MAP[preferences.globalTheme].name;
 
   // Close mobile drawer whenever the user navigates
   useEffect(() => {
@@ -35,6 +30,13 @@ export function AppShell({ children }: AppShellProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
 
+  // Bioscope Edition renders its own full-viewport wooden desk & open-book experience
+  const isBioscopeRoute =
+    location.pathname === '/bioscope' || location.pathname.startsWith('/bioscope/');
+  if (isBioscopeRoute) {
+    return <>{children}</>;
+  }
+
   const activeSpace =
     [...APP_SPACES, SETTINGS_SPACE].find((space) =>
       space.path === '/'
@@ -44,12 +46,6 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <div className="app-shell">
-      <ThemeAtmosphere
-        themeId={preferences.globalTheme}
-        surface="workspace"
-        disabled={preferences.cleanWritingMode}
-      />
-
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -63,7 +59,7 @@ export function AppShell({ children }: AppShellProps) {
         />
       )}
 
-      {/* Sanctuary Navigation Rail (Hover-Expandable on Desktop, Drawer on Mobile) */}
+      {/* Navigation Rail (Hover-Expandable on Desktop, Drawer on Mobile) */}
       <aside
         className={`sanctuary-rail ${railHovered ? 'sanctuary-rail--expanded' : ''} ${
           mobileMenuOpen ? 'sanctuary-rail--open' : ''
@@ -93,8 +89,8 @@ export function AppShell({ children }: AppShellProps) {
           </button>
         </div>
 
-        <nav className="sanctuary-nav" aria-label="Creative spaces">
-          <p className="sanctuary-nav__section-label">Creative Universe</p>
+        <nav className="sanctuary-nav" aria-label="Workspace navigation">
+          <p className="sanctuary-nav__section-label">Workspace</p>
           <ul className="sanctuary-nav__list">
             {APP_SPACES.map((space) => (
               <li key={space.id}>
@@ -103,7 +99,9 @@ export function AppShell({ children }: AppShellProps) {
                   end={space.path === '/'}
                   title={space.title}
                   className={({ isActive }) =>
-                    `sanctuary-nav__item ${isActive ? 'sanctuary-nav__item--active' : ''}`
+                    `sanctuary-nav__item ${
+                      space.id === 'bioscope' ? 'sanctuary-nav__item--bioscope' : ''
+                    } ${isActive ? 'sanctuary-nav__item--active' : ''}`
                   }
                 >
                   <span className="sanctuary-nav__icon">
@@ -131,9 +129,9 @@ export function AppShell({ children }: AppShellProps) {
           </NavLink>
 
           <div className="sanctuary-rail__meta">
-            <span className="sanctuary-rail__version">Sanctuary</span>
+            <span className="sanctuary-rail__version">My Tales</span>
             <span className="sanctuary-rail__dot" aria-hidden="true" />
-            <span>{activeThemeName}</span>
+            <span>Offline-First</span>
           </div>
         </div>
       </aside>

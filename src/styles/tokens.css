@@ -1,46 +1,44 @@
 /* ==========================================================================
-   My Tales — Themeable Design System Tokens (Version 1.0 → Version 1.4)
-   The default sanctuary uses [data-theme="dark-cinematic"].
-   Each of the 5 Version 1.4 story themes can be applied globally OR scoped
-   individually to a story canvas ([data-story-theme="..."]) without ever
-   altering story content.
+   My Tales V4 — Clean Neutral Design Tokens (Standard Light & Dark Modes)
+   Minimal, distraction-free, SaaS-grade typography, surfaces, and borders.
+   Bioscope Edition styles are scoped independently in src/components/bioscope/.
    ========================================================================== */
 
 :root,
-[data-theme='dark-cinematic'] {
-  /* Core Surfaces — Frosted Translucent Glass over Deep Obsidian */
-  --bg-canvas: #08070b;
-  --bg-canvas-elevated: #0e0c13;
-  --bg-surface: rgba(20, 17, 28, 0.56);
-  --bg-surface-solid: #14111a;
-  --bg-surface-hover: rgba(31, 26, 42, 0.68);
-  --bg-surface-subtle: rgba(255, 244, 224, 0.036);
-  --bg-rail: rgba(11, 10, 16, 0.78);
-  --bg-topbar: rgba(8, 7, 11, 0.74);
-  --bg-overlay: rgba(5, 4, 8, 0.84);
-  --glass-blur: blur(16px) saturate(125%);
-  --glass-border: rgba(255, 244, 224, 0.11);
-  --glass-sheen: inset 0 1px 0 rgba(255, 246, 230, 0.11);
+[data-appearance='light'] {
+  /* Core Neutral Light Surfaces */
+  --bg-canvas: #f7f8fa;
+  --bg-canvas-elevated: #f1f3f6;
+  --bg-surface: #ffffff;
+  --bg-surface-solid: #ffffff;
+  --bg-surface-hover: #f9fafb;
+  --bg-surface-subtle: #f3f4f6;
+  --bg-rail: #ffffff;
+  --bg-topbar: rgba(255, 255, 255, 0.92);
+  --bg-overlay: rgba(17, 24, 39, 0.56);
+  --glass-blur: none;
+  --glass-border: #e5e7eb;
+  --glass-sheen: none;
 
-  /* Typography Ink Hierarchy */
-  --text-primary: #f4ece1;
-  --text-secondary: #c0b5a6;
-  --text-muted: #8a7f73;
-  --text-faint: #5e554d;
+  /* Neutral Ink Hierarchy */
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
 
-  /* Warm Ember, Antique Gold & Subtle Bronze Accents */
-  --accent-gold: #d6a955;
-  --accent-gold-soft: rgba(214, 169, 85, 0.14);
-  --accent-gold-border: rgba(214, 169, 85, 0.28);
-  --accent-ember: #e26d2d;
-  --accent-ember-bright: #ff9a44;
-  --accent-ember-glow: rgba(226, 109, 45, 0.22);
-  --accent-bronze: #996d38;
+  /* Restrained Editorial Accent (Warm Slate-Amber, zero neon) */
+  --accent-gold: #9a5b2c;
+  --accent-gold-soft: rgba(154, 91, 44, 0.09);
+  --accent-gold-border: rgba(154, 91, 44, 0.28);
+  --accent-ember: #b84a22;
+  --accent-ember-bright: #c85226;
+  --accent-ember-glow: rgba(184, 74, 34, 0.14);
+  --accent-bronze: #785032;
 
-  /* Borders & Hairlines */
-  --border-subtle: rgba(244, 236, 225, 0.075);
-  --border-default: rgba(214, 169, 85, 0.16);
-  --border-strong: rgba(214, 169, 85, 0.36);
+  /* Crisp Hairline Borders */
+  --border-subtle: #e5e7eb;
+  --border-default: #d1d5db;
+  --border-strong: #9ca3af;
 
   /* Typography Families */
   --font-brand: 'Cinzel', Georgia, serif;
@@ -53,360 +51,71 @@
   --text-base: 0.975rem;
   --text-lg: 1.125rem;
   --text-xl: 1.35rem;
-  --text-2xl: clamp(1.55rem, 2.2vw, 2rem);
-  --text-3xl: clamp(2.1rem, 3.6vw, 3.1rem);
-  --text-hero: clamp(2.6rem, 5vw, 4.15rem);
+  --text-2xl: clamp(1.45rem, 2vw, 1.85rem);
+  --text-3xl: clamp(1.9rem, 3vw, 2.6rem);
+  --text-hero: clamp(2.1rem, 4vw, 3.1rem);
 
   /* Radii */
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
-  /* Shadows & Atmospheric Glows */
-  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.38), var(--glass-sheen);
-  --shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(214, 169, 85, 0.18);
-  --glow-gold: 0 0 28px rgba(214, 169, 85, 0.16);
-  --glow-ember: 0 0 36px rgba(226, 109, 45, 0.22);
+  /* Subtle Structural Shadows */
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.05), 0 4px 12px rgba(17, 24, 39, 0.04);
+  --shadow-elevated: 0 10px 30px rgba(17, 24, 39, 0.1), 0 1px 3px rgba(17, 24, 39, 0.06);
+  --glow-gold: none;
+  --glow-ember: none;
 
   /* Layout Metrics */
-  --rail-width: 268px;
-  --rail-collapsed-width: 72px;
-  --topbar-height: 64px;
+  --rail-width: 256px;
+  --rail-collapsed-width: 68px;
+  --topbar-height: 60px;
   --content-max: 1180px;
 
-  /* Motion Curves */
+  /* Restrained Motion Curves */
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
-  --duration-base: 300ms;
-  --duration-slow: 520ms;
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
 }
 
-/* ==========================================================================
-   Version 1.4 — Five Story & Workspace Themes
-   ========================================================================== */
+[data-appearance='dark'] {
+  /* Core Neutral Dark Surfaces */
+  --bg-canvas: #0f1115;
+  --bg-canvas-elevated: #15181e;
+  --bg-surface: #171a21;
+  --bg-surface-solid: #171a21;
+  --bg-surface-hover: #1e222b;
+  --bg-surface-subtle: #1c2028;
+  --bg-rail: #13161c;
+  --bg-topbar: rgba(19, 22, 28, 0.92);
+  --bg-overlay: rgba(0, 0, 0, 0.72);
+  --glass-blur: none;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-sheen: none;
 
-/* 1. Medieval Chronicles — Ancient Parchment, Kingdoms & Antique Gold */
-[data-theme='medieval-chronicles'] {
-  --bg-canvas: #1a130c;
-  --bg-canvas-elevated: #241a10;
-  --bg-surface: rgba(40, 29, 19, 0.58);
-  --bg-surface-solid: #281d13;
-  --bg-surface-hover: rgba(54, 39, 25, 0.72);
-  --bg-rail: rgba(23, 16, 10, 0.8);
-  --text-primary: #f6ebd6;
-  --text-secondary: #d7c3a1;
-  --text-muted: #a68f6c;
-  --accent-gold: #dca952;
-  --accent-gold-soft: rgba(220, 169, 82, 0.16);
-  --accent-gold-border: rgba(220, 169, 82, 0.42);
-  --accent-ember: #b94a2c;
-  --accent-ember-bright: #e0764a;
-  --border-default: rgba(220, 169, 82, 0.28);
-  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-}
+  /* Neutral Dark Ink Hierarchy */
+  --text-primary: #f3f4f6;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-faint: #6b7280;
 
-/* 2. Love & Memories — Warm Cream, Soft Rose & Romantic Light */
-[data-theme='love-memories'] {
-  --bg-canvas: #24171d;
-  --bg-canvas-elevated: #301f27;
-  --bg-surface: rgba(48, 31, 39, 0.56);
-  --bg-surface-solid: #301f27;
-  --bg-surface-hover: rgba(62, 40, 51, 0.7);
-  --bg-rail: rgba(29, 19, 24, 0.8);
-  --text-primary: #fdf3f1;
-  --text-secondary: #e5ccd1;
-  --text-muted: #ba9aa2;
-  --accent-gold: #eca2b0;
-  --accent-gold-soft: rgba(236, 162, 176, 0.18);
-  --accent-gold-border: rgba(236, 162, 176, 0.38);
-  --accent-ember: #df8294;
-  --accent-ember-bright: #f7c0ca;
-  --border-default: rgba(236, 162, 176, 0.26);
-  --radius-md: 18px;
-  --radius-lg: 24px;
-}
+  /* Restrained Dark-Mode Warm Accent */
+  --accent-gold: #e0a458;
+  --accent-gold-soft: rgba(224, 164, 88, 0.12);
+  --accent-gold-border: rgba(224, 164, 88, 0.32);
+  --accent-ember: #ea6a38;
+  --accent-ember-bright: #f28252;
+  --accent-ember-glow: rgba(234, 106, 56, 0.16);
+  --accent-bronze: #b8824a;
 
-/* 3. Dark Fantasy — Obsidian Slate, Moonlit Silver & Mystery */
-[data-theme='dark-fantasy'] {
-  --bg-canvas: #070810;
-  --bg-canvas-elevated: #0e101c;
-  --bg-surface: rgba(16, 19, 32, 0.56);
-  --bg-surface-solid: #101320;
-  --bg-surface-hover: rgba(23, 28, 46, 0.7);
-  --bg-rail: rgba(9, 11, 20, 0.82);
-  --text-primary: #ecf0fa;
-  --text-secondary: #b9c4da;
-  --text-muted: #7d8ba6;
-  --accent-gold: #bccce6;
-  --accent-gold-soft: rgba(188, 204, 230, 0.14);
-  --accent-gold-border: rgba(188, 204, 230, 0.34);
-  --accent-ember: #8b7ec4;
-  --accent-ember-bright: #d0daf2;
-  --border-default: rgba(188, 204, 230, 0.22);
-}
+  /* Crisp Dark Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
 
-/* 4. Vintage Cinema — Sepia Film, Amber Glow & Typewriter Heritage */
-[data-theme='vintage-cinema'] {
-  --bg-canvas: #130f0a;
-  --bg-canvas-elevated: #1e1710;
-  --bg-surface: rgba(33, 25, 18, 0.58);
-  --bg-surface-solid: #211912;
-  --bg-surface-hover: rgba(46, 35, 25, 0.72);
-  --bg-rail: rgba(17, 13, 9, 0.82);
-  --text-primary: #f4e7d2;
-  --text-secondary: #d0bc9f;
-  --text-muted: #988367;
-  --accent-gold: #daa058;
-  --accent-gold-soft: rgba(218, 160, 88, 0.16);
-  --accent-gold-border: rgba(218, 160, 88, 0.36);
-  --accent-ember: #c46a34;
-  --accent-ember-bright: #ecab6a;
-  --border-default: rgba(218, 160, 88, 0.25);
-  --font-display: 'Courier Prime', 'Cormorant Garamond', Georgia, serif;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-}
-
-/* 5. Classic Writer — Clean Editorial Charcoal & Refined Ivory */
-[data-theme='classic-writer'] {
-  --bg-canvas: #121316;
-  --bg-canvas-elevated: #191b1f;
-  --bg-surface: rgba(27, 29, 34, 0.6);
-  --bg-surface-solid: #1b1d22;
-  --bg-surface-hover: rgba(36, 39, 46, 0.74);
-  --bg-rail: rgba(16, 17, 20, 0.84);
-  --text-primary: #f6f6f2;
-  --text-secondary: #c7cad1;
-  --text-muted: #8e939e;
-  --accent-gold: #d0cabf;
-  --accent-gold-soft: rgba(208, 202, 191, 0.13);
-  --accent-gold-border: rgba(208, 202, 191, 0.28);
-  --accent-ember: #a2a9b5;
-  --accent-ember-bright: #e6e4de;
-  --border-default: rgba(208, 202, 191, 0.18);
-}
-
-/* ==========================================================================
-   Version 3.1 — Clean Neutral Light Mode Application Appearance
-   Independent of individual document themes ([data-story-theme]).
-   ========================================================================== */
-[data-appearance='light'],
-[data-appearance='light'][data-theme] {
-  --bg-canvas: #f7f5f0;
-  --bg-canvas-elevated: #ffffff;
-  --bg-surface: rgba(255, 255, 255, 0.74);
-  --bg-surface-solid: #ffffff;
-  --bg-surface-hover: rgba(255, 255, 255, 0.9);
-  --bg-surface-subtle: rgba(28, 25, 23, 0.04);
-  --bg-rail: rgba(248, 246, 241, 0.86);
-  --bg-topbar: rgba(250, 248, 244, 0.84);
-  --bg-overlay: rgba(28, 25, 23, 0.54);
-  --glass-border: rgba(28, 25, 23, 0.11);
-  --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-
-  --text-primary: #1c1917;
-  --text-secondary: #44403c;
-  --text-muted: #78716c;
-  --text-faint: #a8a29e;
-
-  --accent-gold: #9a6b24;
-  --accent-gold-soft: rgba(154, 107, 36, 0.12);
-  --accent-gold-border: rgba(154, 107, 36, 0.32);
-  --accent-ember: #c2551f;
-  --accent-ember-bright: #b84b18;
-  --accent-ember-glow: rgba(194, 85, 31, 0.14);
-  --accent-bronze: #7c5625;
-
-  --border-subtle: rgba(28, 25, 23, 0.09);
-  --border-default: rgba(154, 107, 36, 0.22);
-  --border-strong: rgba(154, 107, 36, 0.42);
-
-  --shadow-card: 0 12px 34px rgba(28, 25, 23, 0.07), var(--glass-sheen);
-  --shadow-elevated: 0 18px 46px rgba(28, 25, 23, 0.12), 0 0 0 1px rgba(154, 107, 36, 0.18);
-}
-
-/* ==========================================================================
-   Per-Story Paper Canvas Overrides inside Writing Studio ([data-story-theme])
-   Lets each individual story wear its own manuscript paper atmosphere!
-   ========================================================================== */
-
-/* Ensure writing paper is relative so ThemeAtmosphere watermarks layer cleanly behind text */
-.studio-paper {
-  position: relative;
-}
-
-.studio-paper > *:not(.theme-atmo) {
-  position: relative;
-  z-index: 1;
-}
-
-.studio-paper[data-story-theme='medieval-chronicles'] {
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(139, 94, 39, 0.025) 0px,
-      rgba(139, 94, 39, 0.025) 1px,
-      transparent 1px,
-      transparent 28px
-    ),
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(168, 118, 48, 0.16), transparent 65%),
-    linear-gradient(180deg, #f5ead2 0%, #ebdcb9 100%);
-  border: 3px double rgba(139, 94, 39, 0.54);
-  border-radius: var(--radius-md);
-  margin: 22px auto;
-  box-shadow: inset 0 0 46px rgba(120, 82, 34, 0.2), 0 18px 46px rgba(0, 0, 0, 0.35);
-  color: #2b1e12;
-}
-
-.studio-paper[data-story-theme='medieval-chronicles'] .studio-title-input,
-.studio-paper[data-story-theme='medieval-chronicles'] .studio-prose,
-.studio-paper[data-story-theme='medieval-chronicles'] .studio-prose h1,
-.studio-paper[data-story-theme='medieval-chronicles'] .studio-prose h2 {
-  color: #2b1e12;
-}
-
-.studio-paper[data-story-theme='medieval-chronicles'] .studio-excerpt-input,
-.studio-paper[data-story-theme='medieval-chronicles'] .studio-prose h3 {
-  color: #82531f;
-  border-bottom-color: rgba(130, 83, 31, 0.26);
-}
-
-.studio-paper[data-story-theme='medieval-chronicles'] .studio-prose blockquote {
-  color: #4b3520;
-  border-left-color: #9b6b2f;
-  background: rgba(155, 107, 47, 0.08);
-}
-
-.studio-paper[data-story-theme='love-memories'] {
-  background:
-    radial-gradient(ellipse 70% 45% at 90% 5%, rgba(212, 132, 148, 0.16), transparent 60%),
-    linear-gradient(180deg, #fcf5f2 0%, #f7ebe7 100%);
-  border: 1px solid rgba(184, 104, 120, 0.34);
-  border-radius: var(--radius-lg);
-  margin: 22px auto;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
-  color: #3a232b;
-}
-
-.studio-paper[data-story-theme='love-memories'] .studio-title-input,
-.studio-paper[data-story-theme='love-memories'] .studio-prose,
-.studio-paper[data-story-theme='love-memories'] .studio-prose h1,
-.studio-paper[data-story-theme='love-memories'] .studio-prose h2 {
-  color: #3a232b;
-}
-
-.studio-paper[data-story-theme='love-memories'] .studio-excerpt-input,
-.studio-paper[data-story-theme='love-memories'] .studio-prose h3 {
-  color: #a35465;
-  border-bottom-color: rgba(184, 104, 120, 0.24);
-}
-
-.studio-paper[data-story-theme='love-memories'] .studio-prose blockquote {
-  color: #5b3944;
-  border-left-color: #c27081;
-  background: rgba(194, 112, 129, 0.08);
-}
-
-.studio-paper[data-story-theme='dark-cinematic'] {
-  background:
-    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(214, 169, 85, 0.1), transparent 62%),
-    linear-gradient(180deg, #16131f 0%, #0e0c14 100%);
-  border: 1px solid rgba(214, 169, 85, 0.28);
-  border-radius: var(--radius-md);
-  margin: 22px auto;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
-  color: #f4ece1;
-}
-
-.studio-paper[data-story-theme='dark-cinematic'] .studio-title-input,
-.studio-paper[data-story-theme='dark-cinematic'] .studio-prose,
-.studio-paper[data-story-theme='dark-cinematic'] .studio-prose h1,
-.studio-paper[data-story-theme='dark-cinematic'] .studio-prose h2 {
-  color: #f4ece1;
-}
-
-.studio-paper[data-story-theme='dark-cinematic'] .studio-excerpt-input,
-.studio-paper[data-story-theme='dark-cinematic'] .studio-prose h3 {
-  color: #d6a955;
-  border-bottom-color: rgba(214, 169, 85, 0.24);
-}
-
-.studio-paper[data-story-theme='dark-fantasy'] {
-  background:
-    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(169, 183, 208, 0.11), transparent 62%),
-    linear-gradient(180deg, #10131f 0%, #0b0d16 100%);
-  border: 1px solid rgba(169, 183, 208, 0.28);
-  border-radius: var(--radius-md);
-  margin: 22px auto;
-  box-shadow: inset 0 0 36px rgba(130, 152, 196, 0.08), 0 18px 48px rgba(0, 0, 0, 0.5);
-  color: #ecf0fa;
-}
-
-.studio-paper[data-story-theme='dark-fantasy'] .studio-title-input,
-.studio-paper[data-story-theme='dark-fantasy'] .studio-prose,
-.studio-paper[data-story-theme='dark-fantasy'] .studio-prose h1,
-.studio-paper[data-story-theme='dark-fantasy'] .studio-prose h2 {
-  color: #ecf0fa;
-}
-
-.studio-paper[data-story-theme='dark-fantasy'] .studio-excerpt-input,
-.studio-paper[data-story-theme='dark-fantasy'] .studio-prose h3 {
-  color: #b4c5e0;
-}
-
-.studio-paper[data-story-theme='vintage-cinema'] {
-  background:
-    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(212, 154, 82, 0.12), transparent 65%),
-    linear-gradient(180deg, #1e1711 0%, #16110c 100%);
-  border: 1px solid rgba(212, 154, 82, 0.3);
-  border-radius: var(--radius-sm);
-  margin: 22px auto;
-  box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.42);
-  color: #f4e7d2;
-}
-
-.studio-paper[data-story-theme='vintage-cinema'] .studio-title-input,
-.studio-paper[data-story-theme='vintage-cinema'] .studio-prose,
-.studio-paper[data-story-theme='vintage-cinema'] .studio-prose h1,
-.studio-paper[data-story-theme='vintage-cinema'] .studio-prose h2 {
-  color: #f4e7d2;
-}
-
-.studio-paper[data-story-theme='vintage-cinema'] .studio-excerpt-input,
-.studio-paper[data-story-theme='vintage-cinema'] .studio-prose h3 {
-  color: #daa058;
-}
-
-.studio-paper[data-story-theme='vintage-cinema'] .studio-prose {
-  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
-  font-size: 0.99rem;
-}
-
-.studio-paper[data-story-theme='classic-writer'] {
-  background: #faf9f5;
-  border: 1px solid rgba(51, 65, 85, 0.2);
-  border-radius: var(--radius-sm);
-  margin: 22px auto;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-  color: #1e232a;
-}
-
-.studio-paper[data-story-theme='classic-writer'] .studio-title-input,
-.studio-paper[data-story-theme='classic-writer'] .studio-prose,
-.studio-paper[data-story-theme='classic-writer'] .studio-prose h1,
-.studio-paper[data-story-theme='classic-writer'] .studio-prose h2 {
-  color: #1e232a;
-}
-
-.studio-paper[data-story-theme='classic-writer'] .studio-excerpt-input,
-.studio-paper[data-story-theme='classic-writer'] .studio-prose h3 {
-  color: #475569;
-  border-bottom-color: rgba(51, 65, 85, 0.16);
-}
-
-.studio-paper[data-story-theme='classic-writer'] .studio-prose blockquote {
-  color: #334155;
-  border-left-color: #64748b;
-  background: rgba(71, 85, 105, 0.06);
+  /* Clean Structural Dark Shadows */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.22);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.45);
 }

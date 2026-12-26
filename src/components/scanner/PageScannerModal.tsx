@@ -7,7 +7,6 @@ import {
   FileUp,
   Image as ImageIcon,
   Loader2,
-  Palette,
   Plus,
   ScanText,
   ShieldCheck,
@@ -19,8 +18,6 @@ import { useNavigate } from 'react-router-dom';
 import { useScanner, type ScanTarget } from '../../context/ScannerContext';
 import { useLibrary } from '../../context/LibraryContext';
 import { useScreenplays } from '../../context/ScreenplayContext';
-import { useSettings } from '../../context/SettingsContext';
-import { ALL_THEMES, type StoryThemeId } from '../../config/themes';
 import { countWords, LIBRARY_CATEGORIES, parseTagsInput } from '../../types/library';
 import {
   createBlockId,
@@ -61,7 +58,6 @@ export function PageScannerModal() {
   const { scannerOpen, defaultTarget, closeScanner } = useScanner();
   const { createEntry } = useLibrary();
   const { createScreenplay } = useScreenplays();
-  const { preferences, setGlobalTheme } = useSettings();
   const navigate = useNavigate();
 
   const pdfInputRef = useRef<HTMLInputElement | null>(null);
@@ -69,7 +65,6 @@ export function PageScannerModal() {
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
 
   const [target, setTarget] = useState<ScanTarget>(defaultTarget);
-  const [selectedTheme, setSelectedTheme] = useState<StoryThemeId>(preferences.globalTheme);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileKind, setFileKind] = useState<'pdf' | 'image' | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -90,7 +85,6 @@ export function PageScannerModal() {
   useEffect(() => {
     if (scannerOpen) {
       setTarget(defaultTarget);
-      setSelectedTheme(preferences.globalTheme);
       setSelectedFile(null);
       setFileKind(null);
       setPreviewUrl(null);
@@ -105,7 +99,7 @@ export function PageScannerModal() {
       setLibDraft(null);
       setScriptDraft(null);
     }
-  }, [scannerOpen, defaultTarget, preferences.globalTheme]);
+  }, [scannerOpen, defaultTarget]);
 
   useEffect(() => {
     return () => {
@@ -341,7 +335,6 @@ export function PageScannerModal() {
         excerpt: libDraft.excerpt.trim(),
         content: libDraft.content.trim(),
         richContent: plainTextToRichHtml(libDraft.content),
-        themeId: selectedTheme,
         tags: parseTagsInput(libDraft.tagsInput),
       });
       closeScanner();
@@ -371,10 +364,6 @@ export function PageScannerModal() {
           blocks: finalBlocks,
         }
       );
-
-      if (selectedTheme !== preferences.globalTheme) {
-        setGlobalTheme(selectedTheme);
-      }
 
       closeScanner();
       navigate(`/screenplay/${encodeURIComponent(created.id)}`);
@@ -683,33 +672,6 @@ export function PageScannerModal() {
                 />
               </div>
 
-              {/* Step 4: Theme Picker */}
-              <fieldset className="import-theme-picker">
-                <legend className="field-label">
-                  <Palette size={13} aria-hidden="true" /> Apply story theme
-                </legend>
-                <div className="import-theme-grid">
-                  {ALL_THEMES.map((theme) => (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      className={`import-theme-chip ${
-                        selectedTheme === theme.id ? 'import-theme-chip--active' : ''
-                      }`}
-                      onClick={() => setSelectedTheme(theme.id)}
-                      aria-pressed={selectedTheme === theme.id}
-                    >
-                      <span
-                        className="import-theme-swatch"
-                        style={{ backgroundColor: theme.swatches.accent }}
-                        aria-hidden="true"
-                      />
-                      <span>{theme.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-
               <div className="scanner-result__footer">
                 <button
                   type="button"
@@ -820,33 +782,6 @@ export function PageScannerModal() {
                   <span>Add Block</span>
                 </button>
               </div>
-
-              {/* Step 4: Theme Picker */}
-              <fieldset className="import-theme-picker">
-                <legend className="field-label">
-                  <Palette size={13} aria-hidden="true" /> Apply studio theme
-                </legend>
-                <div className="import-theme-grid">
-                  {ALL_THEMES.map((theme) => (
-                    <button
-                      key={theme.id}
-                      type="button"
-                      className={`import-theme-chip ${
-                        selectedTheme === theme.id ? 'import-theme-chip--active' : ''
-                      }`}
-                      onClick={() => setSelectedTheme(theme.id)}
-                      aria-pressed={selectedTheme === theme.id}
-                    >
-                      <span
-                        className="import-theme-swatch"
-                        style={{ backgroundColor: theme.swatches.accent }}
-                        aria-hidden="true"
-                      />
-                      <span>{theme.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
 
               <div className="scanner-result__footer">
                 <button

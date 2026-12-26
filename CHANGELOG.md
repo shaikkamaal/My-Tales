@@ -13,8 +13,8 @@ All notable changes to **My Tales** are documented in this file following its it
 
 ### Bioscope Edition (`/bioscope`)
 - Added an optional **Bioscope Edition** immersive vintage-book experience accessible from the Dashboard, sidebar, TopBar, and Settings (Standard My Tales remains the default experience).
-- Built **Scene 1 & 2 (Wooden Desk & 3D Book-Opening Animation):** Warm wooden writing desk with a tactile burnt-orange hardcover book featuring the exact supplied official **Bioscope** logo medallion, unhurried silent CSS 3D cover-opening & quote-inscribed turning pages, **Skip Animation**, and automatic **Reduced Motion** support.
-- Built **Scene 3 (Open-Book Dashboard) & Sticky-Note Navigation:** Two-page warm ivory open-book spread with 6 colourful physical sticky-note tabs (**Orange** Home, **Yellow** Writing Studio, **Blue** Screenplay Studio, **Pink** My Projects, **Green** Characters & Notes, **Red** Daily Inspiration), silent directional 3D page-turn flips inscribed with rotating writer quotes, responsive mobile horizontal sticky-tab strip, and minimal single-sketch page-only themes strictly for Writing Studio and Screenplay Studio papers.
+- Built **Scene 1 & 2 (Wooden Desk & Revolving Reel-to-Book Opening):** Warm wooden writing desk where the official **Bioscope** logo's outer film-strip reel revolves before sticking onto a clean burnt-orange hardcover book, which then opens smoothly with plain ivory turning pages (skippable anytime and Reduced Motion compatible).
+- Built **Scene 3 (Open-Book Dashboard) & Sticky-Note Navigation:** Two-page warm ivory open-book spread with 6 colourful physical sticky-note tabs (**Orange** Home, **Yellow** Writing Studio, **Blue** Screenplay Studio, **Pink** My Projects, **Green** Characters & Notes, **Red** Daily Inspiration), clean plain directional 3D page-turn flips, responsive mobile horizontal sticky-tab strip, and minimal single-sketch page-only themes strictly for Writing Studio and Screenplay Studio papers.
 
 ---
 

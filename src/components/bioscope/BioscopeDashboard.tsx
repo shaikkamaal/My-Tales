@@ -121,12 +121,9 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
     key: number;
     direction: 'forward' | 'backward';
     active: boolean;
-    quoteText: string;
-    quoteAttribution: string;
-  }>({ key: 0, direction: 'forward', active: false, quoteText: '', quoteAttribution: '' });
+  }>({ key: 0, direction: 'forward', active: false });
   const swapTimerRef = useRef<number | null>(null);
   const endTimerRef = useRef<number | null>(null);
-  const turnQuoteCounterRef = useRef<number>(0);
 
   useEffect(() => {
     return () => {
@@ -175,25 +172,20 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
     if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
     if (endTimerRef.current !== null) window.clearTimeout(endTimerRef.current);
 
-    const nextTurnQuote = quotes[turnQuoteCounterRef.current % quotes.length];
-    turnQuoteCounterRef.current += 1;
-
     setTurnState((prev) => ({
       key: prev.key + 1,
       direction,
       active: true,
-      quoteText: nextTurnQuote.text,
-      quoteAttribution: nextTurnQuote.attribution,
     }));
 
-    // Swap visible spread cleanly at the vertical midpoint of the 3D turning leaf
+    // Swap visible spread cleanly at the vertical midpoint of the plain turning ivory leaf
     swapTimerRef.current = window.setTimeout(() => {
       setDisplayedTab(nextTab);
-    }, 460);
+    }, 310);
 
     endTimerRef.current = window.setTimeout(() => {
       setTurnState((prev) => ({ ...prev, active: false }));
-    }, 1020);
+    }, 740);
   };
 
   const openStoryInBioscope = (id: string) => {
@@ -414,15 +406,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
                 className={`bioscope-page-turn-stage bioscope-page-turn-stage--${turnState.direction}`}
                 aria-hidden="true"
               >
-                <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--primary">
-                  <div className="bioscope-turn-quote">
-                    <span className="bioscope-turn-quote__eyebrow">MY TALES</span>
-                    <p className="bioscope-turn-quote__text">“{turnState.quoteText}”</p>
-                    <span className="bioscope-turn-quote__attr">
-                      — {turnState.quoteAttribution}
-                    </span>
-                  </div>
-                </div>
+                <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--primary" />
                 <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--trail" />
               </div>
             )}

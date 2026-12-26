@@ -8,36 +8,30 @@ interface BioscopeBookIntroProps {
 
 type IntroPhase = 'reel' | 'stick' | 'opening' | 'fading';
 
-const OPENING_LEAF_QUOTES = [
-  '“Every grand story begins with a single honest sentence.”',
-  '“Write what lingers in your mind long after the room falls quiet.”',
-  '“A blank page is not empty — it is waiting for your voice.”',
-];
-
 export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
   const [phase, setPhase] = useState<IntroPhase>('reel');
   const logoUrl = `${import.meta.env.BASE_URL}bioscope/bioscope-logo.jpg`;
 
   useEffect(() => {
-    // 1. Logo appears & outer film-strip reel revolves (0ms – 1750ms)
-    // 2. Simple orange book emerges & logo sticks cleanly onto cover (1750ms – 2850ms)
+    // 1. Official Bioscope logo appears & outer film-strip reel revolves (0ms – 1750ms)
+    // 2. Simple orange book rises & logo sticks firmly onto cover (1750ms – 2800ms)
     const tStick = window.setTimeout(() => {
       setPhase('stick');
     }, 1750);
 
-    // 3. Orange book (with stuck Bioscope logo) opens smoothly & pages turn (2850ms – 5550ms)
+    // 3. Orange book opens smoothly with plain ivory turning leaves (2800ms – 5200ms)
     const tOpen = window.setTimeout(() => {
       setPhase('opening');
-    }, 2850);
+    }, 2800);
 
     // 4. Smooth transition into the open-book dashboard
     const tFade = window.setTimeout(() => {
       setPhase('fading');
-    }, 5550);
+    }, 5100);
 
     const tDone = window.setTimeout(() => {
       onComplete();
-    }, 6100);
+    }, 5600);
 
     return () => {
       window.clearTimeout(tStick);
@@ -64,7 +58,7 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
       role="region"
       aria-label="Bioscope Edition opening sequence"
     >
-      {/* Top Desk Bar (Silent, clean controls) */}
+      {/* Top Desk Bar */}
       <div className="bioscope-intro__controls">
         <Link to="/" className="bioscope-desk-pill">
           <ArrowLeft size={14} aria-hidden="true" />
@@ -93,7 +87,7 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
           {/* Ambient shadow on wooden desk */}
           <div className="bioscope-book-3d__desk-shadow" aria-hidden="true" />
 
-          {/* Simple Back Board & Ivory Page Block with Peeking Sticky Notes */}
+          {/* Back Board & Plain Ivory Page Block with Peeking Sticky Notes */}
           <div className="bioscope-book-3d__back">
             <div className="bioscope-intro-stickies" aria-hidden="true">
               <span className="bioscope-intro-sticky bioscope-intro-sticky--orange" />
@@ -104,23 +98,14 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
               <span className="bioscope-intro-sticky bioscope-intro-sticky--red" />
             </div>
 
-            <div className="bioscope-book-3d__inner-page">
-              <span className="bioscope-inner-eyebrow">MY TALES · BIOSCOPE EDITION</span>
-              <h2 className="bioscope-inner-heading">Every Page Holds a Story</h2>
-            </div>
+            <div className="bioscope-book-3d__inner-page" aria-hidden="true" />
             <div className="bioscope-book-3d__page-edges" aria-hidden="true" />
           </div>
 
-          {/* Three Turning Ivory Leaves with Inspirational Writer Quotes */}
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--1" aria-hidden="true">
-            <p className="bioscope-leaf-quote">{OPENING_LEAF_QUOTES[0]}</p>
-          </div>
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--2" aria-hidden="true">
-            <p className="bioscope-leaf-quote">{OPENING_LEAF_QUOTES[1]}</p>
-          </div>
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--3" aria-hidden="true">
-            <p className="bioscope-leaf-quote">{OPENING_LEAF_QUOTES[2]}</p>
-          </div>
+          {/* Three Plain Warm-Ivory Turning Leaves */}
+          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--1" aria-hidden="true" />
+          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--2" aria-hidden="true" />
+          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--3" aria-hidden="true" />
 
           {/* Simple Clean Burnt-Orange Hardcover Cover */}
           <div className="bioscope-book-3d__cover">
@@ -128,17 +113,15 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
               <div className="bioscope-simple-spine" aria-hidden="true" />
 
               <div className="bioscope-simple-cover-body">
-                {/* Official Bioscope Logo — Outer film-strip reel revolves, then sticks firmly onto cover */}
+                {/* Official Bioscope Logo — Outer film-strip reel revolves, then sticks onto cover */}
                 <div className="bioscope-emblem-stage">
                   <div className="bioscope-emblem">
-                    {/* Layer 1: Exact official logo — outer film-strip reel revolves smoothly */}
                     <img
                       src={logoUrl}
                       alt=""
                       aria-hidden="true"
                       className="bioscope-emblem__reel"
                     />
-                    {/* Layer 2: Exact same official logo clipped to inner red disc — stays upright & steady */}
                     <img
                       src={logoUrl}
                       alt="Bioscope — The Broadway VIT-AP official logo"
@@ -151,13 +134,8 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
               </div>
             </div>
 
-            {/* Clean Warm Ivory Inner Endpaper */}
-            <div className="bioscope-book-3d__cover-back" aria-hidden="true">
-              <div className="bioscope-endpaper-plate">
-                <span>EX LIBRIS</span>
-                <strong>MY TALES</strong>
-              </div>
-            </div>
+            {/* Clean Plain Warm-Ivory Inner Endpaper */}
+            <div className="bioscope-book-3d__cover-back" aria-hidden="true" />
           </div>
         </div>
 

@@ -84,8 +84,11 @@
 
 .bioscope-intro {
   justify-content: space-between;
-  padding: 20px 28px 32px;
-  transition: opacity 580ms ease;
+  height: 100vh;
+  max-height: 100vh;
+  padding: 16px 24px 20px;
+  overflow: hidden;
+  transition: opacity 520ms ease;
 }
 
 .bioscope-intro--fading {
@@ -110,32 +113,35 @@
 
 .bioscope-stage {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 18px;
   perspective: 1800px;
-  padding: 16px 0;
+  padding: 8px 0;
 }
 
+/* Viewport-safe hardcover proportions: NEVER clipped top or bottom on any screen */
 .bioscope-book-3d {
   position: relative;
-  width: min(335px, 80vw);
-  aspect-ratio: 3 / 4.1;
+  width: min(300px, 72vw, 44vh);
+  aspect-ratio: 3 / 4;
+  flex-shrink: 0;
   transform-style: preserve-3d;
   cursor: pointer;
   transform: rotateX(4deg) rotateY(0deg) scale(1);
-  transition: transform 1550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bioscope-intro--stick .bioscope-book-3d {
-  transform: rotateX(10deg) rotateY(-8deg) scale(0.98);
+  transform: rotateX(8deg) rotateY(-6deg) scale(0.98);
 }
 
 .bioscope-intro--opening .bioscope-book-3d,
 .bioscope-intro--fading .bioscope-book-3d {
-  transform: rotateX(5deg) rotateY(0deg) translateX(24%) scale(1.06);
+  transform: rotateX(4deg) rotateY(0deg) translateX(24%) scale(1.02);
 }
 
 /* During Phase 1 (reel), hide book boards so ONLY the revolving Bioscope logo shines on the desk */
@@ -256,34 +262,20 @@
 .bioscope-intro-sticky--green { background: #54bf78; transform: rotate(-1.5deg); }
 .bioscope-intro-sticky--red { background: #d95043; transform: rotate(1deg); }
 
-/* Slow, Majestic 3D Turning Pages during Opening (with printed writer quotes) */
+/* Plain Warm-Ivory 3D Turning Pages during Opening */
 .bioscope-book-3d__leaf {
   position: absolute;
   top: 10px;
   bottom: 10px;
   left: 14px;
   right: 12px;
-  padding: 28px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   border-radius: 2px 8px 8px 2px;
   background: linear-gradient(90deg, #e7d9bc 0%, #faf3e4 16%, #f4ead4 100%);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
   transform-origin: left center;
   transform: rotateY(0deg);
-  transition: transform 1480ms cubic-bezier(0.28, 0.08, 0.22, 1);
+  transition: transform 1320ms cubic-bezier(0.28, 0.08, 0.22, 1);
   pointer-events: none;
-}
-
-.bioscope-leaf-quote {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.08rem;
-  line-height: 1.5;
-  color: #4a3728;
-  max-width: 22ch;
 }
 
 .bioscope-intro--opening .bioscope-book-3d__leaf--1,
@@ -362,37 +354,39 @@
 
 .bioscope-simple-cover-body {
   flex: 1;
+  min-width: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding: 28px 22px;
+  gap: 18px;
+  padding: 22px 18px;
 }
 
 /* Bioscope Logo Container — hovers large while reel revolves, then presses & sticks firmly onto book */
 .bioscope-emblem-stage {
-  width: 72%;
+  width: 68%;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   transform: scale(1) translateZ(0);
-  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1), filter 780ms ease;
+  transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1), filter 740ms ease;
 }
 
 .bioscope-intro--reel .bioscope-emblem-stage {
-  transform: scale(1.26) translateZ(46px);
-  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.65));
+  transform: scale(1.22) translateZ(40px);
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.62));
 }
 
 .bioscope-intro--stick .bioscope-emblem-stage {
-  animation: bioscopeLogoStick 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: bioscopeLogoStick 740ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes bioscopeLogoStick {
   0% {
-    transform: scale(1.26) translateZ(46px);
-    filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.65));
+    transform: scale(1.22) translateZ(40px);
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.62));
   }
   72% {
     transform: scale(0.95) translateZ(0px);
@@ -529,8 +523,9 @@
   height: 34px;
   border-radius: 50%;
   object-fit: cover;
+  transform: scale(1.04);
   border: 1.5px solid rgba(230, 179, 104, 0.75);
-  background: #000000;
+  background: #140806;
 }
 
 .bioscope-topbar__title {
@@ -719,15 +714,11 @@
   top: 0;
   bottom: 0;
   width: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 36px 42px;
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(120, 92, 56, 0.025) 0px,
-      rgba(120, 92, 56, 0.025) 1px,
+      rgba(120, 92, 56, 0.022) 0px,
+      rgba(120, 92, 56, 0.022) 1px,
       transparent 1px,
       transparent 28px
     ),
@@ -738,56 +729,22 @@
   border-radius: 0 8px 8px 0;
 }
 
-.bioscope-turn-quote {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 12px;
-  max-width: 34ch;
-  padding: 24px 26px;
-  border-top: 1px solid rgba(155, 31, 20, 0.24);
-  border-bottom: 1px solid rgba(155, 31, 20, 0.24);
-}
-
-.bioscope-turn-quote__eyebrow {
-  font-family: var(--font-brand);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: var(--bio-red);
-}
-
-.bioscope-turn-quote__text {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(1.2rem, 1.8vw, 1.52rem);
-  line-height: 1.48;
-  color: var(--bio-ink);
-}
-
-.bioscope-turn-quote__attr {
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-  color: var(--bio-ink-soft);
-}
-
-/* Forward turn: right page lifts and turns smoothly over spine to left */
+/* Forward turn: right plain ivory page lifts and turns smoothly over spine to left */
 .bioscope-page-turn-stage--forward .bioscope-page-turn-leaf {
   left: 50%;
   transform-origin: left center;
 }
 
 .bioscope-page-turn-stage--forward .bioscope-page-turn-leaf--primary {
-  animation: bioscopeFlipForward 960ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
+  animation: bioscopeFlipForward 680ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
 }
 
 .bioscope-page-turn-stage--forward .bioscope-page-turn-leaf--trail {
   opacity: 0.68;
-  animation: bioscopeFlipForward 920ms 95ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
+  animation: bioscopeFlipForward 650ms 70ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
 }
 
-/* Backward turn: left page lifts and turns smoothly over spine to right */
+/* Backward turn: left plain ivory page lifts and turns smoothly over spine to right */
 .bioscope-page-turn-stage--backward .bioscope-page-turn-leaf {
   left: 0;
   transform-origin: right center;
@@ -798,12 +755,12 @@
 }
 
 .bioscope-page-turn-stage--backward .bioscope-page-turn-leaf--primary {
-  animation: bioscopeFlipBackward 960ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
+  animation: bioscopeFlipBackward 680ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
 }
 
 .bioscope-page-turn-stage--backward .bioscope-page-turn-leaf--trail {
   opacity: 0.68;
-  animation: bioscopeFlipBackward 920ms 95ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
+  animation: bioscopeFlipBackward 650ms 70ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
 }
 
 @keyframes bioscopeFlipForward {

@@ -470,17 +470,17 @@ export const LEARN_TRACKS: LearnTrack[] = [
         actionLink: { label: 'Open Creative Library', to: '/library' },
       },
       {
-        id: 'wt-themes',
-        title: 'Theme Gallery',
-        subtitle: 'Six distinct literary atmospheres',
+        id: 'wt-bioscope',
+        title: 'Bioscope Edition',
+        subtitle: 'An optional vintage-book creative experience on a wooden desk',
         summary:
-          'Switch between Dark Cinematic, Medieval Chronicles, Love & Memories, Dark Fantasy, Vintage Cinema, and Classic Writer — each with bespoke custom SVG watermarks and typography.',
+          'Switch into Bioscope Edition anytime from the Dashboard, sidebar, or top bar. Open the burnt-orange vintage book with the official Bioscope emblem, flip pages using colourful sticky-note tabs, and access all your existing stories, screenplays, and characters without leaving the book.',
         keyPoints: [
-          'Themes apply across the workspace, Writing Studio paper, and Screenplay Studio sheet.',
-          'Changing a theme never modifies your underlying story or screenplay content.',
-          'Enable Clean Writing Mode in Settings or Theme Gallery whenever you want zero ornaments.',
+          'Optional experience — Standard Light Mode and Dark Mode remain the clean default.',
+          'Uses the exact same IndexedDB storage as Standard My Tales; switch back and forth anytime without losing work.',
+          'Includes Skip Animation, Reduced Motion support, and a mute/unmute toggle for subtle page-turning audio.',
         ],
-        actionLink: { label: 'Explore Theme Gallery', to: '/themes' },
+        actionLink: { label: 'Open Bioscope Edition', to: '/bioscope' },
       },
       {
         id: 'wt-connections',

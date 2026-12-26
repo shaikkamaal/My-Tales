@@ -3,7 +3,6 @@ import { Check, Clapperboard, CloudOff, FileUp, Loader2, PanelLeft, Plus } from 
 import { useNavigate, useParams } from 'react-router-dom';
 import { useScreenplays } from '../context/ScreenplayContext';
 import { useScanner } from '../context/ScannerContext';
-import { useSettings } from '../context/SettingsContext';
 import {
   SCREENPLAY_ELEMENT_MAP,
   countScreenplayWords,
@@ -18,7 +17,6 @@ import { SceneNavigator } from '../components/screenplay/SceneNavigator';
 import { ScreenplayToolbar } from '../components/screenplay/ScreenplayToolbar';
 import { ScreenplayEditor } from '../components/screenplay/ScreenplayEditor';
 import { ExportMenu } from '../components/shared/ExportMenu';
-import { ThemeAtmosphere } from '../components/themes/ThemeAtmosphere';
 import './ScreenplayStudio.css';
 
 type SaveStatus = 'saved' | 'dirty' | 'saving' | 'error';
@@ -33,8 +31,20 @@ interface PendingScriptDraft {
   blocks: ScreenplayBlock[];
 }
 
-export function ScreenplayStudioPage() {
-  const { scriptId } = useParams<{ scriptId?: string }>();
+export interface ScreenplayStudioPageProps {
+  /** Optional explicit screenplay ID override (used when embedded inside Bioscope Edition). */
+  embeddedScriptId?: string | null;
+  /** Optional callback when selecting/creating a screenplay in embedded mode. */
+  onSelectEmbeddedScript?: (id: string | null) => void;
+}
+
+export function ScreenplayStudioPage({
+  embeddedScriptId,
+  onSelectEmbeddedScript,
+}: ScreenplayStudioPageProps = {}) {
+  const { scriptId: routeScriptId } = useParams<{ scriptId?: string }>();
+  const scriptId = embeddedScriptId !== undefined ? embeddedScriptId ?? undefined : routeScriptId;
+  const isEmbedded = embeddedScriptId !== undefined;
   const navigate = useNavigate();
   const {
     screenplays,
@@ -45,7 +55,6 @@ export function ScreenplayStudioPage() {
     markScreenplayOpened,
   } = useScreenplays();
   const { openScanner } = useScanner();
-  const { preferences } = useSettings();
 
   const [focusMode, setFocusMode] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -194,7 +203,11 @@ export function ScreenplayStudioPage() {
     await flushPendingSave();
     const created = await createScreenplay('Untitled Screenplay');
     setMobileNavOpen(false);
-    navigate(`/screenplay/${encodeURIComponent(created.id)}`);
+    if (isEmbedded && onSelectEmbeddedScript) {
+      onSelectEmbeddedScript(created.id);
+    } else {
+      navigate(`/screenplay/${encodeURIComponent(created.id)}`);
+    }
     if (created.blocks[0]) {
       setTimeout(() => requestFocus(created.blocks[0].id, 'end'), 60);
     }
@@ -207,7 +220,11 @@ export function ScreenplayStudioPage() {
     }
     await flushPendingSave();
     setMobileNavOpen(false);
-    navigate(`/screenplay/${encodeURIComponent(id)}`);
+    if (isEmbedded && onSelectEmbeddedScript) {
+      onSelectEmbeddedScript(id);
+    } else {
+      navigate(`/screenplay/${encodeURIComponent(id)}`);
+    }
   };
 
   const handleDeleteScript = async (id: string) => {
@@ -221,7 +238,11 @@ export function ScreenplayStudioPage() {
     }
     await removeScreenplay(id);
     if (id === scriptId) {
-      navigate('/screenplay', { replace: true });
+      if (isEmbedded && onSelectEmbeddedScript) {
+        onSelectEmbeddedScript(null);
+      } else {
+        navigate('/screenplay', { replace: true });
+      }
     }
   };
 
@@ -469,12 +490,7 @@ export function ScreenplayStudioPage() {
 
             {/* Screenplay Title Header + Structured Sheet */}
             <div className="sp-sheet-scroll">
-              <div className="sp-sheet" data-screenplay-theme={preferences.globalTheme}>
-                <ThemeAtmosphere
-                  themeId={preferences.globalTheme}
-                  surface="paper"
-                  disabled={preferences.cleanWritingMode}
-                />
+              <div className="sp-sheet">
                 <div className="sp-title-block">
                   <input
                     type="text"

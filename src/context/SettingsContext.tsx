@@ -7,31 +7,27 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { THEME_MAP, type StoryThemeId } from '../config/themes';
 
 const PREFERENCES_STORAGE_KEY = 'my-tales:preferences:v1';
 
 export type AppAppearance = 'light' | 'dark';
 
 export interface AppPreferences {
-  /** Independent application appearance (defaults to clean, neutral light mode). */
+  /** Standard My Tales appearance (defaults to clean neutral Light Mode). */
   appearance: AppAppearance;
-  /** Controls whether the Fire-Dragon "MY TALES" brand reveal plays on initial launch. */
+  /** Optional Fire-Dragon brand reveal on initial launch (disabled by default in V4 for instant launch). */
   showOpeningReveal: boolean;
-  /** Controls whether theme-specific transitions play when applying/entering a themed story. */
-  showThemeTransitions: boolean;
-  /** Reduces/hides decorative theme watermarks for distraction-free drafting. */
-  cleanWritingMode: boolean;
-  /** Optional creative watermark & accent atmosphere (independent of per-document themes). */
-  globalTheme: StoryThemeId;
+  /** Enables subtle synthesized page-turning sound effects inside Bioscope Edition. */
+  bioscopeSoundEnabled: boolean;
+  /** Skips the automatic Bioscope cover-opening animation on entry when enabled. */
+  bioscopeSkipIntro: boolean;
 }
 
 const DEFAULT_PREFERENCES: AppPreferences = {
   appearance: 'light',
-  showOpeningReveal: true,
-  showThemeTransitions: true,
-  cleanWritingMode: false,
-  globalTheme: 'classic-writer',
+  showOpeningReveal: false,
+  bioscopeSoundEnabled: true,
+  bioscopeSkipIntro: false,
 };
 
 function readStoredPreferences(): AppPreferences {
@@ -43,34 +39,24 @@ function readStoredPreferences(): AppPreferences {
       parsed.appearance === 'dark' || parsed.appearance === 'light'
         ? parsed.appearance
         : DEFAULT_PREFERENCES.appearance;
-    const validTheme: StoryThemeId =
-      parsed.globalTheme && parsed.globalTheme in THEME_MAP
-        ? parsed.globalTheme
-        : DEFAULT_PREFERENCES.globalTheme;
     return {
       appearance: validAppearance,
       showOpeningReveal:
         typeof parsed.showOpeningReveal === 'boolean'
           ? parsed.showOpeningReveal
           : DEFAULT_PREFERENCES.showOpeningReveal,
-      showThemeTransitions:
-        typeof parsed.showThemeTransitions === 'boolean'
-          ? parsed.showThemeTransitions
-          : DEFAULT_PREFERENCES.showThemeTransitions,
-      cleanWritingMode:
-        typeof parsed.cleanWritingMode === 'boolean'
-          ? parsed.cleanWritingMode
-          : DEFAULT_PREFERENCES.cleanWritingMode,
-      globalTheme: validTheme,
+      bioscopeSoundEnabled:
+        typeof parsed.bioscopeSoundEnabled === 'boolean'
+          ? parsed.bioscopeSoundEnabled
+          : DEFAULT_PREFERENCES.bioscopeSoundEnabled,
+      bioscopeSkipIntro:
+        typeof parsed.bioscopeSkipIntro === 'boolean'
+          ? parsed.bioscopeSkipIntro
+          : DEFAULT_PREFERENCES.bioscopeSkipIntro,
     };
   } catch {
     return DEFAULT_PREFERENCES;
   }
-}
-
-export interface ThemeTransitionRequest {
-  themeId: StoryThemeId;
-  nonce: number;
 }
 
 interface SettingsContextValue {
@@ -79,14 +65,10 @@ interface SettingsContextValue {
   setAppearance: (appearance: AppAppearance) => void;
   toggleAppearance: () => void;
   setShowOpeningReveal: (enabled: boolean) => void;
-  setShowThemeTransitions: (enabled: boolean) => void;
-  setCleanWritingMode: (enabled: boolean) => void;
-  setGlobalTheme: (themeId: StoryThemeId) => void;
+  setBioscopeSoundEnabled: (enabled: boolean) => void;
+  setBioscopeSkipIntro: (enabled: boolean) => void;
   replayIntroNonce: number;
   triggerIntroReplay: () => void;
-  activeThemeTransition: ThemeTransitionRequest | null;
-  triggerThemeTransition: (themeId: StoryThemeId) => void;
-  clearThemeTransition: () => void;
 }
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
@@ -94,8 +76,6 @@ const SettingsContext = createContext<SettingsContextValue | null>(null);
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState<AppPreferences>(readStoredPreferences);
   const [replayIntroNonce, setReplayIntroNonce] = useState(0);
-  const [activeThemeTransition, setActiveThemeTransition] =
-    useState<ThemeTransitionRequest | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,12 +91,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
-  // Apply independent application appearance & workspace theme to <html>
+  // Apply clean neutral Light / Dark appearance to <html>
   useEffect(() => {
     document.documentElement.setAttribute('data-appearance', preferences.appearance);
-    document.documentElement.setAttribute('data-theme', preferences.globalTheme);
+    document.documentElement.removeAttribute('data-theme');
     document.documentElement.style.colorScheme = preferences.appearance;
-  }, [preferences.appearance, preferences.globalTheme]);
+  }, [preferences.appearance]);
 
   useEffect(() => {
     try {
@@ -141,33 +121,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     setPreferences((prev) => ({ ...prev, showOpeningReveal: enabled }));
   }, []);
 
-  const setShowThemeTransitions = useCallback((enabled: boolean) => {
-    setPreferences((prev) => ({ ...prev, showThemeTransitions: enabled }));
+  const setBioscopeSoundEnabled = useCallback((enabled: boolean) => {
+    setPreferences((prev) => ({ ...prev, bioscopeSoundEnabled: enabled }));
   }, []);
 
-  const setCleanWritingMode = useCallback((enabled: boolean) => {
-    setPreferences((prev) => ({ ...prev, cleanWritingMode: enabled }));
+  const setBioscopeSkipIntro = useCallback((enabled: boolean) => {
+    setPreferences((prev) => ({ ...prev, bioscopeSkipIntro: enabled }));
   }, []);
-
-  const triggerThemeTransition = useCallback(
-    (themeId: StoryThemeId) => {
-      if (!preferences.showThemeTransitions || prefersReducedMotion) return;
-      setActiveThemeTransition((prev) => ({ themeId, nonce: (prev?.nonce ?? 0) + 1 }));
-    },
-    [preferences.showThemeTransitions, prefersReducedMotion]
-  );
-
-  const clearThemeTransition = useCallback(() => {
-    setActiveThemeTransition(null);
-  }, []);
-
-  const setGlobalTheme = useCallback(
-    (themeId: StoryThemeId) => {
-      setPreferences((prev) => ({ ...prev, globalTheme: themeId }));
-      triggerThemeTransition(themeId);
-    },
-    [triggerThemeTransition]
-  );
 
   const triggerIntroReplay = useCallback(() => {
     setReplayIntroNonce((n) => n + 1);
@@ -180,14 +140,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setAppearance,
       toggleAppearance,
       setShowOpeningReveal,
-      setShowThemeTransitions,
-      setCleanWritingMode,
-      setGlobalTheme,
+      setBioscopeSoundEnabled,
+      setBioscopeSkipIntro,
       replayIntroNonce,
       triggerIntroReplay,
-      activeThemeTransition,
-      triggerThemeTransition,
-      clearThemeTransition,
     }),
     [
       preferences,
@@ -195,14 +151,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setAppearance,
       toggleAppearance,
       setShowOpeningReveal,
-      setShowThemeTransitions,
-      setCleanWritingMode,
-      setGlobalTheme,
+      setBioscopeSoundEnabled,
+      setBioscopeSkipIntro,
       replayIntroNonce,
       triggerIntroReplay,
-      activeThemeTransition,
-      triggerThemeTransition,
-      clearThemeTransition,
     ]
   );
 

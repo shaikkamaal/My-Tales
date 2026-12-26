@@ -28,6 +28,9 @@ const RECOVERY_SNAPSHOT_KEY = 'my-tales:recovery-snapshot';
 export interface BackupPreferencesSnapshot {
   appearance?: 'light' | 'dark';
   showOpeningReveal?: boolean;
+  bioscopeSoundEnabled?: boolean;
+  bioscopeSkipIntro?: boolean;
+  /** Legacy fields preserved for v1-v3 backup compatibility. */
   showThemeTransitions?: boolean;
   cleanWritingMode?: boolean;
   globalTheme?: string;
@@ -105,7 +108,7 @@ export async function buildBackupSnapshot(): Promise<MyTalesBackupPayload> {
   return {
     app: 'My Tales',
     schemaVersion: 1,
-    appVersion: '3.4.0',
+    appVersion: '4.0.0',
     exportedAt: new Date().toISOString(),
     preferences,
     data: {

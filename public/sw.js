@@ -1,8 +1,8 @@
 // Isolated V3 app-shell cache prefix. Activate cleanup ONLY deletes older
 // `my-tales-v3-cache-*` keys so downloaded Whisper models (`transformers-cache`)
 // and production v1/v2 caches are never deleted during ordinary app updates.
-const CACHE_PREFIX = 'my-tales-v3-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}3.4`;
+const CACHE_PREFIX = 'my-tales-v4-cache-';
+const CACHE_NAME = `${CACHE_PREFIX}4.0`;
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const PRECACHE_ASSETS = [
   './favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './bioscope/bioscope-logo.jpg',
 ];
 
 self.addEventListener('install', (event) => {

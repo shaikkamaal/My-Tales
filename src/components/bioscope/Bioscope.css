@@ -1,0 +1,1003 @@
+/* ==========================================================================
+   My Tales V4 — BIOSCOPE EDITION
+   Palette extracted directly from the official Bioscope logo:
+   - Burnt Orange:      #ea6a38 / #c85226 / #b84a22
+   - Deep Cinematic Red:#9b1f14 / #7d170e
+   - Warm Ivory:        #f7f0e0 / #ede1c9
+   - Dark Charcoal:     #1c1714 / #2a221d
+   - Muted Wood Brown:  #4a3020 / #332015
+   - Golden Ochre:      #e6b368 / #c99347
+   ========================================================================== */
+
+.bioscope-desk {
+  --bio-orange: #d95d2b;
+  --bio-orange-deep: #9c3816;
+  --bio-red: #9b1f14;
+  --bio-ivory: #f7f0e0;
+  --bio-ivory-deep: #eadcc0;
+  --bio-ink: #241c17;
+  --bio-ink-soft: #584a3f;
+  --bio-gold: #e6b368;
+  --bio-wood-dark: #25170f;
+  --bio-wood-mid: #3c2619;
+  --bio-wood-light: #563826;
+
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  color: var(--bio-ivory);
+  /* Layered cinematic warm wooden writing desk with gentle lamp pool */
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 34%, rgba(230, 179, 104, 0.17), transparent 66%),
+    radial-gradient(ellipse 100% 90% at 50% 50%, transparent 45%, rgba(12, 7, 4, 0.72) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 180, 0.022) 0px,
+      rgba(255, 224, 180, 0.022) 2px,
+      rgba(0, 0, 0, 0.04) 2px,
+      rgba(0, 0, 0, 0.04) 7px
+    ),
+    linear-gradient(180deg, #3a2417 0%, #2c1b11 48%, #21140d 100%);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Shared Desk Pill Buttons */
+.bioscope-desk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 179, 104, 0.28);
+  background: rgba(24, 15, 10, 0.68);
+  color: #f6eedc;
+  font-size: 0.75rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.bioscope-desk-pill:hover {
+  background: rgba(58, 34, 21, 0.85);
+  border-color: rgba(230, 179, 104, 0.6);
+  transform: translateY(-1px);
+}
+
+.bioscope-desk-pill--accent {
+  border-color: rgba(234, 106, 56, 0.62);
+  background: rgba(184, 74, 34, 0.34);
+  color: #ffdfb0;
+}
+
+.bioscope-desk-pill--accent:hover {
+  background: rgba(184, 74, 34, 0.54);
+}
+
+/* ==========================================================================
+   SCENE 1 & 2 — WOODEN DESK & 3D BOOK-OPENING ANIMATION
+   ========================================================================== */
+
+.bioscope-intro {
+  justify-content: space-between;
+  padding: 20px 28px 32px;
+  transition: opacity 420ms ease;
+}
+
+.bioscope-intro--fading {
+  opacity: 0;
+}
+
+.bioscope-intro__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 10;
+}
+
+.bioscope-intro__controls-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bioscope-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  perspective: 1800px;
+  padding: 16px 0;
+}
+
+.bioscope-book-3d {
+  position: relative;
+  width: min(350px, 82vw);
+  aspect-ratio: 3 / 4.15;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transform: rotateX(12deg) rotateY(-10deg) scale(0.94);
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bioscope-intro--opening .bioscope-book-3d,
+.bioscope-intro--fading .bioscope-book-3d {
+  transform: rotateX(6deg) rotateY(0deg) translateX(22%) scale(1.06);
+}
+
+.bioscope-book-3d__desk-shadow {
+  position: absolute;
+  inset: 14px -18px -22px 10px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72), transparent 72%);
+  transform: translateZ(-26px);
+  pointer-events: none;
+}
+
+.bioscope-book-3d__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 14px 14px 4px;
+  background: linear-gradient(145deg, #8f3416, #6d230d);
+  box-shadow:
+    inset 0 0 0 2px rgba(230, 179, 104, 0.25),
+    0 24px 50px rgba(0, 0, 0, 0.52);
+  padding: 10px 10px 10px 14px;
+  display: flex;
+}
+
+.bioscope-book-3d__inner-page {
+  flex: 1;
+  border-radius: 2px 9px 9px 2px;
+  background:
+    linear-gradient(90deg, rgba(64, 42, 24, 0.16) 0%, transparent 14%),
+    linear-gradient(180deg, #faf4e6 0%, #f1e5cd 100%);
+  color: var(--bio-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 22px;
+  gap: 10px;
+}
+
+.bioscope-inner-eyebrow {
+  font-family: var(--font-brand);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--bio-red);
+}
+
+.bioscope-inner-heading {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--bio-ink);
+}
+
+.bioscope-inner-note {
+  font-size: 0.78rem;
+  color: var(--bio-ink-soft);
+}
+
+.bioscope-book-3d__page-edges {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: 4px;
+  width: 8px;
+  border-radius: 0 5px 5px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #efe3ca 0px,
+    #efe3ca 1px,
+    #d8c6a6 1px,
+    #d8c6a6 2px
+  );
+}
+
+/* 3D Turning Pages */
+.bioscope-book-3d__leaf {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 14px;
+  right: 12px;
+  border-radius: 2px 8px 8px 2px;
+  background: linear-gradient(90deg, #e7d9bc 0%, #faf3e4 16%, #f4ead4 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform 900ms cubic-bezier(0.32, 0.08, 0.24, 1);
+  pointer-events: none;
+}
+
+.bioscope-intro--opening .bioscope-book-3d__leaf--1,
+.bioscope-intro--fading .bioscope-book-3d__leaf--1 {
+  transform: rotateY(-156deg);
+  transition-delay: 260ms;
+}
+
+.bioscope-intro--opening .bioscope-book-3d__leaf--2,
+.bioscope-intro--fading .bioscope-book-3d__leaf--2 {
+  transform: rotateY(-142deg);
+  transition-delay: 440ms;
+}
+
+/* Burnt-Orange Hardcover Front Cover */
+.bioscope-book-3d__cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 1150ms cubic-bezier(0.28, 0.08, 0.22, 1);
+}
+
+.bioscope-intro--opening .bioscope-book-3d__cover,
+.bioscope-intro--fading .bioscope-book-3d__cover {
+  transform: rotateY(-168deg);
+}
+
+.bioscope-book-3d__cover-front,
+.bioscope-book-3d__cover-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 5px 14px 14px 5px;
+}
+
+.bioscope-book-3d__cover-front {
+  display: flex;
+  /* Rich tactile burnt-orange cloth/leather cover */
+  background:
+    radial-gradient(ellipse 85% 70% at 30% 20%, rgba(255, 198, 130, 0.2), transparent 58%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(150deg, #d85d2b 0%, #ba471e 48%, #8f3112 100%);
+  box-shadow:
+    inset 4px 0 12px rgba(255, 226, 184, 0.2),
+    inset -3px 0 10px rgba(42, 12, 4, 0.35),
+    0 20px 44px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.bioscope-cover-spine {
+  width: 26px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #6e220c 0%, #993415 55%, #75250d 100%);
+  border-right: 1px solid rgba(40, 12, 4, 0.55);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 26px 0;
+}
+
+.bioscope-cover-spine__band {
+  height: 5px;
+  background: linear-gradient(
+    180deg,
+    rgba(230, 179, 104, 0.45),
+    rgba(90, 26, 8, 0.7),
+    rgba(230, 179, 104, 0.28)
+  );
+}
+
+.bioscope-cover-frame {
+  flex: 1;
+  margin: 18px 18px 18px 14px;
+  padding: 20px 16px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(230, 179, 104, 0.55);
+  box-shadow: inset 0 0 0 4px rgba(138, 42, 14, 0.35), inset 0 0 0 5px rgba(230, 179, 104, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.bioscope-cover-top-label {
+  font-family: var(--font-brand);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #f6dcb0;
+  text-shadow: 0 1px 2px rgba(42, 12, 4, 0.55);
+}
+
+/* Official Supplied Bioscope Circular Medallion */
+.bioscope-cover-medallion {
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(230, 179, 104, 0.82);
+  background: #000000;
+  box-shadow:
+    0 10px 26px rgba(32, 9, 3, 0.55),
+    0 0 0 5px rgba(120, 32, 10, 0.45);
+}
+
+.bioscope-cover-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bioscope-cover-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bioscope-cover-edition {
+  font-family: var(--font-brand);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #f8e5c4;
+  text-shadow: 0 1px 3px rgba(35, 10, 4, 0.6);
+}
+
+.bioscope-cover-motto {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: rgba(248, 229, 196, 0.85);
+}
+
+/* Inner Endpaper */
+.bioscope-book-3d__cover-back {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(270deg, rgba(64, 42, 24, 0.14) 0%, transparent 18%),
+    linear-gradient(180deg, #f3e8d2 0%, #e6d6b8 100%);
+  border: 10px solid #8c3114;
+  display: grid;
+  place-items: center;
+}
+
+.bioscope-endpaper-plate {
+  padding: 18px 24px;
+  border: 1px solid rgba(155, 31, 20, 0.35);
+  text-align: center;
+  color: var(--bio-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-brand);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+.bioscope-stage__caption {
+  font-size: 0.8rem;
+  color: rgba(246, 238, 220, 0.74);
+}
+
+.bioscope-stage__caption button {
+  border: none;
+  background: none;
+  color: var(--bio-gold);
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 0 2px;
+}
+
+/* ==========================================================================
+   SCENE 3 — OPEN-BOOK DASHBOARD & STICKY-NOTE NAVIGATION
+   ========================================================================== */
+
+.bioscope-workspace {
+  padding: 14px 24px 28px;
+  gap: 14px;
+}
+
+.bioscope-topbar {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bioscope-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bioscope-topbar__seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(230, 179, 104, 0.75);
+  background: #000000;
+}
+
+.bioscope-topbar__title {
+  font-family: var(--font-brand);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #f6eedc;
+}
+
+.bioscope-topbar__sub {
+  font-size: 0.7rem;
+  color: rgba(246, 238, 220, 0.68);
+}
+
+.bioscope-topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Open Book Container + Right-Edge Physical Sticky Notes */
+.bioscope-book-shell {
+  position: relative;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding-right: 128px;
+}
+
+/* Hardcover Burnt-Orange Outer Board framing the open pages */
+.bioscope-open-book {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - 118px);
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #c65024 0%, #993514 55%, #78260c 100%);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.58),
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 224, 180, 0.25);
+  display: flex;
+  flex-direction: column;
+  perspective: 2000px;
+}
+
+/* Layered paper edge thickness under left & right spreads */
+.bioscope-open-book__paper-stack {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: #e5d7bb;
+  box-shadow:
+    inset 0 0 0 1px rgba(96, 68, 38, 0.24),
+    0 4px 0 #d5c4a3,
+    0 7px 0 #c6b28d;
+  overflow: hidden;
+}
+
+/* Two-Page Open Book Spread */
+.bioscope-spread {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 92, 56, 0.018) 0px,
+      rgba(120, 92, 56, 0.018) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(
+      90deg,
+      #f2e7cf 0%,
+      #faf3e4 7%,
+      #f9f2e3 45%,
+      #e2d2b5 49.4%,
+      #bfa782 50%,
+      #e2d2b5 50.6%,
+      #f9f2e3 55%,
+      #faf3e4 93%,
+      #f1e5cc 100%
+    );
+  color: var(--bio-ink);
+}
+
+/* Central Book Binding Spine Seam */
+.bioscope-spread::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(62, 38, 20, 0.11) 38%,
+    rgba(42, 24, 12, 0.24) 50%,
+    rgba(62, 38, 20, 0.1) 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.bioscope-page {
+  position: relative;
+  padding: clamp(22px, 2.8vw, 36px) clamp(22px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.bioscope-page--left {
+  padding-right: clamp(28px, 3.4vw, 48px);
+}
+
+.bioscope-page--right {
+  padding-left: clamp(28px, 3.4vw, 48px);
+}
+
+.bioscope-page__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(110, 75, 45, 0.22);
+}
+
+.bioscope-page__eyebrow {
+  font-family: var(--font-brand);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bio-red);
+}
+
+.bioscope-page__folio {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--bio-ink-soft);
+}
+
+.bioscope-page__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  color: var(--bio-ink);
+  line-height: 1.15;
+}
+
+.bioscope-page__lead {
+  font-size: 0.88rem;
+  color: var(--bio-ink-soft);
+  line-height: 1.6;
+}
+
+/* 3D Page-Turn Flip Overlay when clicking Sticky Notes */
+.bioscope-page-turn-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  right: 0;
+  z-index: 25;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #dfd0b2 0%, #faf3e4 18%, #f3e7ce 100%);
+  box-shadow: -8px 0 24px rgba(38, 22, 10, 0.26);
+  pointer-events: none;
+  animation: bioscopeLeafFlip 380ms cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+@keyframes bioscopeLeafFlip {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: rotateY(-95deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(-180deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   STICKY-NOTE NAVIGATION SYSTEM (Physical Paper Tabs)
+   ========================================================================== */
+
+.bioscope-sticky-nav {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  width: 138px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bioscope-sticky-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 12px 11px 15px;
+  border: none;
+  border-radius: 3px 9px 9px 3px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #1f1712;
+  box-shadow:
+    3px 4px 10px rgba(0, 0, 0, 0.34),
+    inset 8px 0 10px -8px rgba(0, 0, 0, 0.28);
+  transform: translateX(-8px) rotate(var(--tab-tilt, 0deg));
+  transition:
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 190ms ease;
+}
+
+/* Subtle paper curl highlight */
+.bioscope-sticky-tab::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  border-radius: 0 9px 9px 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22));
+  pointer-events: none;
+}
+
+.bioscope-sticky-tab:hover {
+  transform: translateX(4px) rotate(0deg);
+  box-shadow: 6px 7px 16px rgba(0, 0, 0, 0.42);
+}
+
+.bioscope-sticky-tab--active {
+  transform: translateX(8px) rotate(0deg) scale(1.03);
+  box-shadow:
+    8px 8px 20px rgba(0, 0, 0, 0.46),
+    inset 3px 0 0 rgba(28, 20, 14, 0.35);
+  z-index: 5;
+}
+
+.bioscope-sticky-tab--orange {
+  background: linear-gradient(135deg, #f58a51, #e0642c);
+  color: #1d110a;
+  --tab-tilt: -1.1deg;
+}
+
+.bioscope-sticky-tab--yellow {
+  background: linear-gradient(135deg, #f8d85c, #eab308);
+  color: #211906;
+  --tab-tilt: 0.9deg;
+}
+
+.bioscope-sticky-tab--blue {
+  background: linear-gradient(135deg, #7cb8f8, #4b91e2);
+  color: #0e1c2e;
+  --tab-tilt: -0.7deg;
+}
+
+.bioscope-sticky-tab--pink {
+  background: linear-gradient(135deg, #f79ac0, #e56a9d);
+  color: #290e1a;
+  --tab-tilt: 1.2deg;
+}
+
+.bioscope-sticky-tab--green {
+  background: linear-gradient(135deg, #7dd898, #45b36b);
+  color: #0d2415;
+  --tab-tilt: -0.9deg;
+}
+
+.bioscope-sticky-tab--red {
+  background: linear-gradient(135deg, #ed7266, #cf4236);
+  color: #fff6f2;
+  --tab-tilt: 0.8deg;
+}
+
+/* ==========================================================================
+   PAPER BOOK CARDS, LISTS, BUTTONS & EDITORIAL ELEMENTS
+   ========================================================================== */
+
+.bio-card {
+  padding: 15px 17px;
+  border-radius: 8px;
+  border: 1px solid rgba(110, 75, 45, 0.2);
+  background: rgba(255, 252, 245, 0.68);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bio-card--highlight {
+  border-color: rgba(184, 74, 34, 0.34);
+  background: rgba(234, 106, 56, 0.08);
+}
+
+.bio-card__label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bio-red);
+}
+
+.bio-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.42;
+  color: var(--bio-ink);
+}
+
+.bio-quote-attr {
+  font-size: 0.75rem;
+  color: var(--bio-ink-soft);
+}
+
+.bio-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bio-list-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  border: 1px solid rgba(110, 75, 45, 0.18);
+  background: rgba(255, 252, 245, 0.72);
+  color: var(--bio-ink);
+  text-align: left;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.bio-list-item:hover {
+  background: #ffffff;
+  border-color: rgba(184, 74, 34, 0.45);
+  transform: translateX(2px);
+}
+
+.bio-list-item__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bio-list-item__title {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--bio-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bio-list-item__meta {
+  font-size: 0.72rem;
+  color: var(--bio-ink-soft);
+}
+
+.bio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1px solid rgba(110, 75, 45, 0.28);
+  background: rgba(255, 252, 245, 0.88);
+  color: var(--bio-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.bio-btn:hover {
+  background: #ffffff;
+  border-color: var(--bio-orange);
+}
+
+.bio-btn--primary {
+  border-color: var(--bio-orange-deep);
+  background: linear-gradient(135deg, #d85d2b, #b24219);
+  color: #fff8ee;
+}
+
+.bio-btn--primary:hover {
+  background: linear-gradient(135deg, #e26835, #bf4a1e);
+  color: #ffffff;
+}
+
+.bio-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bio-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(110, 75, 45, 0.25);
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--bio-ink);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+}
+
+.bio-input:focus {
+  outline: none;
+  border-color: var(--bio-orange);
+}
+
+.bio-empty {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px dashed rgba(110, 75, 45, 0.28);
+  font-size: 0.82rem;
+  color: var(--bio-ink-soft);
+  text-align: center;
+}
+
+/* ==========================================================================
+   DISTRACTION-FREE STUDIO CANVAS INSIDE BIOSCOPE EDITION
+   (Spacious & comfortable for Writing Studio and Screenplay Studio)
+   ========================================================================== */
+
+.bioscope-studio-host {
+  flex: 1;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  padding: 14px 16px;
+  overflow-y: auto;
+  min-height: calc(100vh - 150px);
+}
+
+.bioscope-studio-host .studio-layout,
+.bioscope-studio-host .sp-layout {
+  min-height: calc(100vh - 185px);
+}
+
+/* ==========================================================================
+   RESPONSIVE TABLET & MOBILE ADAPTATION
+   ========================================================================== */
+
+@media (max-width: 1020px) {
+  .bioscope-workspace {
+    padding: 12px 12px 24px;
+  }
+
+  .bioscope-book-shell {
+    flex-direction: column;
+    padding-right: 0;
+    gap: 10px;
+  }
+
+  /* Accessible horizontal sticky-note tab bar on tablet/mobile — zero overlap */
+  .bioscope-sticky-nav {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 4px 2px 6px;
+    gap: 8px;
+    scrollbar-width: thin;
+  }
+
+  .bioscope-sticky-tab {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 9px 14px;
+    border-radius: 8px 8px 3px 3px;
+    transform: none;
+    white-space: nowrap;
+  }
+
+  .bioscope-sticky-tab:hover,
+  .bioscope-sticky-tab--active {
+    transform: translateY(-2px);
+  }
+
+  .bioscope-spread {
+    grid-template-columns: 1fr;
+    background: linear-gradient(180deg, #faf3e4 0%, #f3e8d0 100%);
+  }
+
+  .bioscope-spread::after {
+    display: none;
+  }
+
+  .bioscope-page--left {
+    border-bottom: 1px dashed rgba(110, 75, 45, 0.25);
+    padding-right: clamp(18px, 3vw, 32px);
+  }
+
+  .bioscope-page--right {
+    padding-left: clamp(18px, 3vw, 32px);
+  }
+
+  .bioscope-page-turn-leaf {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .bioscope-intro {
+    padding: 14px 14px 24px;
+  }
+
+  .bioscope-open-book {
+    padding: 8px;
+    border-radius: 10px;
+  }
+
+  .bioscope-page {
+    padding: 18px 16px;
+  }
+
+  .bioscope-studio-host {
+    padding: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bioscope-book-3d,
+  .bioscope-book-3d__cover,
+  .bioscope-book-3d__leaf,
+  .bioscope-page-turn-leaf {
+    transition: none !important;
+    animation: none !important;
+  }
+}

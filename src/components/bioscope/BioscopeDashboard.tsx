@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,7 +21,6 @@ import { useLibrary } from '../../context/LibraryContext';
 import { useScreenplays } from '../../context/ScreenplayContext';
 import { useConnections } from '../../context/ConnectionsContext';
 import { useScanner } from '../../context/ScannerContext';
-import { useSettings } from '../../context/SettingsContext';
 import { getDailyInspirationIndex, INSPIRATION_ITEMS } from '../../config/inspirations';
 import { CATEGORY_META_MAP, countWords } from '../../types/library';
 import { WritingStudioPage } from '../../pages/WritingStudioPage';
@@ -113,24 +112,8 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
   const { screenplays, createScreenplay } = useScreenplays();
   const { worlds, characters, createCharacter } = useConnections();
   const { openScanner } = useScanner();
-  const { prefersReducedMotion } = useSettings();
 
   const [activeTab, setActiveTab] = useState<BioscopeSectionId>('home');
-  const [displayedTab, setDisplayedTab] = useState<BioscopeSectionId>('home');
-  const [turnState, setTurnState] = useState<{
-    key: number;
-    direction: 'forward' | 'backward';
-    active: boolean;
-  }>({ key: 0, direction: 'forward', active: false });
-  const swapTimerRef = useRef<number | null>(null);
-  const endTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
-      if (endTimerRef.current !== null) window.clearTimeout(endTimerRef.current);
-    };
-  }, []);
 
   // Active document pointers shared seamlessly between My Projects / Home and embedded studios
   const [selectedStoryId, setSelectedStoryId] = useState<string | null>(null);
@@ -157,35 +140,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
 
   const switchTab = (nextTab: BioscopeSectionId) => {
     if (nextTab === activeTab) return;
-
-    const prevIndex = STICKY_TABS.findIndex((t) => t.id === activeTab);
-    const nextIndex = STICKY_TABS.findIndex((t) => t.id === nextTab);
-    const direction: 'forward' | 'backward' = nextIndex >= prevIndex ? 'forward' : 'backward';
-
     setActiveTab(nextTab);
-
-    if (prefersReducedMotion) {
-      setDisplayedTab(nextTab);
-      return;
-    }
-
-    if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
-    if (endTimerRef.current !== null) window.clearTimeout(endTimerRef.current);
-
-    setTurnState((prev) => ({
-      key: prev.key + 1,
-      direction,
-      active: true,
-    }));
-
-    // Swap visible spread cleanly at the vertical midpoint of the plain turning ivory leaf
-    swapTimerRef.current = window.setTimeout(() => {
-      setDisplayedTab(nextTab);
-    }, 310);
-
-    endTimerRef.current = window.setTimeout(() => {
-      setTurnState((prev) => ({ ...prev, active: false }));
-    }, 740);
   };
 
   const openStoryInBioscope = (id: string) => {
@@ -297,7 +252,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
     [sortedStories]
   );
 
-  const currentTabMeta = STICKY_TABS.find((t) => t.id === displayedTab) ?? STICKY_TABS[0];
+  const currentTabMeta = STICKY_TABS.find((t) => t.id === activeTab) ?? STICKY_TABS[0];
   const currentQuote = quotes[quoteIdx % quotes.length];
   const currentPrompt = prompts[promptIdx % prompts.length];
   const currentExercise = CRAFT_EXERCISES[exerciseIdx % CRAFT_EXERCISES.length];
@@ -400,18 +355,8 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
         {/* Open Vintage Hardcover Book */}
         <main className="bioscope-open-book" aria-label={`Bioscope Book — ${currentTabMeta.label}`}>
           <div className="bioscope-open-book__paper-stack">
-            {turnState.active && (
-              <div
-                key={turnState.key}
-                className={`bioscope-page-turn-stage bioscope-page-turn-stage--${turnState.direction}`}
-                aria-hidden="true"
-              >
-                <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--primary" />
-              </div>
-            )}
-
             {/* TAB 1: ORANGE — HOME / OPEN-BOOK DASHBOARD */}
-            {displayedTab === 'home' && (
+            {activeTab === 'home' && (
               <div className="bioscope-spread">
                 {/* Left Ivory Page */}
                 <section className="bioscope-page bioscope-page--left" aria-label="Daily Inspiration and Reminders">
@@ -595,7 +540,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
             )}
 
             {/* TAB 2: YELLOW — DISTRACTION-FREE WRITING STUDIO */}
-            {displayedTab === 'writing' && (
+            {activeTab === 'writing' && (
               <div className="bioscope-studio-host">
                 <WritingStudioPage
                   embeddedEntryId={selectedStoryId}
@@ -605,7 +550,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
             )}
 
             {/* TAB 3: BLUE — DISTRACTION-FREE SCREENPLAY STUDIO */}
-            {displayedTab === 'screenplay' && (
+            {activeTab === 'screenplay' && (
               <div className="bioscope-studio-host">
                 <ScreenplayStudioPage
                   embeddedScriptId={selectedScriptId}
@@ -615,7 +560,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
             )}
 
             {/* TAB 4: PINK — MY PROJECTS (SHARED INDEXEDDB) */}
-            {displayedTab === 'projects' && (
+            {activeTab === 'projects' && (
               <div className="bioscope-spread">
                 <section className="bioscope-page bioscope-page--left" aria-label="Stories and Library">
                   <div className="bioscope-page__header">
@@ -738,7 +683,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
             )}
 
             {/* TAB 5: GREEN — CHARACTERS & NOTES */}
-            {displayedTab === 'characters' && (
+            {activeTab === 'characters' && (
               <div className="bioscope-spread">
                 <section className="bioscope-page bioscope-page--left" aria-label="Characters and Worlds">
                   <div className="bioscope-page__header">
@@ -861,7 +806,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
             )}
 
             {/* TAB 6: RED — DAILY INSPIRATION */}
-            {displayedTab === 'inspiration' && (
+            {activeTab === 'inspiration' && (
               <div className="bioscope-spread">
                 <section className="bioscope-page bioscope-page--left" aria-label="Creative Thought and Prompt">
                   <div className="bioscope-page__header">

@@ -166,7 +166,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
     const nextIndex = STICKY_TABS.findIndex((t) => t.id === nextTab);
     const direction: 'forward' | 'backward' = nextIndex >= prevIndex ? 'forward' : 'backward';
 
-    if (preferences.bioscopeSoundEnabled && !prefersReducedMotion) {
+    if (preferences.bioscopeSoundEnabled) {
       playPageTurnSound('page');
     }
 
@@ -349,7 +349,10 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
           <button
             type="button"
             className="bioscope-desk-pill"
-            onClick={onReplayCover}
+            onClick={() => {
+              unlockPageTurnAudio();
+              onReplayCover();
+            }}
             title="Replay the vintage book opening animation"
           >
             <RotateCcw size={13} aria-hidden="true" />

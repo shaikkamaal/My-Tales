@@ -69,7 +69,6 @@ export function SettingsPage() {
     prefersReducedMotion,
     setAppearance,
     setShowOpeningReveal,
-    setBioscopeSoundEnabled,
     setBioscopeSkipIntro,
     triggerIntroReplay,
   } = useSettings();
@@ -394,32 +393,6 @@ export function SettingsPage() {
         </div>
 
         <div className="settings-row">
-          <div className="settings-row__info">
-            <span id="toggle-bioscope-sound-label" className="settings-row__label">
-              Subtle page-turning audio
-            </span>
-            <p className="settings-row__hint">
-              Plays a soft paper-turn sound when opening the Bioscope book or flipping sticky-note
-              tabs.
-            </p>
-          </div>
-
-          <button
-            id="toggle-bioscope-sound"
-            type="button"
-            role="switch"
-            aria-checked={preferences.bioscopeSoundEnabled}
-            aria-labelledby="toggle-bioscope-sound-label"
-            className={`toggle-switch ${
-              preferences.bioscopeSoundEnabled ? 'toggle-switch--on' : ''
-            }`}
-            onClick={() => setBioscopeSoundEnabled(!preferences.bioscopeSoundEnabled)}
-          >
-            <span className="toggle-switch__thumb" />
-          </button>
-        </div>
-
-        <div className="settings-row settings-row--divider">
           <div className="settings-row__info">
             <span id="toggle-bioscope-skip-label" className="settings-row__label">
               Skip Bioscope cover-opening animation

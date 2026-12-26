@@ -478,7 +478,7 @@ export const LEARN_TRACKS: LearnTrack[] = [
         keyPoints: [
           'Optional experience — Standard Light Mode and Dark Mode remain the clean default.',
           'Uses the exact same IndexedDB storage as Standard My Tales; switch back and forth anytime without losing work.',
-          'Includes Skip Animation, Reduced Motion support, and a mute/unmute toggle for subtle page-turning audio.',
+          'Includes Skip Animation, Reduced Motion support, and silent inspirational writer quotes printed on every turning page.',
         ],
         actionLink: { label: 'Open Bioscope Edition', to: '/bioscope' },
       },

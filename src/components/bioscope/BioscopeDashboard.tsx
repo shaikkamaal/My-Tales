@@ -15,8 +15,6 @@ import {
   RotateCcw,
   Shuffle,
   Users,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLibrary } from '../../context/LibraryContext';
@@ -26,7 +24,6 @@ import { useScanner } from '../../context/ScannerContext';
 import { useSettings } from '../../context/SettingsContext';
 import { getDailyInspirationIndex, INSPIRATION_ITEMS } from '../../config/inspirations';
 import { CATEGORY_META_MAP, countWords } from '../../types/library';
-import { playPageTurnSound, unlockPageTurnAudio } from '../../utils/pageTurnSound';
 import { WritingStudioPage } from '../../pages/WritingStudioPage';
 import { ScreenplayStudioPage } from '../../pages/ScreenplayStudioPage';
 
@@ -116,7 +113,7 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
   const { screenplays, createScreenplay } = useScreenplays();
   const { worlds, characters, createCharacter } = useConnections();
   const { openScanner } = useScanner();
-  const { preferences, prefersReducedMotion, setBioscopeSoundEnabled } = useSettings();
+  const { prefersReducedMotion } = useSettings();
 
   const [activeTab, setActiveTab] = useState<BioscopeSectionId>('home');
   const [displayedTab, setDisplayedTab] = useState<BioscopeSectionId>('home');
@@ -124,9 +121,12 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
     key: number;
     direction: 'forward' | 'backward';
     active: boolean;
-  }>({ key: 0, direction: 'forward', active: false });
+    quoteText: string;
+    quoteAttribution: string;
+  }>({ key: 0, direction: 'forward', active: false, quoteText: '', quoteAttribution: '' });
   const swapTimerRef = useRef<number | null>(null);
   const endTimerRef = useRef<number | null>(null);
+  const turnQuoteCounterRef = useRef<number>(0);
 
   useEffect(() => {
     return () => {
@@ -160,15 +160,10 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
 
   const switchTab = (nextTab: BioscopeSectionId) => {
     if (nextTab === activeTab) return;
-    unlockPageTurnAudio();
 
     const prevIndex = STICKY_TABS.findIndex((t) => t.id === activeTab);
     const nextIndex = STICKY_TABS.findIndex((t) => t.id === nextTab);
     const direction: 'forward' | 'backward' = nextIndex >= prevIndex ? 'forward' : 'backward';
-
-    if (preferences.bioscopeSoundEnabled) {
-      playPageTurnSound('page');
-    }
 
     setActiveTab(nextTab);
 
@@ -180,16 +175,25 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
     if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
     if (endTimerRef.current !== null) window.clearTimeout(endTimerRef.current);
 
-    setTurnState((prev) => ({ key: prev.key + 1, direction, active: true }));
+    const nextTurnQuote = quotes[turnQuoteCounterRef.current % quotes.length];
+    turnQuoteCounterRef.current += 1;
 
-    // Swap visible spread at the exact vertical midpoint of the 3D turning page
+    setTurnState((prev) => ({
+      key: prev.key + 1,
+      direction,
+      active: true,
+      quoteText: nextTurnQuote.text,
+      quoteAttribution: nextTurnQuote.attribution,
+    }));
+
+    // Swap visible spread cleanly at the vertical midpoint of the 3D turning leaf
     swapTimerRef.current = window.setTimeout(() => {
       setDisplayedTab(nextTab);
-    }, 320);
+    }, 460);
 
     endTimerRef.current = window.setTimeout(() => {
       setTurnState((prev) => ({ ...prev, active: false }));
-    }, 760);
+    }, 1020);
   };
 
   const openStoryInBioscope = (id: string) => {
@@ -349,35 +353,11 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
           <button
             type="button"
             className="bioscope-desk-pill"
-            onClick={() => {
-              unlockPageTurnAudio();
-              onReplayCover();
-            }}
+            onClick={onReplayCover}
             title="Replay the vintage book opening animation"
           >
             <RotateCcw size={13} aria-hidden="true" />
             <span>Book Cover</span>
-          </button>
-
-          <button
-            type="button"
-            className="bioscope-desk-pill"
-            onClick={() => {
-              unlockPageTurnAudio();
-              const nextEnabled = !preferences.bioscopeSoundEnabled;
-              setBioscopeSoundEnabled(nextEnabled);
-              if (nextEnabled) {
-                playPageTurnSound('page');
-              }
-            }}
-            aria-label={preferences.bioscopeSoundEnabled ? 'Mute page turn sound' : 'Unmute page turn sound'}
-          >
-            {preferences.bioscopeSoundEnabled ? (
-              <Volume2 size={13} aria-hidden="true" />
-            ) : (
-              <VolumeX size={13} aria-hidden="true" />
-            )}
-            <span>{preferences.bioscopeSoundEnabled ? 'Sound On' : 'Muted'}</span>
           </button>
 
           <button
@@ -434,7 +414,15 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
                 className={`bioscope-page-turn-stage bioscope-page-turn-stage--${turnState.direction}`}
                 aria-hidden="true"
               >
-                <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--primary" />
+                <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--primary">
+                  <div className="bioscope-turn-quote">
+                    <span className="bioscope-turn-quote__eyebrow">MY TALES</span>
+                    <p className="bioscope-turn-quote__text">“{turnState.quoteText}”</p>
+                    <span className="bioscope-turn-quote__attr">
+                      — {turnState.quoteAttribution}
+                    </span>
+                  </div>
+                </div>
                 <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--trail" />
               </div>
             )}

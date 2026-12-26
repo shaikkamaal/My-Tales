@@ -11,8 +11,6 @@ const PRECACHE_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './bioscope/bioscope-logo.jpg',
-  './bioscope/page-turn.wav',
-  './bioscope/book-open.wav',
 ];
 
 self.addEventListener('install', (event) => {

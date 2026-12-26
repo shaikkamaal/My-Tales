@@ -7,7 +7,7 @@ import '../components/bioscope/Bioscope.css';
 const BIOSCOPE_SEEN_SESSION_KEY = 'my-tales:bioscope-intro-seen';
 
 export function BioscopePage() {
-  const { preferences, prefersReducedMotion, setBioscopeSoundEnabled } = useSettings();
+  const { preferences, prefersReducedMotion } = useSettings();
 
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     if (prefersReducedMotion || preferences.bioscopeSkipIntro) return false;
@@ -33,13 +33,7 @@ export function BioscopePage() {
   }, [prefersReducedMotion]);
 
   if (showIntro) {
-    return (
-      <BioscopeBookIntro
-        soundEnabled={preferences.bioscopeSoundEnabled}
-        onToggleSound={() => setBioscopeSoundEnabled(!preferences.bioscopeSoundEnabled)}
-        onComplete={handleIntroComplete}
-      />
-    );
+    return <BioscopeBookIntro onComplete={handleIntroComplete} />;
   }
 
   return <BioscopeDashboard onReplayCover={handleReplayCover} />;

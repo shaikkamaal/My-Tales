@@ -1,82 +1,54 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, FastForward, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, FastForward } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { playPageTurnSound, unlockPageTurnAudio } from '../../utils/pageTurnSound';
 
 interface BioscopeBookIntroProps {
-  soundEnabled: boolean;
-  onToggleSound: () => void;
   onComplete: () => void;
 }
 
 type IntroPhase = 'approach' | 'opening' | 'fading';
 
-export function BioscopeBookIntro({
-  soundEnabled,
-  onToggleSound,
-  onComplete,
-}: BioscopeBookIntroProps) {
+const OPENING_LEAF_QUOTES = [
+  '“Every grand story begins with a single honest sentence.”',
+  '“Write what lingers in your mind long after the room falls quiet.”',
+  '“A blank page is not empty — it is waiting for your voice.”',
+];
+
+export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
   const [phase, setPhase] = useState<IntroPhase>('approach');
   const logoUrl = `${import.meta.env.BASE_URL}bioscope/bioscope-logo.jpg`;
 
   useEffect(() => {
-    // Unhurried, cinematic book-opening timeline (~4.5s total, skippable anytime)
+    // Unhurried, silent, cinematic book-opening timeline (~4.8s total, skippable anytime)
     const t1 = window.setTimeout(() => {
       setPhase('opening');
-      if (soundEnabled) playPageTurnSound('cover');
     }, 1050);
 
     const t2 = window.setTimeout(() => {
-      if (soundEnabled) playPageTurnSound('page');
-    }, 2250);
+      setPhase('fading');
+    }, 4200);
 
     const t3 = window.setTimeout(() => {
-      if (soundEnabled) playPageTurnSound('page');
-    }, 2950);
-
-    const t4 = window.setTimeout(() => {
-      setPhase('fading');
-    }, 3950);
-
-    const t5 = window.setTimeout(() => {
       onComplete();
-    }, 4550);
+    }, 4800);
 
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
-      window.clearTimeout(t4);
-      window.clearTimeout(t5);
     };
-  }, [onComplete, soundEnabled]);
+  }, [onComplete]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        unlockPageTurnAudio();
-        if (soundEnabled) playPageTurnSound('page');
         onComplete();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onComplete, soundEnabled]);
-
-  const handleToggleSoundClick = () => {
-    unlockPageTurnAudio();
-    if (!soundEnabled) {
-      playPageTurnSound('page');
-    }
-    onToggleSound();
-  };
-
-  const handleSkipNow = () => {
-    unlockPageTurnAudio();
-    if (soundEnabled) playPageTurnSound('page');
-    onComplete();
-  };
+  }, [onComplete]);
 
   return (
     <div
@@ -84,7 +56,7 @@ export function BioscopeBookIntro({
       role="region"
       aria-label="Bioscope Edition book opening sequence"
     >
-      {/* Subtle Top Desk Controls */}
+      {/* Subtle Top Desk Controls (Completely silent — no sound controls) */}
       <div className="bioscope-intro__controls">
         <Link to="/" className="bioscope-desk-pill">
           <ArrowLeft size={14} aria-hidden="true" />
@@ -94,22 +66,8 @@ export function BioscopeBookIntro({
         <div className="bioscope-intro__controls-right">
           <button
             type="button"
-            className="bioscope-desk-pill"
-            onClick={handleToggleSoundClick}
-            aria-label={soundEnabled ? 'Mute page-turning sound' : 'Unmute page-turning sound'}
-          >
-            {soundEnabled ? (
-              <Volume2 size={14} aria-hidden="true" />
-            ) : (
-              <VolumeX size={14} aria-hidden="true" />
-            )}
-            <span>{soundEnabled ? 'Sound On' : 'Muted'}</span>
-          </button>
-
-          <button
-            type="button"
             className="bioscope-desk-pill bioscope-desk-pill--accent"
-            onClick={handleSkipNow}
+            onClick={onComplete}
           >
             <FastForward size={14} aria-hidden="true" />
             <span>Skip Animation</span>
@@ -121,7 +79,7 @@ export function BioscopeBookIntro({
       <div className="bioscope-stage">
         <div
           className="bioscope-book-3d"
-          onClick={handleSkipNow}
+          onClick={onComplete}
           title="Click to open immediately"
         >
           {/* Book ambient desk shadow */}
@@ -146,10 +104,16 @@ export function BioscopeBookIntro({
             <div className="bioscope-book-3d__page-edges" aria-hidden="true" />
           </div>
 
-          {/* Three Animated 3D Turning Ivory Leaves */}
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--1" aria-hidden="true" />
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--2" aria-hidden="true" />
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--3" aria-hidden="true" />
+          {/* Three Animated 3D Turning Ivory Leaves with Inspirational Quotes */}
+          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--1" aria-hidden="true">
+            <p className="bioscope-leaf-quote">{OPENING_LEAF_QUOTES[0]}</p>
+          </div>
+          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--2" aria-hidden="true">
+            <p className="bioscope-leaf-quote">{OPENING_LEAF_QUOTES[1]}</p>
+          </div>
+          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--3" aria-hidden="true">
+            <p className="bioscope-leaf-quote">{OPENING_LEAF_QUOTES[2]}</p>
+          </div>
 
           {/* Burnt-Orange Hardcover Front Cover with Official Bioscope Logo */}
           <div className="bioscope-book-3d__cover">
@@ -180,7 +144,7 @@ export function BioscopeBookIntro({
               </div>
             </div>
 
-            {/* Warm Ivory Inner Endpaper (visible as cover swings open) */}
+            {/* Warm Ivory Inner Endpaper */}
             <div className="bioscope-book-3d__cover-back" aria-hidden="true">
               <div className="bioscope-endpaper-plate">
                 <span>EX LIBRIS</span>
@@ -192,7 +156,7 @@ export function BioscopeBookIntro({
 
         <p className="bioscope-stage__caption">
           Opening Bioscope Edition…{' '}
-          <button type="button" onClick={handleSkipNow}>
+          <button type="button" onClick={onComplete}>
             Open now
           </button>
         </p>

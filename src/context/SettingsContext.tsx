@@ -17,8 +17,6 @@ export interface AppPreferences {
   appearance: AppAppearance;
   /** Optional Fire-Dragon brand reveal on initial launch (disabled by default in V4 for instant launch). */
   showOpeningReveal: boolean;
-  /** Enables subtle synthesized page-turning sound effects inside Bioscope Edition. */
-  bioscopeSoundEnabled: boolean;
   /** Skips the automatic Bioscope cover-opening animation on entry when enabled. */
   bioscopeSkipIntro: boolean;
 }
@@ -26,7 +24,6 @@ export interface AppPreferences {
 const DEFAULT_PREFERENCES: AppPreferences = {
   appearance: 'light',
   showOpeningReveal: false,
-  bioscopeSoundEnabled: true,
   bioscopeSkipIntro: false,
 };
 
@@ -45,10 +42,6 @@ function readStoredPreferences(): AppPreferences {
         typeof parsed.showOpeningReveal === 'boolean'
           ? parsed.showOpeningReveal
           : DEFAULT_PREFERENCES.showOpeningReveal,
-      bioscopeSoundEnabled:
-        typeof parsed.bioscopeSoundEnabled === 'boolean'
-          ? parsed.bioscopeSoundEnabled
-          : DEFAULT_PREFERENCES.bioscopeSoundEnabled,
       bioscopeSkipIntro:
         typeof parsed.bioscopeSkipIntro === 'boolean'
           ? parsed.bioscopeSkipIntro
@@ -65,7 +58,6 @@ interface SettingsContextValue {
   setAppearance: (appearance: AppAppearance) => void;
   toggleAppearance: () => void;
   setShowOpeningReveal: (enabled: boolean) => void;
-  setBioscopeSoundEnabled: (enabled: boolean) => void;
   setBioscopeSkipIntro: (enabled: boolean) => void;
   replayIntroNonce: number;
   triggerIntroReplay: () => void;
@@ -121,10 +113,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     setPreferences((prev) => ({ ...prev, showOpeningReveal: enabled }));
   }, []);
 
-  const setBioscopeSoundEnabled = useCallback((enabled: boolean) => {
-    setPreferences((prev) => ({ ...prev, bioscopeSoundEnabled: enabled }));
-  }, []);
-
   const setBioscopeSkipIntro = useCallback((enabled: boolean) => {
     setPreferences((prev) => ({ ...prev, bioscopeSkipIntro: enabled }));
   }, []);
@@ -140,7 +128,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setAppearance,
       toggleAppearance,
       setShowOpeningReveal,
-      setBioscopeSoundEnabled,
       setBioscopeSkipIntro,
       replayIntroNonce,
       triggerIntroReplay,
@@ -151,7 +138,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setAppearance,
       toggleAppearance,
       setShowOpeningReveal,
-      setBioscopeSoundEnabled,
       setBioscopeSkipIntro,
       replayIntroNonce,
       triggerIntroReplay,

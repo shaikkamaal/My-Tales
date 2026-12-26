@@ -146,21 +146,17 @@
 
 /* During Phase 1 (reel), hide book boards so ONLY the revolving Bioscope logo shines on the desk */
 .bioscope-intro--reel .bioscope-book-3d__desk-shadow,
-.bioscope-intro--reel .bioscope-book-3d__back,
-.bioscope-intro--reel .bioscope-book-3d__leaf {
+.bioscope-intro--reel .bioscope-book-3d__back {
   opacity: 0;
   transition: opacity 650ms ease;
 }
 
 .bioscope-intro--stick .bioscope-book-3d__desk-shadow,
 .bioscope-intro--stick .bioscope-book-3d__back,
-.bioscope-intro--stick .bioscope-book-3d__leaf,
 .bioscope-intro--opening .bioscope-book-3d__desk-shadow,
 .bioscope-intro--opening .bioscope-book-3d__back,
-.bioscope-intro--opening .bioscope-book-3d__leaf,
 .bioscope-intro--fading .bioscope-book-3d__desk-shadow,
-.bioscope-intro--fading .bioscope-book-3d__back,
-.bioscope-intro--fading .bioscope-book-3d__leaf {
+.bioscope-intro--fading .bioscope-book-3d__back {
   opacity: 1;
   transition: opacity 650ms ease;
 }
@@ -177,6 +173,7 @@
 .bioscope-book-3d__back {
   position: absolute;
   inset: 0;
+  transform: translateZ(0px);
   border-radius: 4px 14px 14px 4px;
   background: linear-gradient(145deg, #8f3416, #6d230d);
   box-shadow:
@@ -198,26 +195,33 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 28px 22px;
-  gap: 10px;
+  padding: 28px 24px;
+  gap: 14px;
 }
 
 .bioscope-inner-eyebrow {
   font-family: var(--font-brand);
   font-size: 0.66rem;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   color: var(--bio-red);
 }
 
-.bioscope-inner-heading {
+.bioscope-inner-quote {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-style: italic;
+  font-size: clamp(1.32rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--bio-ink);
+  max-width: 16ch;
 }
 
-.bioscope-inner-note {
-  font-size: 0.78rem;
-  color: var(--bio-ink-soft);
+.bioscope-inner-rule {
+  width: 48px;
+  height: 1.5px;
+  background: rgba(155, 31, 20, 0.35);
+  border-radius: 999px;
 }
 
 .bioscope-book-3d__page-edges {
@@ -262,7 +266,7 @@
 .bioscope-intro-sticky--green { background: #54bf78; transform: rotate(-1.5deg); }
 .bioscope-intro-sticky--red { background: #d95043; transform: rotate(1deg); }
 
-/* Plain Warm-Ivory 3D Turning Pages during Opening */
+/* Single Plain Ivory Page that stays hidden until opening and turns cleanly AFTER cover clears */
 .bioscope-book-3d__leaf {
   position: absolute;
   top: 10px;
@@ -271,44 +275,34 @@
   right: 12px;
   border-radius: 2px 8px 8px 2px;
   background: linear-gradient(90deg, #e7d9bc 0%, #faf3e4 16%, #f4ead4 100%);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   transform-origin: left center;
-  transform: rotateY(0deg);
-  transition: transform 1320ms cubic-bezier(0.28, 0.08, 0.22, 1);
+  transform: translateZ(2px) rotateY(0deg);
+  opacity: 0;
+  transition: transform 1180ms cubic-bezier(0.28, 0.08, 0.22, 1), opacity 220ms ease;
   pointer-events: none;
 }
 
-.bioscope-intro--opening .bioscope-book-3d__leaf--1,
-.bioscope-intro--fading .bioscope-book-3d__leaf--1 {
-  transform: rotateY(-162deg);
-  transition-delay: 680ms;
+.bioscope-intro--opening .bioscope-book-3d__leaf,
+.bioscope-intro--fading .bioscope-book-3d__leaf {
+  opacity: 1;
+  transform: translateZ(2px) rotateY(-164deg);
+  transition-delay: 1120ms, 100ms;
 }
 
-.bioscope-intro--opening .bioscope-book-3d__leaf--2,
-.bioscope-intro--fading .bioscope-book-3d__leaf--2 {
-  transform: rotateY(-150deg);
-  transition-delay: 1120ms;
-}
-
-.bioscope-intro--opening .bioscope-book-3d__leaf--3,
-.bioscope-intro--fading .bioscope-book-3d__leaf--3 {
-  transform: rotateY(-136deg);
-  transition-delay: 1520ms;
-}
-
-/* Burnt-Orange Hardcover Front Cover — Slow Unhurried Opening */
+/* Burnt-Orange Hardcover Front Cover — Strictly in front in Z-space (6px), clean single rotation */
 .bioscope-book-3d__cover {
   position: absolute;
   inset: 0;
   transform-origin: left center;
   transform-style: preserve-3d;
-  transform: rotateY(0deg);
-  transition: transform 2050ms cubic-bezier(0.24, 0.06, 0.2, 1);
+  transform: translateZ(6px) rotateY(0deg);
+  transition: transform 1680ms cubic-bezier(0.24, 0.06, 0.2, 1);
 }
 
 .bioscope-intro--opening .bioscope-book-3d__cover,
 .bioscope-intro--fading .bioscope-book-3d__cover {
-  transform: rotateY(-170deg);
+  transform: translateZ(6px) rotateY(-172deg);
 }
 
 .bioscope-book-3d__cover-front,

@@ -407,7 +407,6 @@ export function BioscopeDashboard({ onReplayCover }: BioscopeDashboardProps) {
                 aria-hidden="true"
               >
                 <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--primary" />
-                <div className="bioscope-page-turn-leaf bioscope-page-turn-leaf--trail" />
               </div>
             )}
 

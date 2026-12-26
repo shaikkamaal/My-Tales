@@ -19,19 +19,19 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
       setPhase('stick');
     }, 1750);
 
-    // 3. Orange book opens smoothly with plain ivory turning leaves (2800ms – 5200ms)
+    // 3. Orange cover swings open cleanly, one plain ivory page turns to reveal the motto page
     const tOpen = window.setTimeout(() => {
       setPhase('opening');
     }, 2800);
 
-    // 4. Smooth transition into the open-book dashboard
+    // 4. Pause briefly on "Every page holds a story." then transition smoothly to dashboard
     const tFade = window.setTimeout(() => {
       setPhase('fading');
-    }, 5100);
+    }, 5550);
 
     const tDone = window.setTimeout(() => {
       onComplete();
-    }, 5600);
+    }, 6050);
 
     return () => {
       window.clearTimeout(tStick);
@@ -87,7 +87,7 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
           {/* Ambient shadow on wooden desk */}
           <div className="bioscope-book-3d__desk-shadow" aria-hidden="true" />
 
-          {/* Back Board & Plain Ivory Page Block with Peeking Sticky Notes */}
+          {/* Back Board & Final Revealed Page with Bioscope's Main Quote */}
           <div className="bioscope-book-3d__back">
             <div className="bioscope-intro-stickies" aria-hidden="true">
               <span className="bioscope-intro-sticky bioscope-intro-sticky--orange" />
@@ -98,16 +98,18 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
               <span className="bioscope-intro-sticky bioscope-intro-sticky--red" />
             </div>
 
-            <div className="bioscope-book-3d__inner-page" aria-hidden="true" />
+            <div className="bioscope-book-3d__inner-page">
+              <span className="bioscope-inner-eyebrow">BIOSCOPE EDITION</span>
+              <p className="bioscope-inner-quote">“Every page holds a story.”</p>
+              <span className="bioscope-inner-rule" aria-hidden="true" />
+            </div>
             <div className="bioscope-book-3d__page-edges" aria-hidden="true" />
           </div>
 
-          {/* Three Plain Warm-Ivory Turning Leaves */}
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--1" aria-hidden="true" />
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--2" aria-hidden="true" />
-          <div className="bioscope-book-3d__leaf bioscope-book-3d__leaf--3" aria-hidden="true" />
+          {/* Single Clean Plain Ivory Page that turns ONLY AFTER the cover clears */}
+          <div className="bioscope-book-3d__leaf" aria-hidden="true" />
 
-          {/* Simple Clean Burnt-Orange Hardcover Cover */}
+          {/* Simple Clean Burnt-Orange Hardcover Cover (sits strictly in front in 3D Z-space) */}
           <div className="bioscope-book-3d__cover">
             <div className="bioscope-book-3d__cover-front">
               <div className="bioscope-simple-spine" aria-hidden="true" />
@@ -144,7 +146,7 @@ export function BioscopeBookIntro({ onComplete }: BioscopeBookIntroProps) {
             ? 'Bioscope Edition'
             : phase === 'stick'
               ? 'Preparing your book…'
-              : 'Opening Bioscope Edition…'}{' '}
+              : 'Every page holds a story…'}{' '}
           <button type="button" onClick={onComplete}>
             Open now
           </button>

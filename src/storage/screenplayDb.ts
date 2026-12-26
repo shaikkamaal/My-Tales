@@ -17,6 +17,7 @@ function normalizeScreenplay(raw: Partial<ScreenplayDocument>): ScreenplayDocume
     author: typeof raw.author === 'string' ? raw.author : '',
     logline: typeof raw.logline === 'string' ? raw.logline : '',
     blocks: Array.isArray(raw.blocks) && raw.blocks.length > 0 ? raw.blocks : createDefaultBlocks(),
+    themeId: typeof raw.themeId === 'string' ? raw.themeId : undefined,
     createdAt,
     updatedAt,
     lastOpenedAt,

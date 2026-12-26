@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Clapperboard, CloudOff, FileUp, Loader2, PanelLeft, Plus } from 'lucide-react';
+import { Check, Clapperboard, CloudOff, FileUp, Loader2, Palette, PanelLeft, Plus } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useScreenplays } from '../context/ScreenplayContext';
 import { useScanner } from '../context/ScannerContext';
+import { PAGE_THEMES, resolvePageTheme, type PageThemeId } from '../config/pageThemes';
 import {
   SCREENPLAY_ELEMENT_MAP,
   countScreenplayWords,
@@ -17,6 +18,7 @@ import { SceneNavigator } from '../components/screenplay/SceneNavigator';
 import { ScreenplayToolbar } from '../components/screenplay/ScreenplayToolbar';
 import { ScreenplayEditor } from '../components/screenplay/ScreenplayEditor';
 import { ExportMenu } from '../components/shared/ExportMenu';
+import { PageSketch } from '../components/shared/PageSketch';
 import './ScreenplayStudio.css';
 
 type SaveStatus = 'saved' | 'dirty' | 'saving' | 'error';
@@ -324,6 +326,13 @@ export function ScreenplayStudioPage({
     commitDraft({ blocks: reordered });
   };
 
+  const activePageTheme: PageThemeId = resolvePageTheme(activeScript?.themeId);
+
+  const handleScriptPageThemeChange = (nextTheme: PageThemeId) => {
+    if (!activeScript) return;
+    void updateScreenplay(activeScript.id, { themeId: nextTheme });
+  };
+
   return (
     <div className={`sp-layout animate-enter ${focusMode ? 'sp-layout--focus' : ''}`}>
       {mobileNavOpen && (
@@ -409,6 +418,25 @@ export function ScreenplayStudioPage({
               </div>
 
               <div className="sp-header__right">
+                <label
+                  className="page-theme-picker"
+                  title="Script page style (applies only to this screenplay page)"
+                >
+                  <Palette size={13} aria-hidden="true" />
+                  <select
+                    className="page-theme-picker__select"
+                    aria-label="Screenplay page style"
+                    value={activePageTheme}
+                    onChange={(e) => handleScriptPageThemeChange(e.target.value as PageThemeId)}
+                  >
+                    {PAGE_THEMES.map((theme) => (
+                      <option key={theme.id} value={theme.id}>
+                        {theme.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
                 <button
                   type="button"
                   className="sp-action-btn"
@@ -488,9 +516,10 @@ export function ScreenplayStudioPage({
               onToggleFocusMode={() => setFocusMode((f) => !f)}
             />
 
-            {/* Screenplay Title Header + Structured Sheet */}
+            {/* Screenplay Title Header + Structured Sheet (Optional minimal page-only style) */}
             <div className="sp-sheet-scroll">
-              <div className="sp-sheet">
+              <div className="sp-sheet" data-page-theme={activePageTheme}>
+                <PageSketch themeId={activePageTheme} />
                 <div className="sp-title-block">
                   <input
                     type="text"

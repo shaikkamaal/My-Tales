@@ -29,7 +29,7 @@ interface ScreenplayContextValue {
   ) => Promise<ScreenplayDocument>;
   updateScreenplay: (
     id: string,
-    patch: Partial<Pick<ScreenplayDocument, 'title' | 'author' | 'logline' | 'blocks'>>
+    patch: Partial<Pick<ScreenplayDocument, 'title' | 'author' | 'logline' | 'blocks' | 'themeId'>>
   ) => Promise<ScreenplayDocument | null>;
   removeScreenplay: (id: string) => Promise<void>;
   markScreenplayOpened: (id: string) => Promise<void>;
@@ -122,7 +122,13 @@ export function ScreenplayProvider({ children }: { children: ReactNode }) {
   const updateScreenplay = useCallback(
     async (
       id: string,
-      patch: Partial<{ title: string; author: string; logline: string; blocks: ScreenplayBlock[] }>
+      patch: Partial<{
+        title: string;
+        author: string;
+        logline: string;
+        blocks: ScreenplayBlock[];
+        themeId: string;
+      }>
     ) => {
       const existing = screenplaysRef.current.find((s) => s.id === id);
       if (!existing) return null;
@@ -134,6 +140,7 @@ export function ScreenplayProvider({ children }: { children: ReactNode }) {
         author: patch.author !== undefined ? patch.author : existing.author,
         logline: patch.logline !== undefined ? patch.logline : existing.logline,
         blocks: patch.blocks !== undefined ? patch.blocks : existing.blocks,
+        themeId: patch.themeId !== undefined ? patch.themeId : existing.themeId,
         updatedAt: now,
         lastOpenedAt: now,
       };

@@ -3,10 +3,12 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Underline from '@tiptap/extension-underline';
 import Placeholder from '@tiptap/extension-placeholder';
-import { Check, CloudOff, Feather, Loader2, Mic, PanelLeft, Plus } from 'lucide-react';
+import { Check, CloudOff, Feather, Loader2, Mic, Palette, PanelLeft, Plus } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext';
+import { PAGE_THEMES, resolvePageTheme, type PageThemeId } from '../config/pageThemes';
 import { ExportMenu } from '../components/shared/ExportMenu';
+import { PageSketch } from '../components/shared/PageSketch';
 import {
   CATEGORY_META_MAP,
   countCharacters,
@@ -292,10 +294,13 @@ export function WritingStudioPage({
     category?: LibraryCategory;
     tags?: string[];
     pinned?: boolean;
+    themeId?: PageThemeId;
   }) => {
     if (!activeEntry) return;
     void updateEntry(activeEntry.id, patch);
   };
+
+  const activePageTheme: PageThemeId = resolvePageTheme(activeEntry?.themeId);
 
   // Keyboard shortcut: Alt+Shift+V toggles Voice Dictation inside Writing Studio
   useEffect(() => {
@@ -449,6 +454,25 @@ export function WritingStudioPage({
                   <span>Voice</span>
                 </button>
 
+                <label
+                  className="page-theme-picker"
+                  title="Page paper style (applies only to this writing page)"
+                >
+                  <Palette size={13} aria-hidden="true" />
+                  <select
+                    className="page-theme-picker__select"
+                    aria-label="Writing page style"
+                    value={activePageTheme}
+                    onChange={(e) => handleUpdateMeta({ themeId: e.target.value as PageThemeId })}
+                  >
+                    {PAGE_THEMES.map((theme) => (
+                      <option key={theme.id} value={theme.id}>
+                        {theme.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
                 <ExportMenu
                   pdfLabel="Professional PDF"
                   pdfSubLabel="Clean literary .pdf"
@@ -527,8 +551,9 @@ export function WritingStudioPage({
               onInsertText={handleInsertDictation}
             />
 
-            {/* Clean Distraction-Free Manuscript Page */}
-            <div className="studio-paper">
+            {/* Clean Distraction-Free Manuscript Page (Optional minimal page-only style) */}
+            <div className="studio-paper" data-page-theme={activePageTheme}>
+              <PageSketch themeId={activePageTheme} />
               <input
                 type="text"
                 className="studio-title-input"

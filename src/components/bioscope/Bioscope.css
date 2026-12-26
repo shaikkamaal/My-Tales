@@ -121,17 +121,42 @@
 
 .bioscope-book-3d {
   position: relative;
-  width: min(350px, 82vw);
-  aspect-ratio: 3 / 4.15;
+  width: min(335px, 80vw);
+  aspect-ratio: 3 / 4.1;
   transform-style: preserve-3d;
   cursor: pointer;
-  transform: rotateX(13deg) rotateY(-11deg) scale(0.92);
-  transition: transform 1850ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateX(4deg) rotateY(0deg) scale(1);
+  transition: transform 1550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bioscope-intro--stick .bioscope-book-3d {
+  transform: rotateX(10deg) rotateY(-8deg) scale(0.98);
 }
 
 .bioscope-intro--opening .bioscope-book-3d,
 .bioscope-intro--fading .bioscope-book-3d {
-  transform: rotateX(5deg) rotateY(0deg) translateX(24%) scale(1.07);
+  transform: rotateX(5deg) rotateY(0deg) translateX(24%) scale(1.06);
+}
+
+/* During Phase 1 (reel), hide book boards so ONLY the revolving Bioscope logo shines on the desk */
+.bioscope-intro--reel .bioscope-book-3d__desk-shadow,
+.bioscope-intro--reel .bioscope-book-3d__back,
+.bioscope-intro--reel .bioscope-book-3d__leaf {
+  opacity: 0;
+  transition: opacity 650ms ease;
+}
+
+.bioscope-intro--stick .bioscope-book-3d__desk-shadow,
+.bioscope-intro--stick .bioscope-book-3d__back,
+.bioscope-intro--stick .bioscope-book-3d__leaf,
+.bioscope-intro--opening .bioscope-book-3d__desk-shadow,
+.bioscope-intro--opening .bioscope-book-3d__back,
+.bioscope-intro--opening .bioscope-book-3d__leaf,
+.bioscope-intro--fading .bioscope-book-3d__desk-shadow,
+.bioscope-intro--fading .bioscope-book-3d__back,
+.bioscope-intro--fading .bioscope-book-3d__leaf {
+  opacity: 1;
+  transition: opacity 650ms ease;
 }
 
 .bioscope-book-3d__desk-shadow {
@@ -304,109 +329,135 @@
 
 .bioscope-book-3d__cover-front {
   display: flex;
-  /* Rich tactile burnt-orange cloth/leather cover */
-  background:
-    radial-gradient(ellipse 85% 70% at 30% 20%, rgba(255, 198, 130, 0.2), transparent 58%),
-    repeating-linear-gradient(
-      45deg,
-      rgba(0, 0, 0, 0.03) 0px,
-      rgba(0, 0, 0, 0.03) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    linear-gradient(150deg, #d85d2b 0%, #ba471e 48%, #8f3112 100%);
+  position: relative;
+  /* Simple, clean burnt-orange cloth hardcover */
+  background: linear-gradient(150deg, #d85d2b 0%, #c04a1e 55%, #9b3614 100%);
   box-shadow:
-    inset 4px 0 12px rgba(255, 226, 184, 0.2),
-    inset -3px 0 10px rgba(42, 12, 4, 0.35),
-    0 20px 44px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
+    inset 4px 0 10px rgba(255, 224, 180, 0.18),
+    inset -2px 0 8px rgba(42, 12, 4, 0.28),
+    0 20px 44px rgba(0, 0, 0, 0.44);
+  overflow: visible;
+  transition: background-color 650ms ease, box-shadow 650ms ease;
 }
 
-.bioscope-cover-spine {
-  width: 26px;
+/* During Phase 1 (reel), cover board is invisible so logo floats freely before sticking onto the orange book */
+.bioscope-intro--reel .bioscope-book-3d__cover-front {
+  background: transparent;
+  box-shadow: none;
+}
+
+.bioscope-simple-spine {
+  width: 20px;
   flex-shrink: 0;
-  background: linear-gradient(90deg, #6e220c 0%, #993415 55%, #75250d 100%);
-  border-right: 1px solid rgba(40, 12, 4, 0.55);
-  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.3);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  padding: 26px 0;
+  border-radius: 5px 0 0 5px;
+  background: linear-gradient(90deg, #7c280e 0%, #a53a17 70%, #862c10 100%);
+  border-right: 1px solid rgba(40, 12, 4, 0.35);
+  transition: opacity 650ms ease;
 }
 
-.bioscope-cover-spine__band {
-  height: 5px;
-  background: linear-gradient(
-    180deg,
-    rgba(230, 179, 104, 0.45),
-    rgba(90, 26, 8, 0.7),
-    rgba(230, 179, 104, 0.28)
-  );
+.bioscope-intro--reel .bioscope-simple-spine,
+.bioscope-intro--reel .bioscope-simple-cover-label {
+  opacity: 0;
 }
 
-.bioscope-cover-frame {
+.bioscope-simple-cover-body {
   flex: 1;
-  margin: 18px 18px 18px 14px;
-  padding: 20px 16px;
-  border-radius: 6px;
-  border: 1.5px solid rgba(230, 179, 104, 0.55);
-  box-shadow: inset 0 0 0 4px rgba(138, 42, 14, 0.35), inset 0 0 0 5px rgba(230, 179, 104, 0.25);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  text-align: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px 22px;
 }
 
-.bioscope-cover-top-label {
-  font-family: var(--font-brand);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: #f6dcb0;
-  text-shadow: 0 1px 2px rgba(42, 12, 4, 0.55);
-}
-
-/* Official Supplied Bioscope Circular Medallion */
-.bioscope-cover-medallion {
+/* Bioscope Logo Container — hovers large while reel revolves, then presses & sticks firmly onto book */
+.bioscope-emblem-stage {
   width: 72%;
   aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid rgba(230, 179, 104, 0.82);
-  background: #000000;
-  box-shadow:
-    0 10px 26px rgba(32, 9, 3, 0.55),
-    0 0 0 5px rgba(120, 32, 10, 0.45);
+  display: grid;
+  place-items: center;
+  transform: scale(1) translateZ(0);
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1), filter 780ms ease;
 }
 
-.bioscope-cover-logo {
+.bioscope-intro--reel .bioscope-emblem-stage {
+  transform: scale(1.26) translateZ(46px);
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.65));
+}
+
+.bioscope-intro--stick .bioscope-emblem-stage {
+  animation: bioscopeLogoStick 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bioscopeLogoStick {
+  0% {
+    transform: scale(1.26) translateZ(46px);
+    filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.65));
+  }
+  72% {
+    transform: scale(0.95) translateZ(0px);
+    filter: drop-shadow(0 4px 10px rgba(32, 9, 3, 0.45));
+  }
+  100% {
+    transform: scale(1) translateZ(0px);
+    filter: drop-shadow(0 8px 18px rgba(32, 9, 3, 0.48));
+  }
+}
+
+/* Dual-layer exact supplied Bioscope logo: outer film-strip reel revolves, inner red medallion stays upright */
+.bioscope-emblem {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid rgba(230, 179, 104, 0.78);
+  background: #140806;
+  box-shadow: 0 0 0 4px rgba(120, 32, 10, 0.32);
+}
+
+.bioscope-emblem__reel,
+.bioscope-emblem__center {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.bioscope-cover-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+/* Scale 1.12 trims out the black square margins so the circular film-strip fills 100% of the circle */
+.bioscope-emblem__reel {
+  transform: scale(1.12) rotate(0deg);
 }
 
-.bioscope-cover-edition {
+.bioscope-intro--reel .bioscope-emblem__reel {
+  animation: bioscopeReelSpin 1.75s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+
+@keyframes bioscopeReelSpin {
+  0% {
+    transform: scale(1.12) rotate(0deg);
+  }
+  100% {
+    transform: scale(1.12) rotate(360deg);
+  }
+}
+
+/* Inner red disc clipped cleanly at exact 37.0% radius (camera + BIOSCOPE text stay upright!) */
+.bioscope-emblem__center {
+  transform: scale(1.12);
+  clip-path: circle(37% at 50% 50%);
+}
+
+.bioscope-simple-cover-label {
   font-family: var(--font-brand);
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  color: #f8e5c4;
-  text-shadow: 0 1px 3px rgba(35, 10, 4, 0.6);
-}
-
-.bioscope-cover-motto {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.88rem;
-  color: rgba(248, 229, 196, 0.85);
+  letter-spacing: 0.2em;
+  color: #f6e2be;
+  text-shadow: 0 1px 2px rgba(42, 12, 4, 0.45);
+  transition: opacity 650ms ease;
 }
 
 /* Inner Endpaper */

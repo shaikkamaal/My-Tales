@@ -4,26 +4,16 @@ import { BioscopeBookIntro } from '../components/bioscope/BioscopeBookIntro';
 import { BioscopeDashboard } from '../components/bioscope/BioscopeDashboard';
 import '../components/bioscope/Bioscope.css';
 
-const BIOSCOPE_SEEN_SESSION_KEY = 'my-tales:bioscope-intro-seen';
-
 export function BioscopePage() {
   const { preferences, prefersReducedMotion } = useSettings();
 
-  const [showIntro, setShowIntro] = useState<boolean>(() => {
-    if (prefersReducedMotion || preferences.bioscopeSkipIntro) return false;
-    try {
-      return window.sessionStorage.getItem(BIOSCOPE_SEEN_SESSION_KEY) !== '1';
-    } catch {
-      return true;
-    }
-  });
+  // Play the Bioscope emblem-reel → book-stick → book-opening sequence every time
+  // the user enters Bioscope Edition (unless skipped via Settings or Reduced Motion).
+  const [showIntro, setShowIntro] = useState<boolean>(
+    () => !prefersReducedMotion && !preferences.bioscopeSkipIntro
+  );
 
   const handleIntroComplete = useCallback(() => {
-    try {
-      window.sessionStorage.setItem(BIOSCOPE_SEEN_SESSION_KEY, '1');
-    } catch {
-      // Ignore sessionStorage restrictions.
-    }
     setShowIntro(false);
   }, []);
 
